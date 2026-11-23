@@ -22,6 +22,7 @@ function clearStaleNarrationForScriptChange(){
  const el=$(id);
  if(el){el.addEventListener('input',clearStaleNarrationForScriptChange);el.addEventListener('change',clearStaleNarrationForScriptChange);}
 });
+document.getElementById('sceneEditorList')?.addEventListener('input',event=>{if(event.target.matches('[data-scene-text]'))clearStaleNarrationForScriptChange()});
 function updateLiveRecordingPrompt(){
  const prompt=$('liveRecordingPrompt');if(!prompt)return;
  const script=texts().filter(Boolean).join('\n\n');

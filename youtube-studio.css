@@ -1,0 +1,16 @@
+.youtube-format-control{display:flex;align-items:center;gap:7px;color:#b9c5d9;font-size:11px;white-space:nowrap}
+.youtube-format-control select{max-width:190px;border:1px solid #66523a;border-radius:9px;background:#0b101a;color:#f4e5c7;padding:8px 10px;font-size:12px}
+.youtube-format-control:focus-within select{outline:2px solid #c9b6ff;outline-offset:2px}
+.canvas-wrap[data-video-format="youtube"]{width:min(100%,720px);aspect-ratio:16/9}
+.youtube-publish-kit{margin-top:12px;background:linear-gradient(145deg,#172238,#10141f);border-color:#394963}
+.youtube-publish-kit[hidden],.youtube-publish-kit.hidden{display:none!important}
+.youtube-kit-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.youtube-kit-head h4{margin:2px 0 0;color:#f1ddb4}
+.youtube-kit-head .eyebrow{font-size:10px;color:#a9b7d4;letter-spacing:.14em}
+.youtube-kit-mark{display:grid;place-items:center;width:40px;height:30px;border-radius:8px;background:#f14b43;color:white;font-weight:900;letter-spacing:.04em}
+.youtube-publish-kit .field textarea{min-height:74px}
+.youtube-publish-kit .field input,.youtube-publish-kit .field textarea{border-color:#394963;background:#0b101a;color:#edf2fb}
+.youtube-publish-kit .tool-actions{margin-block:8px}
+.youtube-publish-kit .filehint{color:#aab8ce;line-height:1.65}
+@media(max-width:850px){.canvas-wrap[data-video-format="youtube"]{width:min(100%,calc(100vw - 52px))}.youtube-format-control{white-space:normal}.youtube-format-control select{max-width:155px;padding:7px 8px}}
+@media(max-width:440px){.youtube-format-control{display:grid;gap:3px;justify-items:start}.youtube-format-control select{max-width:145px;font-size:11px}.youtube-publish-kit .tool-actions>.btn{flex:1}}

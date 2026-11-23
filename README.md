@@ -8,10 +8,12 @@ Live app: https://arkanws513-spec.github.io/Zereos-AI-Shorts/
 
 - Arabic RTL interface designed for desktop and mobile, with an installable web-app manifest and lightweight offline shell.
 - Vertical 9:16 scene preview and video export tools.
+- An expandable scene editor for up to 40 scenes, with reordering, audio-timed scenes and custom images on the first four scene slots.
 - Project save/restore and media library using browser IndexedDB.
 - Project JSON export/import, with associated media included up to the app's built-in size limits.
 - Per-scene images, selected cinematic templates, text animation, frame style, glow, and caption style are saved with the project and restored when reopened.
 - Shared local Arabic TTS loader used by the main studio and real-avatar studio; Nabra model assets are cached by the browser after first use.
+- Voice generated in the main studio is saved to the local voice library and immediately attached to the active video as narration, ready for preview and export.
 - The WevoLabs Arabic voice link remains available as an external tool; its voice is separate from the local Nabra engine.
 - Audio import and local voice-library workflow.
 - Audio editor with a rendered narration waveform, seek position, adjustable start/end trim, and selected-range preview.
@@ -20,6 +22,7 @@ Live app: https://arkanws513-spec.github.io/Zereos-AI-Shorts/
 - Captions/subtitle export and scene timing tools. Without an imported SRT/VTT file, caption timing is estimated from scene duration and narration length; imported timed captions retain their supplied timestamps.
 - Optional six-profile talking-avatar studio (modern man, modern woman, older man, hologram, anime man, anime woman), whose external 3D runtime is loaded only when the feature is used, with local portrait upload, size/position controls, mouth-position calibration and audio-level-reactive mouth movement. Portrait uploads remain in the current browser session. The current mouth animation is approximate, not phoneme-accurate AI lip-sync; anime profiles use a lightweight built-in illustration unless a custom image is uploaded.
 - Video export selects a browser-supported MP4 recording format first when available, then falls back to WebM. The actual format depends on the browser/device; verify the downloaded file before publishing.
+- The main editor can switch between vertical Shorts (720×1280) and horizontal YouTube (1280×720). YouTube mode includes a 1280×720 thumbnail export and an editable local publishing kit for a title, description, tags, and chapters. Review generated metadata before publishing; the app does not upload or publish to a YouTube channel.
 
 ## Real-person avatar studio (temporary free GPU option)
 

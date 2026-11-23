@@ -1,0 +1,11 @@
+.scene-editor-list{display:grid;gap:10px;grid-column:1/-1;min-width:0}
+.scene-editor-toolbar{align-items:center;margin:4px 0 10px;padding:12px;border:1px solid #343f56;border-radius:14px;background:linear-gradient(140deg,#151e30,#10141f)}
+.scene-editor-toolbar .filehint{flex:1 1 220px;margin:0}
+.scene-editor-card{position:relative;padding:13px;border:1px solid #34415a;border-radius:15px;background:linear-gradient(145deg,#111a2a,#0a101b)}
+.scene-editor-card>label{display:block;color:#f0dfba;font-weight:800;margin-bottom:7px}
+.scene-editor-card textarea,.scene-editor-card input{width:100%;min-height:74px;border:1px solid #394963;border-radius:10px;background:#090e18;color:#edf2fb;padding:11px;resize:vertical}
+.scene-card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.scene-card-actions .btn{min-height:34px;padding:7px 11px}
+.scene-card-actions [data-scene-remove]{margin-inline-start:auto;color:#f1b9b9}
+.scene-card-actions button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:520px){.scene-editor-toolbar{align-items:stretch}.scene-editor-toolbar .btn{width:100%}.scene-card-actions .btn{flex:1}.scene-card-actions [data-scene-remove]{margin-inline-start:0}}

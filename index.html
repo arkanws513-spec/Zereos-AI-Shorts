@@ -2,15 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080c16"><meta name="description" content="استوديو ZEREOS AI لصناعة فيديوهات قصيرة سينمائية مع التعليق الصوتي العربي والمشاهد والترجمة."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/zereos-icon.svg" type="image/svg+xml"><title>ZEREOS AI Shorts | صانع الفيديوهات السينمائية</title>
+<meta name="theme-color" content="#080c16"><meta name="description" content="استوديو ZEREOS AI لإنتاج فيديوهات YouTube وShorts مع المشاهد والتعليق الصوتي وأدوات تجهيز النشر."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/zereos-icon.svg" type="image/svg+xml"><title>ZEREOS AI Studio | استوديو إنتاج الفيديو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./studio-pro.css"><script src="./storage.js"></script>
+<link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./studio-pro.css"><link rel="stylesheet" href="./scene-editor.css"><script src="./storage.js"></script>
 
 </head>
 <body>
 <a class="skip-link" href="#mainContent">تخطي إلى مساحة العمل</a>
 <div class="app-cover" id="appCover" role="region" aria-label="مرحبًا بك في زيريوس"><div class="cover-card"><div class="cover-mark">✦</div><h2>ZEREOS AI</h2><p>اكتب النص، أضف الصوت والمشاهد، ثم أنشئ فيديوك القصير من مكان واحد.</p><button class="btn primary cover-start" id="startAppBtn" type="button">ابدأ صناعة الفيديو ←</button><p style="font-size:11px;margin:16px 0 0">مشاريعك وملفاتك محفوظة محليًا على هذا الجهاز.</p></div></div>
-<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>ZEREOS AI</h1><p>استوديو صناعة فيديوهات Shorts السينمائية</p></div></div><button class="btn" id="randomBtn">✧ حكمة عشوائية</button></header>
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>ZEREOS AI</h1><p>استوديو إنتاج YouTube وShorts</p></div></div><button class="btn" id="randomBtn">✧ حكمة عشوائية</button></header>
 <main id="mainContent" class="layout app-layout" tabindex="-1">
 <aside class="tool-nav" id="toolNav" aria-label="شريط أدوات التطبيق">
 <div class="nav-caption">مساحة العمل</div>
@@ -88,9 +88,9 @@
 </div></div>
 </section>
 <section class="z-page hidden" id="sceneStudioPage" hidden>
-<div class="z-hero"><span class="eyebrow">SCENE-BY-SCENE VIDEO STUDIO</span><h2>استوديو صناعة الفيديو بالمشاهد</h2><p>مسار مستقل لبناء فيديو من أربع لقطات: ارفع صورة أو خلفية مختلفة لكل مشهد، ثم أضف النص والصوت من أدوات المحتوى والصوت وصدّر النتيجة.</p><span class="z-hero-icon">🎬</span></div>
+<div class="z-hero"><span class="eyebrow">SCENE-BY-SCENE VIDEO STUDIO</span><h2>استوديو صناعة الفيديو بالمشاهد</h2><p>أنشئ فيديو من مشاهد متعددة: رتّب النصوص، واربط أول أربعة مشاهد بصور، ثم أضف الصوت وصدّر النتيجة.</p><span class="z-hero-icon">🎬</span></div>
 <div class="method-banner"><strong>طريقة العمل:</strong> أضف صورة لكل لقطة من هاتفك. ستظهر الصورة خلال توقيت المشهد المحدد، مع حركة الكاميرا والنص والتعليق الصوتي عند التصدير. إذا تركت لقطة فارغة، سيستخدم التطبيق الخلفية السينمائية المختارة.</div>
-<div class="panel"><div class="panelhead"><span>خطّ زمني بصري — ٤ مشاهد</span><span class="badge">9:16</span></div><div class="scene-input-grid">
+<div class="panel"><div class="panelhead"><span>خطّ زمني بصري</span><span class="badge">9:16</span></div><div class="scene-input-grid">
 <div class="scene-input-card"><h4>المشهد ١ · الافتتاحية</h4><p class="note" id="sceneTextPreview0">لقطة افتتاحية</p><input type="file" accept="image/*" data-scene-image="0" aria-label="صورة المشهد الأول"><div class="scene-file-state" id="sceneFileState0">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="0">إزالة الصورة</button></div>
 <div class="scene-input-card"><h4>المشهد ٢ · الحدث</h4><p class="note" id="sceneTextPreview1">لقطة الحدث</p><input type="file" accept="image/*" data-scene-image="1" aria-label="صورة المشهد الثاني"><div class="scene-file-state" id="sceneFileState1">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="1">إزالة الصورة</button></div>
 <div class="scene-input-card"><h4>المشهد ٣ · التفصيل</h4><p class="note" id="sceneTextPreview2">لقطة تفصيلية</p><input type="file" accept="image/*" data-scene-image="2" aria-label="صورة المشهد الثالث"><div class="scene-file-state" id="sceneFileState2">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="2">إزالة الصورة</button></div>
@@ -100,11 +100,12 @@
 <section class="tool-page" id="editorWorkspace">
 <div class="editor-heading"><div><h2 id="workspaceTitle">المحتوى والمشاهد</h2><p id="workspaceDescription">اكتب القصة ووزّعها على أربعة مشاهد.</p></div><span class="badge">مساحة العمل</span></div>
 <div class="tabs"><button class="tab active" data-tab="script">✎ المحتوى</button><button class="tab" data-tab="style">✧ التصميم</button><button class="tab" data-tab="audio">♫ الصوت</button></div>
-<div class="panel" id="tab-script"><h3 class="smalltitle">نص الحكمة والمشاهد</h3><div class="tool-actions" aria-label="معاينة مشهد منفرد"><button class="btn" type="button" data-preview-scene="0">▶ معاينة المشهد 1</button><button class="btn" type="button" data-preview-scene="1">▶ معاينة المشهد 2</button><button class="btn" type="button" data-preview-scene="2">▶ معاينة المشهد 3</button><button class="btn" type="button" data-preview-scene="3">▶ معاينة المشهد 4</button></div><p class="note">تشغّل هذه الأزرار المشهد المحدد وحده مع توقيته وصوته، دون الحاجة إلى تشغيل الفيديو كاملًا.</p><div class="fields">
-<div class="field"><label for="scriptTitle">المشهد الأول · المقدمة</label><textarea id="scriptTitle">سأل شابٌ حكيماً: متى أعرف أنني أسير في الطريق الصحيح؟</textarea></div>
-<div class="field"><label for="scriptBody1">المشهد الثاني · الجواب</label><textarea id="scriptBody1">ابتسم الحكيم وقال: عندما تتعب... ولا تفكر في التراجع.</textarea></div>
-<div class="field"><label for="scriptBody2">المشهد الثالث · المغزى</label><textarea id="scriptBody2">لأن الذي يصعد الجبل... هو الوحيد الذي يشعر بثقل الطريق.</textarea></div>
-<div class="field"><label for="scriptCta">المشهد الرابع · الخاتمة</label><input id="scriptCta" type="text" value="اشترك في ZEREOS لتصلك حكمة اليوم"></div>
+<div class="panel" id="tab-script"><h3 class="smalltitle">نص الفيديو والمشاهد</h3><div class="tool-actions" aria-label="معاينة مشهد منفرد"><button class="btn" type="button" data-preview-scene="0">▶ معاينة المشهد 1</button><button class="btn" type="button" data-preview-scene="1">▶ معاينة المشهد 2</button><button class="btn" type="button" data-preview-scene="2">▶ معاينة المشهد 3</button><button class="btn" type="button" data-preview-scene="3">▶ معاينة المشهد 4</button></div><p class="note">أضف مشاهد ورتّبها من أدوات كل مشهد. التوقيت يتوزع تلقائيًا على مدة التعليق الصوتي.</p><div class="fields"><div class="scene-editor-list" id="sceneEditorList">
+<div class="field scene-editor-card" data-scene-card><label for="scriptTitle">المشهد 1 · الافتتاحية</label><textarea id="scriptTitle" data-scene-text>سأل شابٌ حكيماً: متى أعرف أنني أسير في الطريق الصحيح؟</textarea></div>
+<div class="field scene-editor-card" data-scene-card><label for="scriptBody1">المشهد 2 · الجواب</label><textarea id="scriptBody1" data-scene-text>ابتسم الحكيم وقال: عندما تتعب... ولا تفكر في التراجع.</textarea></div>
+<div class="field scene-editor-card" data-scene-card><label for="scriptBody2">المشهد 3 · المغزى</label><textarea id="scriptBody2" data-scene-text>لأن الذي يصعد الجبل... هو الوحيد الذي يشعر بثقل الطريق.</textarea></div>
+<div class="field scene-editor-card" data-scene-card><label for="scriptCta">المشهد 4 · الخاتمة</label><input id="scriptCta" data-scene-text type="text" value="اشترك في ZEREOS لتصلك حكمة اليوم"></div>
+</div>
 <div class="tool-card"><h4>أدوات النص</h4><label for="bulkText">قسّم نصًا طويلًا تلقائيًا على المشاهد</label><textarea id="bulkText" placeholder="الصق النص هنا، وسنوزعه على أربعة مشاهد…"></textarea><div class="tool-actions"><button class="btn" id="splitScriptBtn" type="button">✂ توزيع على المشاهد</button><button class="btn" id="copyScriptBtn" type="button">▣ نسخ النص كاملًا</button><button class="btn" id="exportSrtBtn" type="button">⇩ تنزيل SRT للمشاهد</button><button class="btn" id="exportWordSrtBtn" type="button">SRT كلمة بكلمة</button><button class="btn" id="exportWordVttBtn" type="button">VTT كلمة بكلمة</button><span class="badge" id="wordCount">0 كلمة · 0 حرف</span></div><div class="filehint" id="saveState" aria-live="polite">يُحفظ النص والإعدادات تلقائيًا على هذا الجهاز.</div></div>
 <div class="field"><label>نماذج جاهزة — اضغط لتطبيق النص</label><div class="presets" id="presets"></div></div>
 </div></div>
@@ -153,17 +154,19 @@
 <div class="panel hidden" id="tab-export"><h3 class="smalltitle">تصدير الفيديو والمشروع</h3><p class="note">راجع المشاهد في المعاينة، ثم أنشئ الفيديو. سيختار التطبيق صيغة مدعومة في متصفحك. الصوت الذي يُصدّر حاليًا هو الموسيقى والتسجيل الصوتي الذي أضفته؛ قراءة النص عبر أصوات النظام للمعاينة فقط.</p><div class="tool-card"><h4>الفيديو النهائي</h4><p class="note">المقاس الرأسي 9:16 · أربعة مشاهد · ترجمة قابلة للتنزيل بصيغة SRT.</p><button class="btn export" id="exportFromPageBtn" type="button">● إنشاء وتنزيل الفيديو</button><div class="tool-actions"><button class="btn" id="srtFromPageBtn" type="button">⇩ تنزيل الترجمة SRT</button></div></div><div class="tool-card"><h4>ملف المشروع</h4><p class="note">يُحفظ المشروع تلقائيًا على هذا الجهاز. يمكنك تصدير ملف JSON مع الوسائط المرتبطة به لنقله إلى جهاز آخر.</p><div class="tool-actions"><button class="btn primary" id="exportProjectFromPageBtn" type="button">تصدير المشروع ووسائطه</button><label class="btn" for="importProjectFile">استيراد مشروع</label></div></div></div>
 </section></main><footer class="footer">ZEREOS AI Shorts · استوديو فيديوهات عربية · 2026</footer>
 <script src="./scene-renderer.js"></script>
-<script src="./app.js?v=20261118-compact-workspace"></script>
+<script src="./app.js?v=20261123-youtube"></script>
+<script src="./scene-editor.js?v=20261123-scenes"></script>
 <script src="./audio-workflows.js"></script>
 <script src="./project-library.js"></script>
 <script type="module">
 const ttsStatus=document.getElementById('neuralTtsStatus');
 const ttsButton=document.getElementById('generateNeuralTtsBtn');
+if(ttsButton)ttsButton.textContent='✧ توليد الصوت واستخدامه في الفيديو';
 const ttsText=document.getElementById('neuralTtsText');
 const ttsPreview=document.getElementById('neuralTtsPreview');
 let neuralEngine=null,neuralEnginePromise=null,previewUrl=null;
 function setTtsStatus(message){if(ttsStatus)ttsStatus.textContent=message}
-function scenesText(){return ['scriptTitle','scriptBody1','scriptBody2','scriptCta'].map(id=>document.getElementById(id)?.value?.trim()).filter(Boolean).join('\n\n')}
+function scenesText(){return (window.ZereosGetSceneTexts?.()||[]).map(text=>text.trim()).filter(Boolean).join('\n\n')}
 document.getElementById('fillTtsFromScenesBtn')?.addEventListener('click',()=>{ttsText.value=scenesText();setTtsStatus('تم نقل نص المشاهد إلى حقل التوليد. راجع النص قبل التوليد.')});
 async function getNeuralEngine(){
  if(neuralEngine)return neuralEngine;
@@ -213,8 +216,15 @@ ttsButton?.addEventListener('click',async()=>{
   const saved=await window.ZereosStorage.local.saveMedia({name:'ZEREOS-AI-'+profile+'-'+stamp+'.wav',type:'audio/wav',kind:'audio',size:blob.size,blob,projectId:null,voiceCategory:'ai',voiceProfile:profile,ttsEngine:'nabra-tts',sampleRate:result.sampleRate});
   if(previewUrl)URL.revokeObjectURL(previewUrl);
   previewUrl=URL.createObjectURL(blob);ttsPreview.src=previewUrl;ttsPreview.classList.remove('hidden');
-  if(window.ZereosRefreshVoiceLibrary)await window.ZereosRefreshVoiceLibrary();
-  setTtsStatus('نجح التوليد وحُفظ ملف WAV في مكتبة الأصوات المحلية ('+(blob.size/1024/1024).toFixed(2)+' MB). استمع إليه هنا، ثم اضغط «استخدام في الفيديو» في بطاقة الملف داخل المكتبة.');
+ try{if(window.ZereosRefreshVoiceLibrary)await window.ZereosRefreshVoiceLibrary()}
+ catch(refreshError){console.warn('Voice was saved but library refresh failed',refreshError)}
+ try{
+  await window.ZereosApplyNarrationBlob(blob,saved.id,saved.name);
+  setTtsStatus('نجح التوليد وحُفظ ملف WAV في مكتبة الأصوات واختير تلقائيًا كتعليق للفيديو ('+(blob.size/1024/1024).toFixed(2)+' MB). استمع إليه، ثم عاين الفيديو قبل التصدير.');
+ }catch(applyError){
+  console.warn('Generated voice was saved but could not be attached to the video',applyError);
+  setTtsStatus('تم توليد الصوت وحفظه بالمكتبة، لكن تعذر تجهيزه للتصدير: '+(applyError?.message||String(applyError))+' — اختر «استخدام في الفيديو» من بطاقة الملف ثم أعد المحاولة.');
+ }
  }catch(error){
   console.error('Neural TTS generation failed',error);
   const msg=error?.message||String(error);
@@ -381,4 +391,5 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 })();
 </script>
 <script src="./studio-pro.js"></script>
+<script src="./youtube-studio.js?v=20261123-youtube"></script>
 </body></html>

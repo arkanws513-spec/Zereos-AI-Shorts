@@ -23,7 +23,11 @@ const projectLibrary = readRequired('project-library.js');
 const sceneRenderer = readRequired('scene-renderer.js');
 const appCss = readRequired('app.css');
 const studioProCss = readRequired('studio-pro.css');
-const source = html + '\n' + sceneRenderer + '\n' + appScript + '\n' + audioWorkflows + '\n' + projectLibrary + '\n' + appCss + '\n' + studioProCss;
+const youtubeStudio = readRequired('youtube-studio.js');
+const youtubeStudioCss = readRequired('youtube-studio.css');
+const sceneEditor = readRequired('scene-editor.js');
+const sceneEditorCss = readRequired('scene-editor.css');
+const source = html + '\n' + sceneRenderer + '\n' + appScript + '\n' + audioWorkflows + '\n' + projectLibrary + '\n' + appCss + '\n' + studioProCss + '\n' + youtubeStudio + '\n' + youtubeStudioCss + '\n' + sceneEditor + '\n' + sceneEditorCss;
 const appScriptPath = html.match(/<script\b[^>]*src=["']\.\/(app\.js(?:\?[^"']*)?)["']/i)?.[1];
 const appShellPath = appScriptPath?.replace(/^\.\//, '');
 const storage = readRequired('storage.js');
@@ -91,7 +95,7 @@ if (html) {
   if (inlineCount && !process.exitCode) pass(`JavaScript syntax validated for ${inlineCount} inline script(s).`);
   const syntaxFiles = [
     'storage.js', 'scene-renderer.js', 'app.js', 'audio-workflows.js',
-    'project-library.js', 'tts-engine.js', 'real-avatar-studio.js',
+    'project-library.js', 'tts-engine.js', 'real-avatar-studio.js', 'youtube-studio.js', 'scene-editor.js',
     'avatar-studio.js', 'video-studio.js', 'music-studio.js',
     'quran-studio.js', 'studio-pro.js', 'service-worker.js'
   ];
@@ -223,6 +227,35 @@ if (html) {
     if (!source.includes(token)) fail('Direct microphone recording workflow is incomplete: missing ' + token);
   }
   if (!process.exitCode) pass('Direct microphone recording, decoding and video narration handoff are covered.');
+  if (!appScript.includes('window.ZereosApplyNarrationBlob=async function(blob,mediaId,filename)') ||
+      !appScript.includes('narrationBuffer=decoded') ||
+      !appScript.includes('importedNarrationMediaId=mediaId||null') ||
+      !html.includes('await window.ZereosApplyNarrationBlob(blob,saved.id,saved.name)')) {
+    fail('Locally generated neural narration must be attached to the active video project after it is saved.');
+  }
+  if (!process.exitCode) pass('Generated neural narration is automatically attached to the video export workflow.');
+  for (const token of ['window.ZereosSetVideoFormat', 'outputFormat', 'youtubeTitle', 'youtubeDescription', 'youtubeTags', 'youtubeChapters']) {
+    if (!source.includes(token)) fail('YouTube production workflow is incomplete: missing ' + token);
+  }
+  if (!sceneRenderer.includes('let W=canvas.width,H=canvas.height') || !sceneRenderer.includes('width=youtube?1280:720,height=youtube?720:1280')) {
+    fail('The renderer must switch its backing canvas between Shorts and 1280×720 YouTube output.');
+  }
+  if (!youtubeStudio.includes('function makeChapters(') || !youtubeStudio.includes('item.end-item.start<10000') || !youtubeStudio.includes('zereos-youtube-publish-kit-')) {
+    fail('YouTube chapters and publishing-kit download safeguards are incomplete.');
+  }
+  if (!serviceWorker.includes("new URL('youtube-studio.js?v=20261123-youtube', BASE_URL).href") || !serviceWorker.includes("new URL('youtube-studio.css', BASE_URL).href")) {
+    fail('The YouTube studio controls and styles must be available from the offline app shell.');
+  }
+  if (!process.exitCode) pass('YouTube landscape export, thumbnail, editable publishing kit and chapter constraints are covered.');
+
+  if (!html.includes('id="sceneEditorList"') || !html.includes('src="./scene-editor.js?v=20261123-scenes"')) fail('Dynamic scene editor is missing from the app shell.');
+  for (const feature of ['window.ZereosSetSceneTexts=setSceneTexts', 'data-scene-remove', 'data-scene-up', 'data-scene-down', 'length>=40']) {
+    if (!sceneEditor.includes(feature)) fail('Dynamic scene editing is missing: ' + feature);
+  }
+  if (!sceneRenderer.includes("querySelectorAll('[data-scene-text]')")) fail('Renderer does not read a variable number of scenes.');
+  if (!projectLibrary.includes('sceneTexts:window.ZereosGetSceneTexts?.()') || !projectLibrary.includes('window.ZereosSetSceneTexts?.(Array.isArray(p.sceneTexts)?p.sceneTexts:texts())')) fail('Project save/restore does not preserve the scene list.');
+  if (!serviceWorker.includes("new URL('scene-editor.js?v=20261123-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
+  if (!process.exitCode) pass('Variable scene editor, project persistence and offline assets are covered.');
 
   if (!source.includes('function wordTimings(') || !source.includes('function exportWordSubtitles(') || !source.includes('lineTimingWeight(')) fail('Estimated word timing and word-level subtitle export are missing.');
   for (const feature of [
@@ -319,7 +352,7 @@ if (html) {
     "exportProfile:$(",
     'function exportProfileSettings()',
     'function updateTimelineUI(',
-    "playSingleScene(b.dataset.timelineScene)",
+    "playSingleScene(button.dataset.timelineScene)",
     "function findQuietBoundary(",
     "function drawTemplateComposition(",
     '.template-card[data-template="nebula"] .template-swatch:after',
