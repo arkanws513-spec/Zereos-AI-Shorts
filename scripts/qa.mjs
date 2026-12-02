@@ -249,13 +249,13 @@ if (html) {
   }
   if (!process.exitCode) pass('YouTube landscape export, thumbnail, editable publishing kit and chapter constraints are covered.');
 
-  if (!html.includes('id="sceneEditorList"') || !html.includes('src="./scene-editor.js?v=20261202-duration1"')) fail('Dynamic scene editor is missing from the app shell.');
+  if (!html.includes('id="sceneEditorList"') || !html.includes('src="./scene-editor.js?v=20261202-fold1"')) fail('Dynamic scene editor is missing from the app shell.');
   for (const feature of ['window.ZereosSetSceneTexts=setSceneTexts', 'data-scene-remove', 'data-scene-up', 'data-scene-down', 'length>=40']) {
     if (!sceneEditor.includes(feature)) fail('Dynamic scene editing is missing: ' + feature);
   }
   if (!sceneRenderer.includes("querySelectorAll('[data-scene-text]')")) fail('Renderer does not read a variable number of scenes.');
   if (!projectLibrary.includes('sceneTexts:window.ZereosGetSceneTexts?.()') || !projectLibrary.includes('sceneDurations:window.ZereosGetSceneDurations?.()') || !projectLibrary.includes('window.ZereosSetSceneDurations?.(Array.isArray(p.sceneDurations)?p.sceneDurations:[])') || !projectLibrary.includes('window.ZereosSetSceneTexts?.(Array.isArray(p.sceneTexts)?p.sceneTexts:texts())')) fail('Project save/restore does not preserve the scene list.');
-  if (!serviceWorker.includes("new URL('scene-editor.js?v=20261202-duration1', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
+  if (!serviceWorker.includes("new URL('scene-editor.js?v=20261202-fold1', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
   if (!sceneEditor.includes('while(scenes.length<1)') || !sceneEditor.includes('sceneCountSelect') || !sceneEditor.includes('remove.disabled=scenes.length<=1')) fail('Scene count must be user-selectable down to one scene.');
   if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
   if (!html.includes('src="./workspace-ui.js?v=20261202-window2"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js?v=20261202-window2', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
