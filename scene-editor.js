@@ -35,6 +35,7 @@
  list.addEventListener('change',event=>{if(event.target.matches('[data-scene-duration]')){saveSceneDurations();changed()}});
  list.addEventListener('click',event=>{
   const card=event.target.closest('[data-scene-card]');if(!card)return;
+  const imageShortcut=event.target.closest('[data-open-scene-image]');if(imageShortcut){window.dispatchEvent(new CustomEvent('zereos-open-scene-media',{detail:{index:Number(imageShortcut.dataset.openSceneImage)}}));return}
   const toggleButton=event.target.closest('[data-scene-toggle]');if(toggleButton){const collapsed=card.classList.toggle('is-collapsed');toggleButton.textContent=collapsed?'فتح التفاصيل':'طي التفاصيل';toggleButton.setAttribute('aria-expanded',String(!collapsed));toggleButton.setAttribute('aria-label',(collapsed?'فتح':'طي')+' تفاصيل '+card.querySelector('label')?.textContent);return}
   if(event.target.closest('[data-scene-remove]')){if(cards().length<=1){$('status').textContent='يجب أن يحتوي الفيديو على مشهد واحد على الأقل.';return}window.ZereosDeleteSceneMedia?.(cards().indexOf(card));card.remove();setSceneTexts(sceneValues());changed();return}
   const direction=event.target.closest('[data-scene-up]')?-1:event.target.closest('[data-scene-down]')?1:0;if(!direction)return;
