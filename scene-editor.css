@@ -20,3 +20,10 @@
 .scene-editor-card.is-collapsed .scene-card-actions{margin-top:0}
 .scene-card-actions [data-scene-toggle]{color:#f0d69f;border-color:#806b45}
 @media(max-width:520px){.scene-editor-card.is-collapsed{padding:9px 11px}.scene-card-actions [data-scene-toggle]{flex:1 1 100%}}
+
+.scene-card-media-shortcut{display:flex;align-items:center;gap:10px;margin:8px 0;min-width:0}
+.scene-card-media-shortcut img{width:58px;height:72px;object-fit:cover;border-radius:9px;border:1px solid #9d824f;flex:0 0 auto}
+.scene-card-media-shortcut img[hidden]{display:none}
+.scene-card-media-shortcut button{font-size:12px;min-height:34px;padding:6px 12px}
+.scene-editor-card.is-collapsed .scene-card-media-shortcut{margin:5px 0}
+@media(max-width:520px){.scene-card-media-shortcut img{width:48px;height:60px}.scene-card-media-shortcut button{flex:1}}
