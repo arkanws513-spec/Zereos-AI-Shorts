@@ -39,11 +39,12 @@ function findQuietBoundary(targetMs,totalMs,channelData,sampleRate,offsetMs=0){
 function effectiveNarrationEnd(){return narrationBuffer?Math.max(narrationTrimStart+0.05,Math.min(narrationBuffer.duration,narrationTrimEnd==null?narrationBuffer.duration:narrationTrimEnd)):0}
 function effectiveNarrationDuration(){return narrationBuffer?Math.max(0.05,effectiveNarrationEnd()-Math.min(narrationTrimStart,Math.max(0,narrationBuffer.duration-0.05))):0}
 function sceneTimeline(){
-  const lines=texts(),fixed=Number($('sceneSeconds').value)*1000;
-  if(!narrationBuffer||!Number.isFinite(narrationBuffer.duration)||narrationBuffer.duration<=0)return lines.map((_,i)=>({start:i*fixed,end:(i+1)*fixed}));
-  const trimStart=Math.min(narrationTrimStart,Math.max(0,narrationBuffer.duration-0.05)),total=effectiveNarrationDuration()*1000,key=[lines.join('¦'),Math.round(total),narrationBuffer.sampleRate,narrationBuffer.length,Math.round(trimStart)].join('|');
+  const lines=texts(),fallback=Math.max(1,Number($('sceneSeconds')?.value)||4),durations=(window.ZereosGetSceneDurations?.()||[]).map(value=>Math.max(1,Math.min(30,Number(value)||fallback))).slice(0,lines.length);
+  while(durations.length<lines.length)durations.push(fallback);
+  if(!narrationBuffer||!Number.isFinite(narrationBuffer.duration)||narrationBuffer.duration<=0){let cursor=0;return lines.map((_,i)=>{const start=cursor;cursor+=durations[i]*1000;return {start,end:cursor}})}
+  const trimStart=Math.min(narrationTrimStart,Math.max(0,narrationBuffer.duration-0.05)),total=effectiveNarrationDuration()*1000,key=[lines.join('¦'),durations.join(','),Math.round(total),narrationBuffer.sampleRate,narrationBuffer.length,Math.round(trimStart)].join('|');
   if(narrationBuffer===cachedTimelineBuffer&&key===cachedTimelineKey&&cachedTimelineValue)return cachedTimelineValue;
-  const weights=lines.map(line=>Math.max(1,lineTimingWeight(line))),sum=weights.reduce((a,b)=>a+b,0)||1;
+  const weights=lines.map((line,index)=>Math.max(1,lineTimingWeight(line))*durations[index]),sum=weights.reduce((a,b)=>a+b,0)||1;
   const boundaries=[0];let cursor=0;
   for(let i=0;i<weights.length-1;i++){
     cursor+=total*weights[i]/sum;
@@ -58,7 +59,7 @@ function sceneTimeline(){
   return cachedTimelineValue;
 }
 function updateTimelineUI(active=currentScene){const strip=$('sceneTimelineStrip');if(!strip)return;const timeline=sceneTimeline(),lines=texts();if(strip.children.length!==timeline.length)strip.replaceChildren(...timeline.map((_,index)=>{const button=document.createElement('button');button.type='button';button.dataset.timelineScene=String(index);return button}));timeline.forEach((item,index)=>{const button=strip.children[index];button.dataset.timelineScene=String(index);button.classList.toggle('active',index===active);button.setAttribute('aria-pressed',String(index===active));button.style.flexGrow=String(Math.max(1,item.end-item.start));button.textContent='مشهد '+(index+1)+' · '+Math.max(1,Math.round((item.end-item.start)/1000))+'ث';button.title=(lines[index]||'مشهد فارغ')+' · من '+formatTime(item.start/1000)+' إلى '+formatTime(item.end/1000)})}
-function totalMs(){const base=narrationBuffer?Math.max(1000,effectiveNarrationDuration()*1000):Number($('sceneSeconds').value)*Math.max(1,texts().length)*1000;return timedSubtitlesEnabled&&timedSubtitleCues.length?Math.max(base,Math.max(...timedSubtitleCues.map(c=>c.end))-Math.min(narrationTrimStart*1000,Math.max(0,(narrationBuffer?.duration||0)*1000))):base}
+function totalMs(){const durations=window.ZereosGetSceneDurations?.()||[],base=narrationBuffer?Math.max(1000,effectiveNarrationDuration()*1000):durations.reduce((sum,value)=>sum+Math.max(1,Number(value)||Number($('sceneSeconds')?.value)||4)*1000,0)||Number($('sceneSeconds').value)*Math.max(1,texts().length)*1000;return timedSubtitlesEnabled&&timedSubtitleCues.length?Math.max(base,Math.max(...timedSubtitleCues.map(c=>c.end))-Math.min(narrationTrimStart*1000,Math.max(0,(narrationBuffer?.duration||0)*1000))):base}
 function currentStyle(){return $('bgStyle').value}
 function initParticles(){particles=Array.from({length:75},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.2+Math.random()*.7,a:.15+Math.random()*.55,phase:Math.random()*6.28}))}
 function wrapText(text,maxWidth,font){ctx.font=font;const words=(text||'').split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
