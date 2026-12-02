@@ -264,6 +264,7 @@ if (html) {
   if (!sceneEditor.includes('data-scene-duration') || !sceneEditor.includes('zereos-scene-durations-v1') || !sceneRenderer.includes('durations.join')) fail('Per-scene duration controls must persist and drive the rendered timeline.');
   if (!sceneEditor.includes('data-scene-toggle') || !sceneEditor.includes("classList.toggle('is-collapsed')") || !sceneEditor.includes("addEventListener('focusin'") || !sceneEditor.includes('aria-expanded')) fail('Scene cards must support accessible collapse/expand and auto-expand when editing.');
   if (!sceneEditor.includes('data-scene-text') || !sceneEditorCss.includes('.scene-editor-card.is-collapsed>[data-scene-text]')) fail('Collapsed scene cards must hide every scene text input type, including the legacy final-scene input.');
+  if (!sceneRenderer.includes('scene-card-media-shortcut') || !sceneRenderer.includes('zereos-open-scene-media') || !sceneEditor.includes('data-open-scene-image') || !sceneEditorCss.includes('.scene-card-media-shortcut img')) fail('Scene cards must show their assigned image and offer a direct image replace/add shortcut.');
   if (!html.includes('scene-editor.js?v=20261202-fold1') || !serviceWorker.includes("new URL('scene-editor.js?v=20261202-fold1', BASE_URL).href") || !serviceWorker.includes("zereos-shell-v27")) fail('The mobile scene-card update must refresh in the offline app shell.');
   if (!process.exitCode) pass('Variable scene editor, per-scene timing, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
