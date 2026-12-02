@@ -27,7 +27,8 @@ const youtubeStudio = readRequired('youtube-studio.js');
 const youtubeStudioCss = readRequired('youtube-studio.css');
 const sceneEditor = readRequired('scene-editor.js');
 const sceneEditorCss = readRequired('scene-editor.css');
-const source = html + '\n' + sceneRenderer + '\n' + appScript + '\n' + audioWorkflows + '\n' + projectLibrary + '\n' + appCss + '\n' + studioProCss + '\n' + youtubeStudio + '\n' + youtubeStudioCss + '\n' + sceneEditor + '\n' + sceneEditorCss;
+const workspaceUI = readRequired('workspace-ui.js');
+const source = html + '\n' + sceneRenderer + '\n' + appScript + '\n' + audioWorkflows + '\n' + projectLibrary + '\n' + appCss + '\n' + studioProCss + '\n' + youtubeStudio + '\n' + youtubeStudioCss + '\n' + sceneEditor + '\n' + sceneEditorCss + '\n' + workspaceUI;
 const appScriptPath = html.match(/<script\b[^>]*src=["']\.\/(app\.js(?:\?[^"']*)?)["']/i)?.[1];
 const appShellPath = appScriptPath?.replace(/^\.\//, '');
 const storage = readRequired('storage.js');
@@ -255,6 +256,9 @@ if (html) {
   if (!sceneRenderer.includes("querySelectorAll('[data-scene-text]')")) fail('Renderer does not read a variable number of scenes.');
   if (!projectLibrary.includes('sceneTexts:window.ZereosGetSceneTexts?.()') || !projectLibrary.includes('window.ZereosSetSceneTexts?.(Array.isArray(p.sceneTexts)?p.sceneTexts:texts())')) fail('Project save/restore does not preserve the scene list.');
   if (!serviceWorker.includes("new URL('scene-editor.js?v=20261123-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
+  if (!sceneEditor.includes('while(scenes.length<1)') || !sceneEditor.includes('sceneCountSelect') || !sceneEditor.includes('remove.disabled=scenes.length<=1')) fail('Scene count must be user-selectable down to one scene.');
+  if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
+  if (!html.includes('src="./workspace-ui.js"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
   if (!process.exitCode) pass('Variable scene editor, project persistence and offline assets are covered.');
 
   if (!source.includes('function wordTimings(') || !source.includes('function exportWordSubtitles(') || !source.includes('lineTimingWeight(')) fail('Estimated word timing and word-level subtitle export are missing.');
