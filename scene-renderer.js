@@ -329,11 +329,13 @@ function updateSceneTextPreviews(){
   const image=grid?.querySelector('[data-scene-input-card="'+i+'"] .scene-image-preview');
   if(image){image.hidden=!sceneImageUrls[i];if(sceneImageUrls[i])image.src=sceneImageUrls[i]}
   const state=$('sceneFileState'+i);if(state&&sceneImageObjects[i]&&!state.textContent.trim())state.textContent='تم إرفاق صورة بهذا المشهد.';
+  const editorCard=document.querySelectorAll('#sceneEditorList [data-scene-card]')[i];if(editorCard){let media=editorCard.querySelector('.scene-card-media-shortcut');if(!media){media=document.createElement('div');media.className='scene-card-media-shortcut';const thumb=document.createElement('img');thumb.alt='صورة المشهد '+(i+1);thumb.hidden=true;const action=document.createElement('button');action.type='button';action.className='btn';action.dataset.openSceneImage=String(i);media.append(thumb,action);const label=editorCard.querySelector('label');label?.after(media)}const thumb=media.querySelector('img'),action=media.querySelector('[data-open-scene-image]');if(thumb){thumb.hidden=!sceneImageUrls[i];if(sceneImageUrls[i])thumb.src=sceneImageUrls[i];else thumb.removeAttribute('src')}if(action){action.dataset.openSceneImage=String(i);action.textContent=sceneImageUrls[i]?'تغيير صورة المشهد':'＋ إضافة صورة للمشهد'}}
  });
  const count=$('sceneImageCount');if(count)count.textContent=lines.length===1?'مشهد واحد':lines.length+' مشاهد';
  if(timeline&&timeline.children.length!==lines.length){timeline.replaceChildren();lines.forEach((line,i)=>{const b=document.createElement('button');b.type='button';b.dataset.timelineScene=String(i);b.textContent='المشهد '+(i+1);b.setAttribute('aria-label','معاينة المشهد '+(i+1));timeline.append(b)})}
  if(quick&&quick.children.length!==lines.length){quick.replaceChildren();lines.forEach((line,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.previewScene=String(i);b.textContent='▶ معاينة المشهد '+(i+1);quick.append(b)})}
 }
+window.addEventListener('zereos-open-scene-media',event=>{const index=Number(event.detail?.index);if(!Number.isInteger(index)||index<0)return;showToolPage('sceneStudioPage');const card=$('sceneInputGrid')?.querySelector('[data-scene-input-card="'+index+'"]');card?.scrollIntoView({behavior:'smooth',block:'center'});card?.querySelector('[data-scene-image]')?.click()});
 const sceneGrid=$('sceneInputGrid');
 sceneGrid?.addEventListener('change',async event=>{
  const input=event.target.closest('[data-scene-image]');if(!input)return;
