@@ -39,11 +39,12 @@ function findQuietBoundary(targetMs,totalMs,channelData,sampleRate,offsetMs=0){
 function effectiveNarrationEnd(){return narrationBuffer?Math.max(narrationTrimStart+0.05,Math.min(narrationBuffer.duration,narrationTrimEnd==null?narrationBuffer.duration:narrationTrimEnd)):0}
 function effectiveNarrationDuration(){return narrationBuffer?Math.max(0.05,effectiveNarrationEnd()-Math.min(narrationTrimStart,Math.max(0,narrationBuffer.duration-0.05))):0}
 function sceneTimeline(){
-  const lines=texts(),fixed=Number($('sceneSeconds').value)*1000;
-  if(!narrationBuffer||!Number.isFinite(narrationBuffer.duration)||narrationBuffer.duration<=0)return lines.map((_,i)=>({start:i*fixed,end:(i+1)*fixed}));
-  const trimStart=Math.min(narrationTrimStart,Math.max(0,narrationBuffer.duration-0.05)),total=effectiveNarrationDuration()*1000,key=[lines.join('¦'),Math.round(total),narrationBuffer.sampleRate,narrationBuffer.length,Math.round(trimStart)].join('|');
+  const lines=texts(),fallback=Math.max(1,Number($('sceneSeconds')?.value)||4),durations=(window.ZereosGetSceneDurations?.()||[]).map(value=>Math.max(1,Math.min(30,Number(value)||fallback))).slice(0,lines.length);
+  while(durations.length<lines.length)durations.push(fallback);
+  if(!narrationBuffer||!Number.isFinite(narrationBuffer.duration)||narrationBuffer.duration<=0){let cursor=0;return lines.map((_,i)=>{const start=cursor;cursor+=durations[i]*1000;return {start,end:cursor}})}
+  const trimStart=Math.min(narrationTrimStart,Math.max(0,narrationBuffer.duration-0.05)),total=effectiveNarrationDuration()*1000,key=[lines.join('¦'),durations.join(','),Math.round(total),narrationBuffer.sampleRate,narrationBuffer.length,Math.round(trimStart)].join('|');
   if(narrationBuffer===cachedTimelineBuffer&&key===cachedTimelineKey&&cachedTimelineValue)return cachedTimelineValue;
-  const weights=lines.map(line=>Math.max(1,lineTimingWeight(line))),sum=weights.reduce((a,b)=>a+b,0)||1;
+  const weights=lines.map((line,index)=>Math.max(1,lineTimingWeight(line))*durations[index]),sum=weights.reduce((a,b)=>a+b,0)||1;
   const boundaries=[0];let cursor=0;
   for(let i=0;i<weights.length-1;i++){
     cursor+=total*weights[i]/sum;
