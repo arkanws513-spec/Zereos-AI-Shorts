@@ -259,7 +259,7 @@ if (html) {
   if (!sceneEditor.includes('while(scenes.length<1)') || !sceneEditor.includes('sceneCountSelect') || !sceneEditor.includes('remove.disabled=scenes.length<=1')) fail('Scene count must be user-selectable down to one scene.');
   if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
   if (!html.includes('src="./workspace-ui.js?v=20261202-window2"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js?v=20261202-window2', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
-  if (!html.includes('id="sceneInputGrid"') || !html.includes('id="sceneQuickPreviewList"') || !sceneRenderer.includes('data-scene-input-card') || !sceneRenderer.includes('sceneImageCount') || !sceneRenderer.includes('data-preview-scene')) fail('Scene image cards, preview controls and timeline must follow the selected scene count.');
+  if (!html.includes('id="sceneInputGrid"') || !html.includes('id="sceneQuickPreviewList"') || !sceneRenderer.includes('data-scene-input-card') || !sceneRenderer.includes('sceneImageCount') || !appScript.includes("button.dataset.previewScene")) fail('Scene image cards, preview controls and timeline must follow the selected scene count.');
   if (!html.includes('src="./scene-renderer.js?v=20261202-scenes"') || !serviceWorker.includes("new URL('scene-renderer.js?v=20261202-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('app.js?v=20261202-window2', BASE_URL).href")) fail('The updated dynamic scene and workspace assets must be available offline.');
   if (!process.exitCode) pass('Variable scene editor, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
@@ -404,7 +404,7 @@ if (html) {
       !appShellPath || !serviceWorker.includes("new URL('" + appShellPath + "', BASE_URL).href") ||
       !serviceWorker.includes("new URL('audio-workflows.js', BASE_URL).href") ||
       !serviceWorker.includes("new URL('project-library.js', BASE_URL).href") ||
-      !serviceWorker.includes("new URL('app.css', BASE_URL).href") ||
+      !serviceWorker.includes("new URL('app.css?v=20261202-window2', BASE_URL).href") ||
       !serviceWorker.includes("fetch(request, { cache: 'no-cache' })")) {
     fail('Service worker must refresh app-shell assets from the network before using cached copies.');
   }
