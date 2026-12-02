@@ -15,7 +15,7 @@
  let current='script';
  function setWindow(route){
   current=route||'script';const base=current==='script',isEditor=['style','audio','export'].includes(current),isLibrary=['media','projects'].includes(current);
-  layout.classList.toggle('service-window-mode',!base);
+  layout.classList.toggle('service-window-mode',!base);const editorClose=editor?.querySelector(':scope > .service-window-close');if(editorClose)editorClose.hidden=base;
   if(editor)editor.classList.toggle('service-window-active',isEditor);
   if(media)media.classList.toggle('service-window-active',isLibrary&&current==='media');
   if(projects)projects.classList.toggle('service-window-active',isLibrary&&current==='projects');
