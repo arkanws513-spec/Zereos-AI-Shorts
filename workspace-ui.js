@@ -4,6 +4,7 @@
   const nav = document.getElementById('toolNav');
   const topActions = document.querySelector('.top-actions');
   if (!nav || !topActions) return;
+  nav.classList.add('compact-launcher');
 
   const toggle = document.createElement('button');
   toggle.type = 'button';
