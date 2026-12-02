@@ -308,7 +308,7 @@ window.ZereosSwapSceneMedia=(a,b)=>{for(const map of [sceneImageObjects,sceneIma
 window.ZereosDeleteSceneMedia=index=>{if(sceneImageUrls[index])URL.revokeObjectURL(sceneImageUrls[index]);for(const map of [sceneImageObjects,sceneImageUrls,sceneImageMediaIds]){delete map[index];const keys=Object.keys(map).map(Number).filter(key=>key>index).sort((a,b)=>a-b);keys.forEach(key=>{map[key-1]=map[key];delete map[key]})}for(let i=0;i<(typeof texts==='function'?texts().length:0);i++){const state=$('sceneFileState'+i);if(state)state.textContent=sceneImageObjects[i]?'تم إرفاق صورة بهذا المشهد.':'لم تُضف صورة لهذا المشهد.'}};
 window.ZereosTrimSceneMedia=count=>{for(const key of Object.keys(sceneImageObjects).map(Number).filter(i=>i>=count)){if(sceneImageUrls[key])URL.revokeObjectURL(sceneImageUrls[key]);delete sceneImageUrls[key];delete sceneImageObjects[key];delete sceneImageMediaIds[key]}};
 function updateSceneTextPreviews(){
- const lines=typeof texts==='function'?texts():[],grid=$('sceneInputGrid'),timeline=$('sceneTimelineStrip');
+ const lines=typeof texts==='function'?texts():[],grid=$('sceneInputGrid'),timeline=$('sceneTimelineStrip'),quick=$('sceneQuickPreviewList');
  if(grid&&grid.children.length!==lines.length){
   grid.replaceChildren();
   lines.forEach((line,i)=>{
@@ -320,7 +320,7 @@ function updateSceneTextPreviews(){
    const input=document.createElement('input');input.type='file';input.accept='image/*';input.dataset.sceneImage=String(i);input.setAttribute('aria-label','اختيار صورة المشهد '+(i+1));label.append(input);
    const state=document.createElement('div');state.className='scene-file-state';state.id='sceneFileState'+i;
    const clear=document.createElement('button');clear.type='button';clear.className='btn';clear.dataset.clearScene=String(i);clear.textContent='إزالة الصورة';
-   card.append(heading,preview,preview,label,state,clear);grid.append(card);
+   card.append(heading,image,preview,label,state,clear);grid.append(card);
   });
  }
  lines.forEach((line,i)=>{
@@ -331,6 +331,7 @@ function updateSceneTextPreviews(){
  });
  const count=$('sceneImageCount');if(count)count.textContent=lines.length===1?'مشهد واحد':lines.length+' مشاهد';
  if(timeline&&timeline.children.length!==lines.length){timeline.replaceChildren();lines.forEach((line,i)=>{const b=document.createElement('button');b.type='button';b.dataset.timelineScene=String(i);b.textContent='المشهد '+(i+1);b.setAttribute('aria-label','معاينة المشهد '+(i+1));timeline.append(b)})}
+ if(quick&&quick.children.length!==lines.length){quick.replaceChildren();lines.forEach((line,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.previewScene=String(i);b.textContent='▶ معاينة المشهد '+(i+1);quick.append(b)})}
 }
 const sceneGrid=$('sceneInputGrid');
 sceneGrid?.addEventListener('change',async event=>{
