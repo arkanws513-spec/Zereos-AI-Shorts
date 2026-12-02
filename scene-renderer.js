@@ -305,11 +305,56 @@ $('applyTemplateBtn')?.addEventListener('click',()=>{setVideoTemplate(activeTemp
 $('resetTemplateBtn')?.addEventListener('click',()=>setVideoTemplate('royal'));
 const sceneImageObjects={};const sceneImageUrls={};const sceneImageMediaIds={};let currentProjectId=null;
 window.ZereosSwapSceneMedia=(a,b)=>{for(const map of [sceneImageObjects,sceneImageUrls,sceneImageMediaIds]){const left=map[a],right=map[b];if(right===undefined)delete map[a];else map[a]=right;if(left===undefined)delete map[b];else map[b]=left}for(const i of [a,b]){const state=$('sceneFileState'+i);if(state)state.textContent=sceneImageObjects[i]?'تم إرفاق صورة بهذا المشهد.':'لم تُضف صورة لهذا المشهد.'}};
-window.ZereosDeleteSceneMedia=index=>{if(sceneImageUrls[index])URL.revokeObjectURL(sceneImageUrls[index]);for(const map of [sceneImageObjects,sceneImageUrls,sceneImageMediaIds]){delete map[index];const keys=Object.keys(map).map(Number).filter(key=>key>index).sort((a,b)=>a-b);keys.forEach(key=>{map[key-1]=map[key];delete map[key]})}for(let i=Math.max(0,index-1);i<4;i++){const state=$('sceneFileState'+i);if(state)state.textContent=sceneImageObjects[i]?'تم إرفاق صورة بهذا المشهد.':'لم تُضف صورة لهذا المشهد.'}};
+window.ZereosDeleteSceneMedia=index=>{if(sceneImageUrls[index])URL.revokeObjectURL(sceneImageUrls[index]);for(const map of [sceneImageObjects,sceneImageUrls,sceneImageMediaIds]){delete map[index];const keys=Object.keys(map).map(Number).filter(key=>key>index).sort((a,b)=>a-b);keys.forEach(key=>{map[key-1]=map[key];delete map[key]})}for(let i=0;i<(typeof texts==='function'?texts().length:0);i++){const state=$('sceneFileState'+i);if(state)state.textContent=sceneImageObjects[i]?'تم إرفاق صورة بهذا المشهد.':'لم تُضف صورة لهذا المشهد.'}};
 window.ZereosTrimSceneMedia=count=>{for(const key of Object.keys(sceneImageObjects).map(Number).filter(i=>i>=count)){if(sceneImageUrls[key])URL.revokeObjectURL(sceneImageUrls[key]);delete sceneImageUrls[key];delete sceneImageObjects[key];delete sceneImageMediaIds[key]}};
-function updateSceneTextPreviews(){const lines=typeof texts==='function'?texts():[];lines.forEach((line,i)=>{const el=$('sceneTextPreview'+i);if(el)el.textContent=String(line||'').trim().slice(0,85)||'لا يوجد نص لهذا المشهد بعد'})}
-document.querySelectorAll('[data-scene-image]').forEach(input=>input.addEventListener('change',async()=>{const index=Number(input.dataset.sceneImage),file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){if($('sceneFileState'+index))$('sceneFileState'+index).textContent='الملف ليس صورة مدعومة.';input.value='';return}const url=URL.createObjectURL(file),img=new Image();img.onload=async()=>{if(sceneImageUrls[index])URL.revokeObjectURL(sceneImageUrls[index]);sceneImageUrls[index]=url;sceneImageObjects[index]=img;const state=$('sceneFileState'+index);if(state)state.textContent='جاهزة للمعاينة والتصدير: '+file.name;try{if(window.ZereosStorage?.local){const saved=await window.ZereosStorage.local.saveMedia({name:file.name,type:file.type,kind:'image',size:file.size,blob:file,projectId:currentProjectId||null,sceneIndex:index});sceneImageMediaIds[index]=saved.id;window.dispatchEvent(new Event('zereos-project-change'));if(state)state.textContent='تم حفظ الصورة مع المشروع: '+file.name}}catch(error){console.warn('تعذر حفظ صورة المشهد محليًا:',error);if(state)state.textContent='الصورة جاهزة الآن، لكن تعذر حفظها للمرة القادمة.'}drawFrame(playing?Math.max(0,performance.now()-startAt):0)};img.onerror=()=>{URL.revokeObjectURL(url);const state=$('sceneFileState'+index);if(state)state.textContent='تعذّر فتح الصورة؛ جرّب ملفًا آخر.'};img.src=url}));
-document.querySelectorAll('[data-clear-scene]').forEach(button=>button.addEventListener('click',async()=>{const i=Number(button.dataset.clearScene),mediaId=sceneImageMediaIds[i];if(sceneImageUrls[i])URL.revokeObjectURL(sceneImageUrls[i]);delete sceneImageUrls[i];delete sceneImageObjects[i];delete sceneImageMediaIds[i];const input=document.querySelector('[data-scene-image="'+i+'"]');if(input)input.value='';if($('sceneFileState'+i))$('sceneFileState'+i).textContent='لم تُضف صورة لهذا المشهد.';if(mediaId&&window.ZereosStorage?.local){try{await window.ZereosStorage.local.deleteMedia(mediaId)}catch(error){console.warn('تعذر حذف صورة المشهد من المكتبة:',error)}}window.dispatchEvent(new Event('zereos-project-change'));drawFrame(playing?Math.max(0,performance.now()-startAt):0)}));
+function updateSceneTextPreviews(){
+ const lines=typeof texts==='function'?texts():[],grid=$('sceneInputGrid'),timeline=$('sceneTimelineStrip');
+ if(grid&&grid.children.length!==lines.length){
+  grid.replaceChildren();
+  lines.forEach((line,i)=>{
+   const card=document.createElement('article');card.className='scene-input-card';card.dataset.sceneInputCard=String(i);
+   const heading=document.createElement('h4');heading.textContent='المشهد '+(i+1)+(i===0?' · الافتتاحية':i===lines.length-1?' · الخاتمة':'');
+   const preview=document.createElement('p');preview.className='note';preview.id='sceneTextPreview'+i;
+   const image=document.createElement('img');image.className='scene-image-preview';image.alt='معاينة صورة المشهد '+(i+1);image.hidden=true;
+   const label=document.createElement('label');label.className='scene-image-pick';label.append(document.createTextNode('＋ إرفاق صورة للمشهد '));
+   const input=document.createElement('input');input.type='file';input.accept='image/*';input.dataset.sceneImage=String(i);input.setAttribute('aria-label','اختيار صورة المشهد '+(i+1));label.append(input);
+   const state=document.createElement('div');state.className='scene-file-state';state.id='sceneFileState'+i;
+   const clear=document.createElement('button');clear.type='button';clear.className='btn';clear.dataset.clearScene=String(i);clear.textContent='إزالة الصورة';
+   card.append(heading,preview,preview,label,state,clear);grid.append(card);
+  });
+ }
+ lines.forEach((line,i)=>{
+  const el=$('sceneTextPreview'+i);if(el)el.textContent=String(line||'').trim().slice(0,85)||'لا يوجد نص لهذا المشهد بعد';
+  const image=grid?.querySelector('[data-scene-input-card="'+i+'"] .scene-image-preview');
+  if(image){image.hidden=!sceneImageUrls[i];if(sceneImageUrls[i])image.src=sceneImageUrls[i]}
+  const state=$('sceneFileState'+i);if(state&&sceneImageObjects[i]&&!state.textContent.trim())state.textContent='تم إرفاق صورة بهذا المشهد.';
+ });
+ const count=$('sceneImageCount');if(count)count.textContent=lines.length===1?'مشهد واحد':lines.length+' مشاهد';
+ if(timeline&&timeline.children.length!==lines.length){timeline.replaceChildren();lines.forEach((line,i)=>{const b=document.createElement('button');b.type='button';b.dataset.timelineScene=String(i);b.textContent='المشهد '+(i+1);b.setAttribute('aria-label','معاينة المشهد '+(i+1));timeline.append(b)})}
+}
+const sceneGrid=$('sceneInputGrid');
+sceneGrid?.addEventListener('change',async event=>{
+ const input=event.target.closest('[data-scene-image]');if(!input)return;
+ const index=Number(input.dataset.sceneImage),file=input.files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/')){const state=$('sceneFileState'+index);if(state)state.textContent='الملف ليس صورة مدعومة.';input.value='';return}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=async()=>{
+  if(sceneImageUrls[index])URL.revokeObjectURL(sceneImageUrls[index]);sceneImageUrls[index]=url;sceneImageObjects[index]=img;
+  const state=$('sceneFileState'+index);if(state)state.textContent='جاهزة للمعاينة والتصدير: '+file.name;updateSceneTextPreviews();
+  try{if(window.ZereosStorage?.local){const saved=await window.ZereosStorage.local.saveMedia({name:file.name,type:file.type,kind:'image',size:file.size,blob:file,projectId:currentProjectId||null,sceneIndex:index});sceneImageMediaIds[index]=saved.id;window.dispatchEvent(new Event('zereos-project-change'));if(state)state.textContent='تم حفظ الصورة مع المشروع: '+file.name}}
+  catch(error){console.warn('تعذر حفظ صورة المشهد محليًا:',error);if(state)state.textContent='الصورة جاهزة الآن، لكن تعذر حفظها للمرة القادمة.'}
+  drawFrame(playing?Math.max(0,performance.now()-startAt):0)
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);const state=$('sceneFileState'+index);if(state)state.textContent='تعذّر فتح الصورة؛ جرّب ملفًا آخر.'};img.src=url;
+});
+sceneGrid?.addEventListener('click',async event=>{
+ const button=event.target.closest('[data-clear-scene]');if(!button)return;
+ const i=Number(button.dataset.clearScene),mediaId=sceneImageMediaIds[i];if(sceneImageUrls[i])URL.revokeObjectURL(sceneImageUrls[i]);delete sceneImageUrls[i];delete sceneImageObjects[i];delete sceneImageMediaIds[i];
+ const input=sceneGrid.querySelector('[data-scene-image="'+i+'"]');if(input)input.value='';const state=$('sceneFileState'+i);if(state)state.textContent='لم تُضف صورة لهذا المشهد.';updateSceneTextPreviews();
+ if(mediaId&&window.ZereosStorage?.local){try{await window.ZereosStorage.local.deleteMedia(mediaId)}catch(error){console.warn('تعذر حذف صورة المشهد من المكتبة:',error)}}
+ window.dispatchEvent(new Event('zereos-project-change'));drawFrame(playing?Math.max(0,performance.now()-startAt):0)
+});
+updateSceneTextPreviews();
 $('previewSceneStudioBtn')?.addEventListener('click',()=>{showToolPage('script');$('resetBtn')?.click();$('playBtn')?.click()});
 $('openScriptFromStudioBtn')?.addEventListener('click',()=>showToolPage('script'));
 $('openExportFromStudioBtn')?.addEventListener('click',()=>showToolPage('export'));
