@@ -260,7 +260,7 @@ if (html) {
   if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
   if (!html.includes('src="./workspace-ui.js?v=20261202-window2"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js?v=20261202-window2', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
   if (!html.includes('id="sceneInputGrid"') || !html.includes('id="sceneQuickPreviewList"') || !sceneRenderer.includes('data-scene-input-card') || !sceneRenderer.includes('sceneImageCount') || !appScript.includes("button.dataset.previewScene")) fail('Scene image cards, preview controls and timeline must follow the selected scene count.');
-  if (!html.includes('src="./scene-renderer.js?v=20261202-scenes"') || !serviceWorker.includes("new URL('scene-renderer.js?v=20261202-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('app.js?v=20261202-window2', BASE_URL).href")) fail('The updated dynamic scene and workspace assets must be available offline.');
+  if (!html.includes('src="./scene-renderer.js?v=20261202-textframe1"') || !serviceWorker.includes("new URL('scene-renderer.js?v=20261202-textframe1', BASE_URL).href") || !serviceWorker.includes("new URL('app.js?v=20261202-window2', BASE_URL).href")) fail('The updated dynamic scene and workspace assets must be available offline.');
   if (!sceneEditor.includes('data-scene-duration') || !sceneEditor.includes('zereos-scene-durations-v1') || !sceneRenderer.includes('durations.join')) fail('Per-scene duration controls must persist and drive the rendered timeline.');
   if (!process.exitCode) pass('Variable scene editor, per-scene timing, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
@@ -310,13 +310,16 @@ if (html) {
   const drawTextStart = sceneRenderer.indexOf('function drawTextBlock(');
   const drawTextEnd = sceneRenderer.indexOf('let importedSceneImage=', drawTextStart);
   const drawTextSource = drawTextStart >= 0 && drawTextEnd > drawTextStart ? sceneRenderer.slice(drawTextStart, drawTextEnd) : '';
-  const templateRoute = drawTextSource.indexOf("if(isImageTemplate(activeTemplate))");
+  const templateRoute = drawTextSource.indexOf("if(isImageTemplate(activeTemplate)&&frame!=='none'&&frame!=='elegantFrame')");
   const animationMutation = drawTextSource.indexOf("if(anim==='wordByWord'");
   if (!source.includes('function selectTemplateCaptionPage(') || !source.includes('selectTemplateCaptionPage(pages,progress,anim)')) {
     fail('Template-specific caption pagination and page-local text animation are missing.');
   } else if (templateRoute < 0 || animationMutation < 0 || templateRoute > animationMutation) {
     fail('Template captions must paginate the complete scene text before applying page-local text animation.');
   } else if (!process.exitCode) pass('Template pagination preserves full text and animates each caption page independently.');
+  if (!html.includes('<option value="elegantFrame">برواز أنيق</option>') || !html.includes('<option value="none">بدون إطار</option>') || !html.includes('كتابة تدريجية على الصفحة')) fail('The editor must offer typed-on-page text with elegant-frame and no-frame choices.');
+  if (!drawTextSource.includes("frame!=='none'&&frame!=='elegantFrame'") || !drawTextSource.includes("else if(frame==='ornate'||frame==='elegantFrame')") || !drawTextSource.includes("else if(frame!=='none')")) fail('Text frame selection must apply consistently across image and standard templates.');
+  if (!process.exitCode) pass('Typed-on-page text, elegant frame and transparent no-frame rendering are covered.');
   if (source.includes('function fitTemplateLines(')) fail('Unused fitTemplateLines helper should be removed to avoid duplicate layout paths.');
 
   if (/speechSynthesis|SpeechSynthesisUtterance|deviceVoicePanel|readSceneBtn|readAllBtn|stopVoiceBtn/.test(source)) {
