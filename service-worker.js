@@ -1,7 +1,7 @@
 /* ZEREOS app shell cache. Large model/WASM assets are intentionally not precached. */
 'use strict';
 
-const CACHE_NAME = 'zereos-shell-v26';
+const CACHE_NAME = 'zereos-shell-v27';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
@@ -9,7 +9,7 @@ const SHELL_URLS = [
   new URL('storage.js', BASE_URL).href,
   new URL('scene-renderer.js?v=20261202-textframe1', BASE_URL).href,
   new URL('app.js?v=20261202-window2', BASE_URL).href,
-  new URL('scene-editor.js?v=20261202-duration1', BASE_URL).href,
+  new URL('scene-editor.js?v=20261202-fold1', BASE_URL).href,
   new URL('scene-editor.css', BASE_URL).href,
   new URL('audio-workflows.js', BASE_URL).href,
   new URL('project-library.js', BASE_URL).href,
