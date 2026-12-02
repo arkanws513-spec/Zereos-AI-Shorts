@@ -58,7 +58,7 @@ if (html) {
   if (!/<script\b[^>]*src=["']\.\/storage\.js["']/i.test(html)) fail('index.html does not load ./storage.js.');
   else pass('Storage adapter is linked from the app shell.');
   if (!/<script\b[^>]*src=["']\.\/app\.js(?:\?[^"']*)?["']/i.test(html)) fail('index.html does not load ./app.js.');
-  if (!/<link\b[^>]*href=["']\.\/app\.css["']/i.test(html)) fail('index.html does not load ./app.css.');
+  if (!/<link\\b[^>]*href=["']\\.\\/app\\.css(?:\\?[^"']*)?["']/i.test(html)) fail('index.html does not load ./app.css.');
   else if (!process.exitCode) pass('Main app logic and styles are separated into version-controlled files.');
 
   const visibleMarkup = html.replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '')
