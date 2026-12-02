@@ -202,6 +202,7 @@
     id:currentProjectId,name:document.title.includes('ZEREOS')?'مشروع ZEREOS':'مشروع فيديو',activeTemplate,
     sceneImageMediaIds:{...sceneImageMediaIds},
     sceneTexts:window.ZereosGetSceneTexts?.()||texts(),
+    sceneDurations:window.ZereosGetSceneDurations?.()||[],
     editor:{scriptTitle:$('scriptTitle').value,scriptBody1:$('scriptBody1').value,scriptBody2:$('scriptBody2').value,scriptCta:$('scriptCta').value,bgStyle:$('bgStyle').value,fontFamily:$('fontFamily').value,fontSize:$('fontSize').value,sceneSeconds:$('sceneSeconds').value,imageMotion:$('imageMotion')?.value||'cinematic',textAnimation:$('textAnimation')?.value||'fadeUp',graphicFrame:$('graphicFrame')?.value||'ornate',sceneTransition:$('sceneTransition')?.value||'fade',exportProfile:$('exportProfile')?.value||'standard',glowIntensity:$('glowIntensity')?.value||'18',captionStyle:$('captionStyle')?.value||'clean',dust:$('dust').checked,seal:$('seal').checked,captions:$('captions').checked,music:$('music').value,volume:$('volume').value,narrationVolume:$('narrationVolume')?.value||'1',outputFormat:$('outputFormat')?.value||'shorts',youtubeTitle:$('youtubeTitle')?.value||'',youtubeDescription:$('youtubeDescription')?.value||'',youtubeTags:$('youtubeTags')?.value||'',youtubeChapters:$('youtubeChapters')?.value||''},
     imageMediaId:importedSceneMediaId||null,
     videoMediaId:importedSceneVideoMediaId||null,
@@ -218,6 +219,7 @@
     for(const [index,id] of Object.entries(p.sceneImageMediaIds||{})){try{const asset=await window.ZereosStorage.local.getMedia(id);if(!asset?.blob)continue;const url=URL.createObjectURL(asset.blob),img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});sceneImageUrls[index]=url;sceneImageObjects[index]=img;sceneImageMediaIds[index]=asset.id;const state=$('sceneFileState'+index);if(state)state.textContent='تم استعادة الصورة: '+asset.name}catch(error){console.warn('تعذر استعادة صورة المشهد '+index,error)}}
     Object.entries(p.editor).forEach(([id,value])=>{const el=$(id);if(!el)return;if(el.type==='checkbox')el.checked=!!value;else el.value=value});
     window.ZereosSetSceneTexts?.(Array.isArray(p.sceneTexts)?p.sceneTexts:texts());
+    window.ZereosSetSceneDurations?.(Array.isArray(p.sceneDurations)?p.sceneDurations:[]);
     window.ZereosTrimSceneMedia?.(texts().length);
     narrationScriptSnapshot=texts().map(line=>String(line||'').trim()).join('\n');
     window.ZereosApplyVideoFormat?.(p.editor.outputFormat||'shorts');
