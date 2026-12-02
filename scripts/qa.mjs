@@ -310,7 +310,7 @@ if (html) {
   const drawTextStart = sceneRenderer.indexOf('function drawTextBlock(');
   const drawTextEnd = sceneRenderer.indexOf('let importedSceneImage=', drawTextStart);
   const drawTextSource = drawTextStart >= 0 && drawTextEnd > drawTextStart ? sceneRenderer.slice(drawTextStart, drawTextEnd) : '';
-  const templateRoute = drawTextSource.indexOf("if(isImageTemplate(activeTemplate))");
+  const templateRoute = drawTextSource.indexOf("if(isImageTemplate(activeTemplate)&&frame!=='none'&&frame!=='elegantFrame')");
   const animationMutation = drawTextSource.indexOf("if(anim==='wordByWord'");
   if (!source.includes('function selectTemplateCaptionPage(') || !source.includes('selectTemplateCaptionPage(pages,progress,anim)')) {
     fail('Template-specific caption pagination and page-local text animation are missing.');
