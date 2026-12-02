@@ -8,6 +8,7 @@
  function sceneDurations(){return cards().map(card=>Math.max(1,Math.min(30,Number(card.querySelector('[data-scene-duration]')?.value)||Number($('sceneSeconds')?.value)||4)))}
  function saveSceneDurations(){savedDurations=sceneDurations();try{localStorage.setItem('zereos-scene-durations-v1',JSON.stringify(savedDurations))}catch(_){} }
  window.ZereosGetSceneDurations=sceneDurations;
+ window.ZereosSetSceneDurations=values=>{if(!Array.isArray(values))return;cards().forEach((card,i)=>{const input=card.querySelector('[data-scene-duration]');if(input)input.value=String(Math.max(1,Math.min(30,Number(values[i])||Number($('sceneSeconds')?.value)||4)))});saveSceneDurations();window.ZereosRefreshSceneTimeline?.()};
  const toolbar=document.createElement('div');toolbar.className='scene-editor-toolbar tool-actions';toolbar.innerHTML='<label class="scene-count-control" for="sceneCountSelect">عدد المشاهد <select id="sceneCountSelect" aria-label="اختر عدد المشاهد"></select></label><span class="badge" id="sceneCount">مشهد واحد</span><button class="btn primary" id="addSceneBtn" type="button">＋ إضافة مشهد</button><span class="filehint">من مشهد واحد إلى ٤٠ مشهدًا — اختر العدد كما تريد</span>';
  list.before(toolbar);
  function cards(){return [...list.querySelectorAll('[data-scene-card]')]}
