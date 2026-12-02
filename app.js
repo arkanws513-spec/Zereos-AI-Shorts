@@ -348,7 +348,7 @@ recording=false;window.ZereosRecording=false;$('exportBtn').disabled=false;$('ex
 }
 }
 connectNarrationEditor();connectTimedSubtitles();
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));document.querySelectorAll('[data-preview-scene]').forEach(b=>b.addEventListener('click',()=>playSingleScene(b.dataset.previewScene)));$('sceneTimelineStrip')?.addEventListener('click',event=>{const button=event.target.closest('[data-timeline-scene]');if(button)playSingleScene(button.dataset.timelineScene)});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));$('sceneQuickPreviewList')?.addEventListener('click',event=>{const button=event.target.closest('[data-preview-scene]');if(button)playSingleScene(button.dataset.previewScene)});$('sceneTimelineStrip')?.addEventListener('click',event=>{const button=event.target.closest('[data-timeline-scene]');if(button)playSingleScene(button.dataset.timelineScene)});
 $('playBtn').addEventListener('click',startPreview);$('resetBtn').addEventListener('click',resetPreview);$('exportBtn').addEventListener('click',exportVideo);
 $('randomBtn').addEventListener('click',()=>fillPreset(presets[Math.floor(Math.random()*presets.length)]));
 ['scriptTitle','scriptBody1','scriptBody2','scriptCta','bulkText','bgStyle','fontFamily','fontSize','sceneSeconds','imageMotion','textAnimation','graphicFrame','sceneTransition','exportProfile','glowIntensity','dust','seal','captions','captionStyle','music','volume','narrationVolume'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',update)});$('exportThumbBtn')?.addEventListener('click',exportThumbnail);
