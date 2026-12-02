@@ -217,7 +217,7 @@ function drawTextBlock(text,scene,t,sceneElapsed=0,sceneDuration=Number($('scene
  const anim=$('textAnimation')?.value||'fadeUp',frame=$('graphicFrame')?.value||'ornate';
  const progress=Math.max(0,Math.min(1,sceneElapsed/Math.max(1,sceneDuration)));
  const glowIntensity=Number($('glowIntensity')?.value??18);
- if(isImageTemplate(activeTemplate)){
+ if(isImageTemplate(activeTemplate)&&frame!=='none'&&frame!=='elegantFrame'){
   drawTemplateCaption(text,scene,t,sceneElapsed,sceneDuration,fontName,size,anim,progress,glowIntensity);return;
  }
  if(anim==='wordByWord'&&String(text||'').trim()){
