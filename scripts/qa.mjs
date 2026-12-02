@@ -258,8 +258,10 @@ if (html) {
   if (!serviceWorker.includes("new URL('scene-editor.js?v=20261123-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
   if (!sceneEditor.includes('while(scenes.length<1)') || !sceneEditor.includes('sceneCountSelect') || !sceneEditor.includes('remove.disabled=scenes.length<=1')) fail('Scene count must be user-selectable down to one scene.');
   if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
-  if (!html.includes('src="./workspace-ui.js"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
-  if (!process.exitCode) pass('Variable scene editor, project persistence and offline assets are covered.');
+  if (!html.includes('src="./workspace-ui.js?v=20261202-window2"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js?v=20261202-window2', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
+  if (!html.includes('id="sceneInputGrid"') || !html.includes('id="sceneQuickPreviewList"') || !sceneRenderer.includes('data-scene-input-card') || !sceneRenderer.includes('sceneImageCount') || !sceneRenderer.includes('data-preview-scene')) fail('Scene image cards, preview controls and timeline must follow the selected scene count.');
+  if (!html.includes('src="./scene-renderer.js?v=20261202-scenes"') || !serviceWorker.includes("new URL('scene-renderer.js?v=20261202-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('app.js?v=20261202-window2', BASE_URL).href")) fail('The updated dynamic scene and workspace assets must be available offline.');
+  if (!process.exitCode) pass('Variable scene editor, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
   if (!source.includes('function wordTimings(') || !source.includes('function exportWordSubtitles(') || !source.includes('lineTimingWeight(')) fail('Estimated word timing and word-level subtitle export are missing.');
   for (const feature of [
