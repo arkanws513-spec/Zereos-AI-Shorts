@@ -58,7 +58,7 @@ if (html) {
   if (!/<script\b[^>]*src=["']\.\/storage\.js["']/i.test(html)) fail('index.html does not load ./storage.js.');
   else pass('Storage adapter is linked from the app shell.');
   if (!/<script\b[^>]*src=["']\.\/app\.js(?:\?[^"']*)?["']/i.test(html)) fail('index.html does not load ./app.js.');
-  if (!/<link\b[^>]*href=["']\.\/app\.css["']/i.test(html)) fail('index.html does not load ./app.css.');
+  if (!/<link\b[^>]*href=["']\.\/app\.css(?:\?[^"']*)?["']/i.test(html)) fail('index.html does not load ./app.css.');
   else if (!process.exitCode) pass('Main app logic and styles are separated into version-controlled files.');
 
   const visibleMarkup = html.replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '')
@@ -258,8 +258,10 @@ if (html) {
   if (!serviceWorker.includes("new URL('scene-editor.js?v=20261123-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
   if (!sceneEditor.includes('while(scenes.length<1)') || !sceneEditor.includes('sceneCountSelect') || !sceneEditor.includes('remove.disabled=scenes.length<=1')) fail('Scene count must be user-selectable down to one scene.');
   if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
-  if (!html.includes('src="./workspace-ui.js"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
-  if (!process.exitCode) pass('Variable scene editor, project persistence and offline assets are covered.');
+  if (!html.includes('src="./workspace-ui.js?v=20261202-window2"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js?v=20261202-window2', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
+  if (!html.includes('id="sceneInputGrid"') || !html.includes('id="sceneQuickPreviewList"') || !sceneRenderer.includes('data-scene-input-card') || !sceneRenderer.includes('sceneImageCount') || !appScript.includes("button.dataset.previewScene")) fail('Scene image cards, preview controls and timeline must follow the selected scene count.');
+  if (!html.includes('src="./scene-renderer.js?v=20261202-scenes"') || !serviceWorker.includes("new URL('scene-renderer.js?v=20261202-scenes', BASE_URL).href") || !serviceWorker.includes("new URL('app.js?v=20261202-window2', BASE_URL).href")) fail('The updated dynamic scene and workspace assets must be available offline.');
+  if (!process.exitCode) pass('Variable scene editor, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
   if (!source.includes('function wordTimings(') || !source.includes('function exportWordSubtitles(') || !source.includes('lineTimingWeight(')) fail('Estimated word timing and word-level subtitle export are missing.');
   for (const feature of [
@@ -402,7 +404,7 @@ if (html) {
       !appShellPath || !serviceWorker.includes("new URL('" + appShellPath + "', BASE_URL).href") ||
       !serviceWorker.includes("new URL('audio-workflows.js', BASE_URL).href") ||
       !serviceWorker.includes("new URL('project-library.js', BASE_URL).href") ||
-      !serviceWorker.includes("new URL('app.css', BASE_URL).href") ||
+      !serviceWorker.includes("new URL('app.css?v=20261202-window2', BASE_URL).href") ||
       !serviceWorker.includes("fetch(request, { cache: 'no-cache' })")) {
     fail('Service worker must refresh app-shell assets from the network before using cached copies.');
   }

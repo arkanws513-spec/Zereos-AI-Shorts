@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080c16"><meta name="description" content="استوديو ZEREOS AI لإنتاج فيديوهات YouTube وShorts مع المشاهد والتعليق الصوتي وأدوات تجهيز النشر."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/zereos-icon.svg" type="image/svg+xml"><title>ZEREOS AI Studio | استوديو إنتاج الفيديو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./studio-pro.css"><link rel="stylesheet" href="./scene-editor.css"><script src="./storage.js"></script>
+<link rel="stylesheet" href="./app.css?v=20261202-window2"><link rel="stylesheet" href="./studio-pro.css"><link rel="stylesheet" href="./scene-editor.css"><script src="./storage.js"></script>
 
 </head>
 <body>
@@ -19,8 +19,8 @@
 <button class="nav-item" data-page="style" type="button"><span class="nav-icon">✧</span><span>التصميم</span></button>
 <button class="nav-item" data-page="sceneStudioPage" type="button"><span class="nav-icon">🎬</span><span>صناعة المشاهد</span></button>
 <button class="nav-item" data-page="templatesPage" type="button"><span class="nav-icon">✦</span><span>قوالب الفيديو</span></button>
-<a class="nav-item" href="./video-studio.html"><span class="nav-icon">✂</span><span>تحرير فيديو جاهز</span></a>
-<a class="nav-item" href="./photo-studio.html"><span class="nav-icon">▧</span><span>فيديو من الصور والموسيقى</span></a>
+<a class="nav-item" href="./video-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">✂</span><span>تحرير فيديو جاهز</span></a>
+<a class="nav-item" href="./photo-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">▧</span><span>فيديو من الصور والموسيقى</span></a>
 <button class="nav-item" data-page="export" type="button"><span class="nav-icon">⇩</span><span>التصدير</span></button>
 </div></details>
 <details class="nav-group"><summary>الصوت والتعليق</summary><div class="nav-group-items">
@@ -29,8 +29,8 @@
 <button class="nav-item" data-page="neuralVoicePage" type="button"><span class="nav-icon">◉</span><span>المحرك العصبي</span></button>
 <button class="nav-item" data-page="voiceLibraryPage" type="button"><span class="nav-icon">▤</span><span>مكتبة الأصوات</span></button>
 <a class="nav-item" href="https://wevolabs.com/ar" target="_blank" rel="noopener noreferrer" aria-label="فتح أداة تحويل النص العربي إلى صوت في تبويب جديد"><span class="nav-icon">♫</span><span>صوت عربي مجاني ↗</span></a>
-<a class="nav-item" href="./music-studio.html"><span class="nav-icon">♫</span><span>استوديو الموسيقى</span></a>
-<a class="nav-item" href="./quran-studio.html"><span class="nav-icon">۞</span><span>استوديو القرآن</span></a>
+<a class="nav-item" href="./music-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">♫</span><span>استوديو الموسيقى</span></a>
+<a class="nav-item" href="./quran-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">۞</span><span>استوديو القرآن</span></a>
 </div></details>
 <details class="nav-group"><summary>المكتبة والمشاريع</summary><div class="nav-group-items">
 <button class="nav-item" data-page="media" type="button"><span class="nav-icon">▧</span><span>مكتبة الوسائط</span></button>
@@ -40,7 +40,7 @@
 <button class="nav-item" data-page="avatarPage" type="button"><span class="nav-icon">◉</span><span>الأفاتار المتحدث</span></button>
 </div></details>
 </aside>
-<section class="panel preview"><div class="panelhead"><span>◉ معاينة الفيديو · 9:16</span><span class="badge" id="clock">00:00 / 00:16</span></div><div class="canvas-wrap"><canvas id="videoCanvas" width="720" height="1280"></canvas></div><div class="progress"><span id="progress"></span></div><div class="scene-timeline" id="sceneTimelineStrip" aria-label="الخط الزمني للمشاهد"><button type="button" data-timeline-scene="0">المشهد 1</button><button type="button" data-timeline-scene="1">المشهد 2</button><button type="button" data-timeline-scene="2">المشهد 3</button><button type="button" data-timeline-scene="3">المشهد 4</button></div><div class="controls"><button class="btn primary" id="playBtn">▶ تشغيل المعاينة</button><button class="btn" id="resetBtn">↺ إعادة</button></div><div class="status" id="status" aria-live="polite">عدّل النص ثم شغّل المعاينة أو صدّر الفيديو.</div><div class="field export-profile"><label for="exportProfile">جودة التصدير</label><select id="exportProfile"><option value="mobile">خفيف للمشاركة · 720×1280 / 24fps</option><option value="standard" selected>قياسي · 720×1280 / 30fps</option><option value="high">جودة مرتفعة · 720×1280 / 30fps</option></select><p class="note">يوازن الملف الخفيف بين الحجم والجودة، بينما يستخدم الوضع المرتفع معدل بيانات أكبر. دعم MP4 يعتمد على المتصفح.</p></div><button class="btn export" id="exportBtn">● إنشاء وتنزيل الفيديو بالصوت</button><button class="btn" id="exportThumbBtn" type="button">▧ حفظ غلاف الفيديو PNG</button><p class="note">يختار التطبيق أولًا صيغة MP4 إذا كان المتصفح يدعمها، وإلا يستخدم WebM؛ لذلك قد تختلف الصيغة وقابلية المشاركة حسب الجهاز والمتصفح. يُضمَّن ملف التعليق الصوتي المرفق والموسيقى في الفيديو النهائي؛ لا يعتمد التصدير على صوت الجهاز.</p></section>
+<section class="panel preview"><div class="panelhead"><span>◉ معاينة الفيديو · 9:16</span><span class="badge" id="clock">00:00 / 00:16</span></div><div class="canvas-wrap"><canvas id="videoCanvas" width="720" height="1280"></canvas></div><div class="progress"><span id="progress"></span></div><div class="scene-timeline" id="sceneTimelineStrip" aria-label="الخط الزمني للمشاهد"></div><div class="controls"><button class="btn primary" id="playBtn">▶ تشغيل المعاينة</button><button class="btn" id="resetBtn">↺ إعادة</button></div><div class="status" id="status" aria-live="polite">عدّل النص ثم شغّل المعاينة أو صدّر الفيديو.</div><div class="field export-profile"><label for="exportProfile">جودة التصدير</label><select id="exportProfile"><option value="mobile">خفيف للمشاركة · 720×1280 / 24fps</option><option value="standard" selected>قياسي · 720×1280 / 30fps</option><option value="high">جودة مرتفعة · 720×1280 / 30fps</option></select><p class="note">يوازن الملف الخفيف بين الحجم والجودة، بينما يستخدم الوضع المرتفع معدل بيانات أكبر. دعم MP4 يعتمد على المتصفح.</p></div><button class="btn export" id="exportBtn">● إنشاء وتنزيل الفيديو بالصوت</button><button class="btn" id="exportThumbBtn" type="button">▧ حفظ غلاف الفيديو PNG</button><p class="note">يختار التطبيق أولًا صيغة MP4 إذا كان المتصفح يدعمها، وإلا يستخدم WebM؛ لذلك قد تختلف الصيغة وقابلية المشاركة حسب الجهاز والمتصفح. يُضمَّن ملف التعليق الصوتي المرفق والموسيقى في الفيديو النهائي؛ لا يعتمد التصدير على صوت الجهاز.</p></section>
 <section class="z-page hidden" id="voiceDesignPage" hidden><div class="z-hero"><span class="eyebrow">VOICE DESIGN STUDIO</span><h2>استوديو تصميم الأصوات</h2><p>حوّل النص إلى تعليق سينمائي، واضبط شخصية الراوي ثم استمع واحفظ النتيجة في مكتبتك.</p><span class="z-hero-icon">♫</span></div></section><section class="z-page hidden" id="neuralVoicePage" hidden><div class="z-hero"><span class="eyebrow">NEURAL VOICE ENGINE</span><h2>المحرك الصوتي العصبي</h2><p>توليد صوت عربي داخل المتصفح مع معاينة مباشرة وحفظ محلي لملفاتك.</p><span class="z-hero-icon">◉</span></div></section><section class="z-page hidden" id="voiceLibraryPage" hidden><div class="z-hero"><span class="eyebrow">YOUR VOICE LIBRARY</span><h2>مكتبة الأصوات</h2><p>كل التسجيلات التي أنشأتها أو أضفتها، منظمة في مكان واحد. اختر ملفًا للاستماع أو استخدامه في الفيديو.</p><span class="z-hero-icon">▤</span></div></section>
 <section class="z-page hidden" id="templatesPage" hidden>
 <div class="z-hero"><span class="eyebrow">CINEMATIC TEMPLATE GALLERY</span><h2>معرض قوالب الفيديو</h2><p>اختَر لغة بصرية مختلفة، لا مجرد لون: مدارات كونية، واجهات مستقبلية، موجات بحرية، مخطوطات، شظايا كريستالية وغيرها. تتغير الرسومات والتكوينات مع زمن الفيديو وتظهر في التصدير أيضًا.</p><span class="z-hero-icon">✦</span></div>
@@ -88,19 +88,15 @@
 </div></div>
 </section>
 <section class="z-page hidden" id="sceneStudioPage" hidden>
-<div class="z-hero"><span class="eyebrow">SCENE-BY-SCENE VIDEO STUDIO</span><h2>استوديو صناعة الفيديو بالمشاهد</h2><p>أنشئ فيديو من مشاهد متعددة: رتّب النصوص، واربط أول أربعة مشاهد بصور، ثم أضف الصوت وصدّر النتيجة.</p><span class="z-hero-icon">🎬</span></div>
+<div class="z-hero"><span class="eyebrow">SCENE-BY-SCENE VIDEO STUDIO</span><h2>استوديو صناعة الفيديو بالمشاهد</h2><p>أنشئ فيديو من مشاهد متعددة: رتّب النصوص، واربط كل مشهد بصورته الخاصة، ثم أضف الصوت وصدّر النتيجة.</p><span class="z-hero-icon">🎬</span></div>
 <div class="method-banner"><strong>طريقة العمل:</strong> أضف صورة لكل لقطة من هاتفك. ستظهر الصورة خلال توقيت المشهد المحدد، مع حركة الكاميرا والنص والتعليق الصوتي عند التصدير. إذا تركت لقطة فارغة، سيستخدم التطبيق الخلفية السينمائية المختارة.</div>
-<div class="panel"><div class="panelhead"><span>خطّ زمني بصري</span><span class="badge">9:16</span></div><div class="scene-input-grid">
-<div class="scene-input-card"><h4>المشهد ١ · الافتتاحية</h4><p class="note" id="sceneTextPreview0">لقطة افتتاحية</p><input type="file" accept="image/*" data-scene-image="0" aria-label="صورة المشهد الأول"><div class="scene-file-state" id="sceneFileState0">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="0">إزالة الصورة</button></div>
-<div class="scene-input-card"><h4>المشهد ٢ · الحدث</h4><p class="note" id="sceneTextPreview1">لقطة الحدث</p><input type="file" accept="image/*" data-scene-image="1" aria-label="صورة المشهد الثاني"><div class="scene-file-state" id="sceneFileState1">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="1">إزالة الصورة</button></div>
-<div class="scene-input-card"><h4>المشهد ٣ · التفصيل</h4><p class="note" id="sceneTextPreview2">لقطة تفصيلية</p><input type="file" accept="image/*" data-scene-image="2" aria-label="صورة المشهد الثالث"><div class="scene-file-state" id="sceneFileState2">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="2">إزالة الصورة</button></div>
-<div class="scene-input-card"><h4>المشهد ٤ · الخاتمة</h4><p class="note" id="sceneTextPreview3">لقطة ختامية</p><input type="file" accept="image/*" data-scene-image="3" aria-label="صورة المشهد الرابع"><div class="scene-file-state" id="sceneFileState3">لم تُضف صورة لهذا المشهد.</div><button class="btn" type="button" data-clear-scene="3">إزالة الصورة</button></div>
-</div><div class="tool-actions"><button class="btn primary" id="previewSceneStudioBtn" type="button">▶ معاينة الفيديو من البداية</button><button class="btn" id="openScriptFromStudioBtn" type="button">✎ تعديل نص المشاهد</button><button class="btn" id="openExportFromStudioBtn" type="button">⇩ الانتقال للتصدير</button></div><p class="note">الصور المختارة تُستخدم داخل المتصفح الحالي ولا تُرفع إلى خادم. احتفظ بنسخك الأصلية؛ وقد تحتاج إلى إعادة اختيار الصور إذا فتحت التطبيق في متصفح أو جهاز آخر.</p></div>
+<div class="panel"><div class="panelhead"><span>صور المشاهد</span><span class="badge" id="sceneImageCount">مشهد واحد</span></div><p class="note">تتغير بطاقات الصور تلقائيًا مع عدد المشاهد الذي تختاره في محرر المحتوى.</p><div class="scene-input-grid" id="sceneInputGrid" aria-live="polite">
+<!-- بطاقات الصور تُنشأ تلقائيًا بحسب عدد المشاهد --></div><div class="tool-actions"><button class="btn primary" id="previewSceneStudioBtn" type="button">▶ معاينة الفيديو من البداية</button><button class="btn" id="openScriptFromStudioBtn" type="button">✎ تعديل نص المشاهد</button><button class="btn" id="openExportFromStudioBtn" type="button">⇩ الانتقال للتصدير</button></div><p class="note">الصور المختارة تُستخدم داخل المتصفح الحالي ولا تُرفع إلى خادم. احتفظ بنسخك الأصلية؛ وقد تحتاج إلى إعادة اختيار الصور إذا فتحت التطبيق في متصفح أو جهاز آخر.</p></div>
 </section>
 <section class="tool-page" id="editorWorkspace">
-<div class="editor-heading"><div><h2 id="workspaceTitle">المحتوى والمشاهد</h2><p id="workspaceDescription">اكتب القصة ووزّعها على أربعة مشاهد.</p></div><span class="badge">مساحة العمل</span></div>
+<div class="editor-heading"><div><h2 id="workspaceTitle">المحتوى والمشاهد</h2><p id="workspaceDescription">اكتب قصتك واختر عدد المشاهد الذي يناسب الفيديو.</p></div><span class="badge">مساحة العمل</span></div>
 <div class="tabs"><button class="tab active" data-tab="script">✎ المحتوى</button><button class="tab" data-tab="style">✧ التصميم</button><button class="tab" data-tab="audio">♫ الصوت</button></div>
-<div class="panel" id="tab-script"><h3 class="smalltitle">نص الفيديو والمشاهد</h3><div class="tool-actions" aria-label="معاينة مشهد منفرد"><button class="btn" type="button" data-preview-scene="0">▶ معاينة المشهد 1</button><button class="btn" type="button" data-preview-scene="1">▶ معاينة المشهد 2</button><button class="btn" type="button" data-preview-scene="2">▶ معاينة المشهد 3</button><button class="btn" type="button" data-preview-scene="3">▶ معاينة المشهد 4</button></div><p class="note">أضف مشاهد ورتّبها من أدوات كل مشهد. التوقيت يتوزع تلقائيًا على مدة التعليق الصوتي.</p><div class="fields"><div class="scene-editor-list" id="sceneEditorList">
+<div class="panel" id="tab-script"><h3 class="smalltitle">نص الفيديو والمشاهد</h3><div class="tool-actions" id="sceneQuickPreviewList" aria-label="معاينة مشهد منفرد"></div><p class="note">أضف مشاهد ورتّبها من أدوات كل مشهد. التوقيت يتوزع تلقائيًا على مدة التعليق الصوتي.</p><div class="fields"><div class="scene-editor-list" id="sceneEditorList">
 <div class="field scene-editor-card" data-scene-card><label for="scriptTitle">المشهد 1 · الافتتاحية</label><textarea id="scriptTitle" data-scene-text>سأل شابٌ حكيماً: متى أعرف أنني أسير في الطريق الصحيح؟</textarea></div>
 <div class="field scene-editor-card" data-scene-card><label for="scriptBody1">المشهد 2 · الجواب</label><textarea id="scriptBody1" data-scene-text>ابتسم الحكيم وقال: عندما تتعب... ولا تفكر في التراجع.</textarea></div>
 <div class="field scene-editor-card" data-scene-card><label for="scriptBody2">المشهد 3 · المغزى</label><textarea id="scriptBody2" data-scene-text>لأن الذي يصعد الجبل... هو الوحيد الذي يشعر بثقل الطريق.</textarea></div>
@@ -153,8 +149,8 @@
 </div></div>
 <div class="panel hidden" id="tab-export"><h3 class="smalltitle">تصدير الفيديو والمشروع</h3><p class="note">راجع المشاهد في المعاينة، ثم أنشئ الفيديو. سيختار التطبيق صيغة مدعومة في متصفحك. الصوت الذي يُصدّر حاليًا هو الموسيقى والتسجيل الصوتي الذي أضفته؛ قراءة النص عبر أصوات النظام للمعاينة فقط.</p><div class="tool-card"><h4>الفيديو النهائي</h4><p class="note">المقاس الرأسي 9:16 · أربعة مشاهد · ترجمة قابلة للتنزيل بصيغة SRT.</p><button class="btn export" id="exportFromPageBtn" type="button">● إنشاء وتنزيل الفيديو</button><div class="tool-actions"><button class="btn" id="srtFromPageBtn" type="button">⇩ تنزيل الترجمة SRT</button></div></div><div class="tool-card"><h4>ملف المشروع</h4><p class="note">يُحفظ المشروع تلقائيًا على هذا الجهاز. يمكنك تصدير ملف JSON مع الوسائط المرتبطة به لنقله إلى جهاز آخر.</p><div class="tool-actions"><button class="btn primary" id="exportProjectFromPageBtn" type="button">تصدير المشروع ووسائطه</button><label class="btn" for="importProjectFile">استيراد مشروع</label></div></div></div>
 </section></main><footer class="footer">ZEREOS AI Shorts · استوديو فيديوهات عربية · 2026</footer>
-<script src="./scene-renderer.js"></script>
-<script src="./app.js?v=20261123-youtube"></script>
+<script src="./scene-renderer.js?v=20261202-scenes"></script>
+<script src="./app.js?v=20261202-window2"></script>
 <script src="./scene-editor.js?v=20261123-scenes"></script>
 <script src="./audio-workflows.js"></script>
 <script src="./project-library.js"></script>
@@ -390,6 +386,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  filterNav();
 })();
 </script>
-<script src="./studio-pro.js"></script><script src="./workspace-ui.js"></script>
+<script src="./studio-pro.js"></script><script src="./workspace-ui.js?v=20261202-window2"></script>
 <script src="./youtube-studio.js?v=20261123-youtube"></script>
 </body></html>
