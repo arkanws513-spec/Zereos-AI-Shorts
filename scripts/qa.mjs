@@ -155,6 +155,7 @@ if (buildWorkflow) {
 }
 
 if (ttsEngine && realAvatar && avatarStudio && html) {
+  if (!serviceWorker.includes("new URL('tts-engine.js?v=1', BASE_URL).href") || serviceWorker.includes("new URL('tts-engine.js', BASE_URL).href")) fail('The versioned local TTS module URL must exactly match the service-worker cache entry.');
   if (!html.includes("import('./tts-engine.js?v=1')") || !realAvatar.includes('import("./tts-engine.js?v=1")')) {
     fail('The main editor and real-avatar studio must use the shared local TTS loader.');
   }
@@ -266,7 +267,7 @@ if (html) {
   if (!sceneEditor.includes('data-scene-toggle') || !sceneEditor.includes("classList.toggle('is-collapsed')") || !sceneEditor.includes("addEventListener('focusin'") || !sceneEditor.includes('aria-expanded')) fail('Scene cards must support accessible collapse/expand and auto-expand when editing.');
   if (!sceneEditor.includes('data-scene-text') || !sceneEditorCss.includes('.scene-editor-card.is-collapsed>[data-scene-text]')) fail('Collapsed scene cards must hide every scene text input type, including the legacy final-scene input.');
   if (!sceneRenderer.includes('scene-card-media-shortcut') || !sceneRenderer.includes('zereos-open-scene-media') || !sceneEditor.includes('data-open-scene-image') || !sceneEditorCss.includes('.scene-card-media-shortcut img')) fail('Scene cards must show their assigned image and offer a direct image replace/add shortcut.');
-  if (!html.includes('scene-editor.js?v=20261204-four-scenes-fix') || !serviceWorker.includes("new URL('scene-editor.js?v=20261204-four-scenes-fix', BASE_URL).href") || !serviceWorker.includes("zereos-shell-v30")) fail('The mobile scene-card update must refresh in the offline app shell.');
+  if (!html.includes('scene-editor.js?v=20261204-four-scenes-fix') || !serviceWorker.includes("new URL('scene-editor.js?v=20261204-four-scenes-fix', BASE_URL).href") || !serviceWorker.includes("zereos-shell-v31")) fail('The mobile scene-card update must refresh in the offline app shell.');
   if (!process.exitCode) pass('Variable scene editor, per-scene timing, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
   if (!source.includes('function wordTimings(') || !source.includes('function exportWordSubtitles(') || !source.includes('lineTimingWeight(')) fail('Estimated word timing and word-level subtitle export are missing.');
