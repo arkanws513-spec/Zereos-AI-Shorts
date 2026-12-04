@@ -98,7 +98,7 @@ if (html) {
     'storage.js', 'scene-renderer.js', 'app.js', 'audio-workflows.js',
     'project-library.js', 'tts-engine.js', 'real-avatar-studio.js', 'youtube-studio.js', 'scene-editor.js',
     'avatar-studio.js', 'video-studio.js', 'music-studio.js',
-    'quran-studio.js', 'studio-pro.js', 'service-worker.js'
+    'quran-studio.js', 'photo-studio.js', 'studio-pro.js', 'service-worker.js'
   ];
   const syntaxDir = fs.mkdtempSync(path.join(os.tmpdir(), 'zereos-js-check-'));
   try {
