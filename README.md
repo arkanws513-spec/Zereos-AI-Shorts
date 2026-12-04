@@ -8,7 +8,7 @@ Live app: https://arkanws513-spec.github.io/Zereos-AI-Shorts/
 
 - Arabic RTL interface designed for desktop and mobile, with an installable web-app manifest and lightweight offline shell.
 - Vertical 9:16 scene preview and video export tools.
-- An expandable scene editor for up to 40 scenes, with reordering, audio-timed scenes and custom images on the first four scene slots.
+- An expandable scene editor for up to 40 scenes, with reordering, audio-timed scenes and custom images attached to individual scene slots.
 - Project save/restore and media library using browser IndexedDB.
 - Project JSON export/import, with associated media included up to the app's built-in size limits.
 - Per-scene images, selected cinematic templates, text animation, frame style, glow, and caption style are saved with the project and restored when reopened.
@@ -81,7 +81,7 @@ The app does not require a paid inference API key for its built-in local TTS wor
 ## تنسيق النصوص داخل القوالب
 
 - الذهب الملكي وأعماق المحيط يعرضان سطرين في كل لقطة نصية، بينما السديم والمخطوطة يعرضان حتى ثلاثة أسطر؛ ويكمل النص في صفحات متتابعة داخل المشهد.
-- السايبربانك يعرض نصوص المشاهد الأربعة معًا على شاشة واحدة ويحاول ملاءمتها لحجم الشاشة.
+- السايبربانك يعرض نصوص جميع المشاهد معًا على شاشة واحدة ويحاول ملاءمتها لحجم الشاشة.
 - تأثيرا الكتابة التدريجية والظهور كلمة بكلمة يعملان على الصفحة الحالية بدل إعادة تقسيم النص أثناء ظهوره.
 - تمت إزالة قارئ أصوات النظام القديم؛ إنشاء الصوت المحلي ومكتبة التسجيلات واستيراد التعليق الصوتي تظل المسارات المعتمدة.
 
@@ -96,7 +96,7 @@ The app does not require a paid inference API key for its built-in local TTS wor
 
 ## تسجيل الصوت الشخصي مباشرة
 
-- يمكن تسجيل التعليق من الميكروفون داخل المتصفح بعد منح إذن الوصول، مع إظهار نص المشاهد الأربعة أثناء القراءة.
+- يمكن تسجيل التعليق من الميكروفون داخل المتصفح بعد منح إذن الوصول، مع إظهار نصوص المشاهد الحالية أثناء القراءة.
 - استمع إلى التسجيل قبل اعتماده، ثم يجهّز التطبيق الصوت للمعاينة والتصدير ويحفظ نسخة في مكتبة الأصوات المحلية عندما يكون التخزين متاحًا.
 - يعتمد دعم التسجيل وترميز الصوت على المتصفح والجهاز؛ يتطلب الميكروفون عادةً HTTPS أو localhost. يجب تجربة التسجيل والتصدير فعليًا على الهاتف المستهدف قبل الاعتماد الإنتاجي.
 
