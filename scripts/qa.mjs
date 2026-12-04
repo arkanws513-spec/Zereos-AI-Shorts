@@ -478,6 +478,40 @@ if (quranStudioHtml && quranStudioJs && quranStudioCss) {
     fail('Phone video saving must use a synchronous native download fallback without a delayed permission prompt.');
   }
 
+
+/* Cross-page integrity: every local page asset must exist, and literal DOM IDs
+   referenced by each standalone controller must be present in its HTML page. */
+const standalonePairs = [
+  ['index.html', 'app.js'],
+  ['video-studio.html', 'video-studio.js'],
+  ['photo-studio.html', 'photo-studio.js'],
+  ['music-studio.html', 'music-studio.js'],
+  ['quran-studio.html', 'quran-studio.js'],
+  ['real-avatar-studio.html', 'real-avatar-studio.js']
+];
+for (const [pagePath, scriptPath] of standalonePairs) {
+  const markup = readRequired(pagePath);
+  const controller = readRequired(scriptPath);
+  const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
+  const idSet = new Set(ids);
+  const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  if (duplicateIds.length) fail(pagePath + ' contains duplicate IDs: ' + duplicateIds.join(', '));
+  const referencedIds = [...new Set([...controller.matchAll(/(?:\$\(|getElementById\()\s*['"]([^'"]+)['"]\s*\)/g)].map(match => match[1]))];
+  const missingIds = referencedIds.filter(id => !idSet.has(id));
+  if (missingIds.length) fail(scriptPath + ' references missing HTML IDs in ' + pagePath + ': ' + missingIds.join(', '));
+  for (const match of markup.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
+    const raw = match[1];
+    if (/^(?:https?:|data:|#|mailto:|tel:|javascript:)/i.test(raw)) continue;
+    const localPath = raw.split(/[?#]/)[0].replace(/^\.\//, '');
+    if (localPath && !fs.existsSync(path.join(root, localPath))) fail(pagePath + ' references missing local asset: ' + raw);
+  }
+}
+for (const match of serviceWorker.matchAll(/new URL\(['"]([^'"]+)['"], BASE_URL\)/g)) {
+  const localPath = match[1].split(/[?#]/)[0];
+  if (localPath && !fs.existsSync(path.join(root, localPath))) fail('Service worker precaches a missing asset: ' + match[1]);
+}
+if (!process.exitCode) pass('All standalone pages, controller IDs, local HTML assets and service-worker shell files are cross-checked.');
+
 if (process.exitCode) {
   console.error('ZEREOS QA failed.');
 } else {
