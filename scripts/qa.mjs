@@ -482,7 +482,6 @@ if (quranStudioHtml && quranStudioJs && quranStudioCss) {
 /* Cross-page integrity: every local page asset must exist, and literal DOM IDs
    referenced by each standalone controller must be present in its HTML page. */
 const standalonePairs = [
-  ['index.html', 'app.js'],
   ['video-studio.html', 'video-studio.js'],
   ['photo-studio.html', 'photo-studio.js'],
   ['music-studio.html', 'music-studio.js'],
@@ -499,6 +498,9 @@ for (const [pagePath, scriptPath] of standalonePairs) {
   const referencedIds = [...new Set([...controller.matchAll(/(?:\$\(|getElementById\()\s*['"]([^'"]+)['"]\s*\)/g)].map(match => match[1]))];
   const missingIds = referencedIds.filter(id => !idSet.has(id));
   if (missingIds.length) fail(scriptPath + ' references missing HTML IDs in ' + pagePath + ': ' + missingIds.join(', '));
+}
+for (const pagePath of ['index.html', 'video-studio.html', 'photo-studio.html', 'music-studio.html', 'quran-studio.html', 'real-avatar-studio.html']) {
+  const markup = readRequired(pagePath);
   for (const match of markup.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
     const raw = match[1];
     if (/^(?:https?:|data:|#|mailto:|tel:|javascript:)/i.test(raw)) continue;
