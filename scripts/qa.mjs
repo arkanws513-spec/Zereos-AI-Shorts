@@ -249,14 +249,15 @@ if (html) {
   }
   if (!process.exitCode) pass('YouTube landscape export, thumbnail, editable publishing kit and chapter constraints are covered.');
 
-  if (!html.includes('id="sceneEditorList"') || !html.includes('src="./scene-editor.js?v=20261202-fold1"')) fail('Dynamic scene editor is missing from the app shell.');
+  if (!html.includes('id="sceneEditorList"') || !html.includes('src="./scene-editor.js?v=20261204-four-scenes-fix"')) fail('Dynamic scene editor is missing from the app shell.');
   for (const feature of ['window.ZereosSetSceneTexts=setSceneTexts', 'data-scene-remove', 'data-scene-up', 'data-scene-down', 'length>=40']) {
     if (!sceneEditor.includes(feature)) fail('Dynamic scene editing is missing: ' + feature);
   }
   if (!sceneRenderer.includes("querySelectorAll('[data-scene-text]')")) fail('Renderer does not read a variable number of scenes.');
   if (!projectLibrary.includes('sceneTexts:window.ZereosGetSceneTexts?.()') || !projectLibrary.includes('sceneDurations:window.ZereosGetSceneDurations?.()') || !projectLibrary.includes('window.ZereosSetSceneDurations?.(Array.isArray(p.sceneDurations)?p.sceneDurations:[])') || !projectLibrary.includes('window.ZereosSetSceneTexts?.(Array.isArray(p.sceneTexts)?p.sceneTexts:texts())')) fail('Project save/restore does not preserve the scene list.');
-  if (!serviceWorker.includes("new URL('scene-editor.js?v=20261202-fold1', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
+  if (!serviceWorker.includes("new URL('scene-editor.js?v=20261204-four-scenes-fix', BASE_URL).href") || !serviceWorker.includes("new URL('scene-editor.css', BASE_URL).href")) fail('Scene editor assets are missing from the offline app shell.');
   if (!sceneEditor.includes('while(scenes.length<1)') || !sceneEditor.includes('sceneCountSelect') || !sceneEditor.includes('remove.disabled=scenes.length<=1')) fail('Scene count must be user-selectable down to one scene.');
+  if (!sceneEditor.includes("const initial=[$('scriptTitle'),$('scriptBody1'),$('scriptBody2'),$('scriptCta')];")) fail('The four starter scenes must all be preserved when no saved draft exists.');
   if (!appScript.includes("Number($('sceneCountSelect')?.value)||1") || !appScript.includes('Math.min(timeline.length-1')) fail('Bulk distribution and scene preview must honor the selected scene count.');
   if (!html.includes('src="./workspace-ui.js?v=20261202-window2"') || !workspaceUI.includes('servicesMenuToggle') || !workspaceUI.includes('service-window-close') || !serviceWorker.includes("new URL('workspace-ui.js?v=20261202-window2', BASE_URL).href")) fail('Compact service launcher and offline window UI are missing.');
   if (!html.includes('id="sceneInputGrid"') || !html.includes('id="sceneQuickPreviewList"') || !sceneRenderer.includes('data-scene-input-card') || !sceneRenderer.includes('sceneImageCount') || !appScript.includes("button.dataset.previewScene")) fail('Scene image cards, preview controls and timeline must follow the selected scene count.');
@@ -265,7 +266,7 @@ if (html) {
   if (!sceneEditor.includes('data-scene-toggle') || !sceneEditor.includes("classList.toggle('is-collapsed')") || !sceneEditor.includes("addEventListener('focusin'") || !sceneEditor.includes('aria-expanded')) fail('Scene cards must support accessible collapse/expand and auto-expand when editing.');
   if (!sceneEditor.includes('data-scene-text') || !sceneEditorCss.includes('.scene-editor-card.is-collapsed>[data-scene-text]')) fail('Collapsed scene cards must hide every scene text input type, including the legacy final-scene input.');
   if (!sceneRenderer.includes('scene-card-media-shortcut') || !sceneRenderer.includes('zereos-open-scene-media') || !sceneEditor.includes('data-open-scene-image') || !sceneEditorCss.includes('.scene-card-media-shortcut img')) fail('Scene cards must show their assigned image and offer a direct image replace/add shortcut.');
-  if (!html.includes('scene-editor.js?v=20261202-fold1') || !serviceWorker.includes("new URL('scene-editor.js?v=20261202-fold1', BASE_URL).href") || !serviceWorker.includes("zereos-shell-v29")) fail('The mobile scene-card update must refresh in the offline app shell.');
+  if (!html.includes('scene-editor.js?v=20261204-four-scenes-fix') || !serviceWorker.includes("new URL('scene-editor.js?v=20261204-four-scenes-fix', BASE_URL).href") || !serviceWorker.includes("zereos-shell-v30")) fail('The mobile scene-card update must refresh in the offline app shell.');
   if (!process.exitCode) pass('Variable scene editor, per-scene timing, dynamic image cards, preview controls, project persistence and offline assets are covered.');
 
   if (!source.includes('function wordTimings(') || !source.includes('function exportWordSubtitles(') || !source.includes('lineTimingWeight(')) fail('Estimated word timing and word-level subtitle export are missing.');
