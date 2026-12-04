@@ -22,4 +22,4 @@
 - Bundled eSpeak NG 1.52.0 and Arabic/English phoneme data: GNU GPL-3.0-or-later. See the upstream [Nabra third-party notices](https://github.com/Oddadmix/nabra-tts/blob/main/THIRD_PARTY_NOTICES.md) and retain the applicable license notices when redistributing.
 
 ## Notes
-The avatar is rendered locally in the user's browser. ZEREOS does not send narration or uploaded models to an avatar-generation server. Custom GLB models are loaded from the user's local browser session.
+The lightweight TalkingHead 3D presenter is rendered locally in the user's browser; its selected portrait and custom GLB model are loaded in that browser session. This is separate from the optional real-person MuseTalk studio: when the user requests a render there, the selected source image/video and narration audio are uploaded to the GPU worker URL configured by the user. The worker stores them in a temporary job folder and removes that folder after the response is sent or an error occurs. Only send media to a worker operator you trust, and use media you own or have permission to process.
