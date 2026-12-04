@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id),list=$('sceneEditorList');
  if(!list)return;
- const initial=[$('scriptTitle')];
+ const initial=[$('scriptTitle'),$('scriptBody1'),$('scriptBody2'),$('scriptCta')];
  initial.forEach(el=>{if(el)el.dataset.sceneText=''});
  let savedDurations=[];try{const stored=JSON.parse(localStorage.getItem('zereos-scene-durations-v1')||'[]');if(Array.isArray(stored))savedDurations=stored}catch(_){}
  function sceneDurations(){return cards().map(card=>Math.max(1,Math.min(30,Number(card.querySelector('[data-scene-duration]')?.value)||Number($('sceneSeconds')?.value)||4)))}
