@@ -217,7 +217,7 @@
     $('exportBtn').textContent = 'جارٍ إنشاء الفيديو...';
     $('resultPanel').hidden = true;
     status('يتم تجهيز المشاهد وتسجيل الفيديو. اترك الصفحة مفتوحة حتى يكتمل التصدير.');
-    let stream = null, recorder = null, audioGraph = null, frameId = 0;
+    let stream = null, canvasStream = null, recorder = null, audioGraph = null, frameId = 0;
     const chunks = [];
     try {
       drawAtTime(0);
@@ -233,7 +233,7 @@
         await audioGraph.context.resume();
         if (audioGraph.context.state !== 'running') throw new Error('تعذر تشغيل الصوت. اضغط زر التصدير مرة أخرى.');
       }
-      const canvasStream = canvas.captureStream(24);
+      canvasStream = canvas.captureStream(24);
       const tracks = canvasStream.getVideoTracks();
       if (!tracks.length) throw new Error('لم يتم إنشاء مسار فيديو من القالب.');
       if (audioGraph) {
@@ -288,7 +288,7 @@
     } finally {
       if (frameId) cancelAnimationFrame(frameId);
       if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (_) {} }
-      if (stream) stream.getTracks().forEach(track => track.stop());
+      if (canvasStream) canvasStream.getTracks().forEach(track => track.stop());
       if (audioFile) $('audioPreview').pause();
       exporting = false;
       $('exportBtn').disabled = false;
