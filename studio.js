@@ -3,24 +3,29 @@
   const $ = id => document.getElementById(id);
   const canvas = $('previewCanvas');
   const ctx = canvas.getContext('2d');
-  const sceneMs = 3800;
+  const defaultSceneMs = 4000;
+  const sceneMinMs = 2000;
+  const sceneMaxMs = 12000;
   const themes = [
-    {id:'royal',name:'الذهب الملكي',image:'template-zereos-royal.svg',a:'#100f10',b:'#4b351b',accent:'#e4bd70',text:'#fff3d5',panel:'#100e0ddd'},
-    {id:'noir',name:'الأسود الفاخر',image:'template-zereos-noir.svg',a:'#07090e',b:'#252b37',accent:'#c5d0df',text:'#f4f5f8',panel:'#090c13e8'},
-    {id:'ivory',name:'الرخام العاجي',image:'template-zereos-ivory.svg',a:'#eee2ca',b:'#bda47b',accent:'#8d6b36',text:'#30251a',panel:'#fff9ebdf'},
-    {id:'nebula',name:'السديم الكوني',image:'template-zereos-nebula.svg',a:'#100d25',b:'#49336b',accent:'#d2b8ff',text:'#fbf4ff',panel:'#100d22dd'},
-    {id:'cyber',name:'المستقبل المضيء',image:'template-zereos-cyber.svg',a:'#061a27',b:'#07506a',accent:'#63e6ff',text:'#effcff',panel:'#061722e8'},
-    {id:'ember',name:'الجمر السينمائي',image:'template-zereos-ember.svg',a:'#1b0b08',b:'#71351e',accent:'#ffb16e',text:'#fff2e8',panel:'#1c0c08e8'},
-    {id:'ocean',name:'أعماق المحيط',image:'template-zereos-ocean.svg',a:'#061421',b:'#12506b',accent:'#80d9f2',text:'#effbff',panel:'#071a27e8'},
-    {id:'emerald',name:'الزمرد الفاخر',image:'template-zereos-emerald.svg',a:'#071a15',b:'#14533e',accent:'#a8e2b8',text:'#f1fff4',panel:'#071b15e8'},
-    {id:'manuscript',name:'المخطوطة العربية',image:'template-zereos-manuscript.svg',a:'#e4d2ae',b:'#aa8757',accent:'#78542d',text:'#342313',panel:'#f7e9cddd'},
-    {id:'minimal',name:'البساطة الأنيقة',image:'template-zereos-minimal.svg',a:'#111722',b:'#333f50',accent:'#d9e0e9',text:'#f5f7fa',panel:'#111722e8'},
-    {id:'aurora',name:'الشفق القطبي',image:'template-zereos-aurora.svg',a:'#071927',b:'#1c5960',accent:'#a6f2d9',text:'#effffb',panel:'#071c25e8'},
-    {id:'crystal',name:'الكريستال الملكي',image:'template-zereos-crystal.svg',a:'#111522',b:'#48516a',accent:'#d9e3ff',text:'#f8faff',panel:'#111522e8'}
+    {id:'royal',name:'الذهب الملكي',image:'generated-backgrounds/royal.png',a:'#100f10',b:'#4b351b',accent:'#e4bd70',text:'#fff3d5',panel:'#100e0ddd'},
+    {id:'noir',name:'الأسود الفاخر',image:'generated-backgrounds/noir.png',a:'#07090e',b:'#252b37',accent:'#c5d0df',text:'#f4f5f8',panel:'#090c13e8'},
+    {id:'ivory',name:'الرخام العاجي',image:'generated-backgrounds/ivory.png',a:'#eee2ca',b:'#bda47b',accent:'#8d6b36',text:'#30251a',panel:'#fff9ebdf'},
+    {id:'nebula',name:'السديم الكوني',image:'generated-backgrounds/nebula.png',a:'#100d25',b:'#49336b',accent:'#d2b8ff',text:'#fbf4ff',panel:'#100d22dd'},
+    {id:'cyber',name:'المستقبل المضيء',image:'generated-backgrounds/cyber.png',a:'#061a27',b:'#07506a',accent:'#63e6ff',text:'#effcff',panel:'#061722e8'},
+    {id:'ember',name:'الجمر السينمائي',image:'generated-backgrounds/ember.png',a:'#1b0b08',b:'#71351e',accent:'#ffb16e',text:'#fff2e8',panel:'#1c0c08e8'},
+    {id:'ocean',name:'أعماق المحيط',image:'generated-backgrounds/ocean.png',a:'#061421',b:'#12506b',accent:'#80d9f2',text:'#effbff',panel:'#071a27e8'},
+    {id:'emerald',name:'الزمرد الفاخر',image:'generated-backgrounds/emerald.png',a:'#071a15',b:'#14533e',accent:'#a8e2b8',text:'#f1fff4',panel:'#071b15e8'},
+    {id:'manuscript',name:'المخطوطة العربية',image:'generated-backgrounds/manuscript.png',a:'#e4d2ae',b:'#aa8757',accent:'#78542d',text:'#342313',panel:'#f7e9cddd'},
+    {id:'minimal',name:'البساطة الأنيقة',image:'generated-backgrounds/minimal.png',a:'#111722',b:'#333f50',accent:'#d9e0e9',text:'#f5f7fa',panel:'#111722e8'},
+    {id:'aurora',name:'الشفق القطبي',image:'generated-backgrounds/aurora.png',a:'#071927',b:'#1c5960',accent:'#a6f2d9',text:'#effffb',panel:'#071c25e8'},
+    {id:'crystal',name:'الكريستال الملكي',image:'generated-backgrounds/crystal.png',a:'#111522',b:'#48516a',accent:'#d9e3ff',text:'#f8faff',panel:'#111522e8'}
   ];
   let selected = 'royal';
   let texts = ['','', ''];
   let sceneCount = 3;
+  let sceneDurations = [defaultSceneMs, defaultSceneMs, defaultSceneMs];
+  let textSize = 48;
+  let currentMs = 0;
   let raf = 0;
   let playing = false;
   let exporting = false;
@@ -36,6 +41,22 @@
     $('status').style.borderColor = bad ? '#a95353' : '#263244';
   }
   function currentTheme() { return themes.find(t => t.id === selected) || themes[0]; }
+  const themeImages = new Map();
+  function getThemeImage(theme) {
+    if (themeImages.has(theme.id)) return themeImages.get(theme.id);
+    const image = new Image();
+    image.onload = () => { if (selected === theme.id) drawAtTime(currentMs); };
+    image.src = './assets/' + theme.image;
+    themeImages.set(theme.id, image);
+    return image;
+  }
+  function sceneTimeline() {
+    let cursor = 0;
+    return sceneDurations.slice(0, sceneCount).map(duration => {
+      const start = cursor; cursor += duration;
+      return {start, end:cursor, duration};
+    });
+  }
   function roundRect(c, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);
     c.beginPath();
@@ -66,71 +87,81 @@
   function drawScene(index, localProgress) {
     const t = currentTheme();
     const w = canvas.width, h = canvas.height;
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, t.a); g.addColorStop(1, t.b);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    const glow = ctx.createRadialGradient(w * .5, h * .34, 10, w * .5, h * .34, 610);
-    glow.addColorStop(0, t.accent + '35'); glow.addColorStop(1, t.a + '00');
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    ctx.globalAlpha = .22;
-    ctx.strokeStyle = t.accent; ctx.lineWidth = 2;
-    if (selected === 'ivory' || selected === 'manuscript') {
-      for (let y = 110; y < h; y += 52) { ctx.beginPath(); ctx.moveTo(45, y); ctx.lineTo(w - 45, y); ctx.stroke(); }
-      for (let x = 70; x < w; x += 580) { ctx.beginPath(); ctx.moveTo(x, 90); ctx.lineTo(x, h - 90); ctx.stroke(); }
-    } else if (selected === 'cyber') {
-      for (let x = -h; x < w + h; x += 85) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + h, h); ctx.stroke(); }
-      ctx.strokeRect(38, 38, w - 76, h - 76);
-    } else if (selected === 'crystal') {
-      for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.moveTo(w / 2, 100 + k * 15); ctx.lineTo(80 + k * 22, 330 + k * 55); ctx.lineTo(w - 80 - k * 22, 330 + k * 55); ctx.closePath(); ctx.stroke(); }
+    const image = getThemeImage(t);
+    if (image.complete && image.naturalWidth) {
+      ctx.drawImage(image, 0, 0, w, h);
     } else {
-      for (let r = 140; r < 700; r += 105) { ctx.beginPath(); ctx.arc(w / 2, h * .37, r, 0, Math.PI * 2); ctx.stroke(); }
+      const fallback = ctx.createLinearGradient(0, 0, w, h);
+      fallback.addColorStop(0, t.a); fallback.addColorStop(1, t.b);
+      ctx.fillStyle = fallback; ctx.fillRect(0, 0, w, h);
     }
-    ctx.restore();
-    ctx.strokeStyle = t.accent; ctx.globalAlpha = .85; ctx.lineWidth = 3;
-    roundRect(ctx, 34, 34, w - 68, h - 68, 24); ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
-    ctx.fillStyle = t.accent; ctx.font = 'bold 25px Arial'; ctx.fillText('Z E R E O S', w / 2, 122);
-    ctx.fillStyle = t.text; ctx.font = 'bold 20px Tahoma, Arial'; ctx.direction = 'rtl';
-    ctx.fillText('استوديو صناعة الفيديو', w / 2, 170);
-    const panelX = 62, panelY = 370, panelW = w - 124, panelH = 490;
-    roundRect(ctx, panelX, panelY, panelW, panelH, 30);
-    ctx.fillStyle = t.panel; ctx.fill();
-    ctx.strokeStyle = t.accent; ctx.globalAlpha = .9; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.fillStyle = t.accent; ctx.fillRect(w / 2 - 48, panelY + 34, 96, 4);
+
+    // A soft, non-geometric vignette keeps the inscription readable without a text card.
+    const vignette = ctx.createRadialGradient(w / 2, h * .57, 90, w / 2, h * .57, 650);
+    vignette.addColorStop(0, selected === 'ivory' || selected === 'manuscript' ? 'rgba(255,248,231,.08)' : 'rgba(0,0,0,.04)');
+    vignette.addColorStop(1, 'rgba(0,0,0,.24)');
+    ctx.fillStyle = vignette; ctx.fillRect(0, 0, w, h);
+
     const value = (texts[index] || '').trim();
     const display = value || 'اكتب نص هذا المشهد من لوحة التحرير';
-    let fontSize = 48, lines = wrapLines(display, panelW - 74, 'bold ' + fontSize + 'px Tahoma, Arial');
-    while (lines.length > 8 && fontSize > 30) {
-      fontSize -= 2;
-      lines = wrapLines(display, panelW - 74, 'bold ' + fontSize + 'px Tahoma, Arial');
+    const lightMaterial = selected === 'ivory' || selected === 'manuscript';
+    const maxWidth = w - 150;
+    let size = textSize;
+    let lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
+    while (lines.length > 9 && size > 22) {
+      size -= 1;
+      lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
     }
-    const lineHeight = Math.min(76, fontSize * 1.55);
+    const lineHeight = Math.min(104, size * 1.58);
     const blockHeight = lines.length * lineHeight;
-    let y = panelY + panelH / 2 - blockHeight / 2 + lineHeight / 2;
-    ctx.font = 'bold ' + fontSize + 'px Tahoma, Arial';
-    ctx.fillStyle = value ? t.text : t.text + '99';
-    ctx.direction = 'rtl'; ctx.textAlign = 'center';
-    lines.forEach(line => { ctx.fillText(line, w / 2, y, panelW - 70); y += lineHeight; });
-    ctx.fillStyle = t.accent; ctx.font = 'bold 19px Tahoma, Arial';
-    ctx.fillText('✦', w / 2, panelY + panelH - 38);
-    ctx.fillStyle = t.text; ctx.globalAlpha = .85; ctx.font = '20px Tahoma, Arial';
-    ctx.fillText('المشهد ' + (index + 1) + ' من ' + sceneCount, w / 2, h - 150);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = '#ffffff33'; roundRect(ctx, 100, h - 104, w - 200, 5, 3); ctx.fill();
-    ctx.fillStyle = t.accent; roundRect(ctx, 100, h - 104, (w - 200) * Math.max(0, Math.min(1, localProgress)), 5, 3); ctx.fill();
-    ctx.fillStyle = t.accent; ctx.font = '15px Arial'; ctx.direction = 'ltr'; ctx.fillText('ZEREOS AI SHORTS', w / 2, h - 67);
+    let y = h * .59 - blockHeight / 2 + lineHeight / 2;
+    ctx.save();
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold ' + size + 'px Tahoma, Arial';
+    ctx.globalAlpha = value ? .96 : .52;
+    lines.forEach(line => {
+      // Dark lower edge + fine upper highlight create a carved/embossed material effect.
+      ctx.fillStyle = lightMaterial ? 'rgba(62,42,22,.76)' : 'rgba(0,0,0,.82)';
+      ctx.fillText(line, w / 2 + 1.4, y + 2.2, maxWidth);
+      ctx.fillStyle = lightMaterial ? 'rgba(255,248,229,.72)' : 'rgba(255,239,190,.42)';
+      ctx.fillText(line, w / 2 - 1.1, y - 1.1, maxWidth);
+      ctx.fillStyle = lightMaterial ? '#76532e' : t.accent;
+      ctx.shadowColor = lightMaterial ? 'rgba(255,244,214,.22)' : 'rgba(0,0,0,.5)';
+      ctx.shadowBlur = 1.5;
+      ctx.fillText(line, w / 2, y, maxWidth);
+      ctx.shadowBlur = 0;
+      y += lineHeight;
+    });
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = .82;
+    ctx.fillStyle = t.accent;
+    ctx.font = 'bold 18px Tahoma, Arial';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+    ctx.fillText('المشهد ' + (index + 1) + ' من ' + sceneCount, w / 2, h - 142);
+    ctx.globalAlpha = .55;
+    ctx.fillRect(104, h - 104, w - 208, 2);
+    ctx.globalAlpha = .9;
+    ctx.fillRect(104, h - 104, (w - 208) * Math.max(0, Math.min(1, localProgress)), 2);
+    ctx.restore();
   }
   function drawAtTime(ms) {
-    const index = Math.min(sceneCount - 1, Math.floor(ms / sceneMs));
-    const local = (ms % sceneMs) / sceneMs;
+    currentMs = Math.max(0, Number(ms) || 0);
+    const timeline = sceneTimeline();
+    let index = timeline.findIndex((item, i) => currentMs >= item.start && (currentMs < item.end || i === timeline.length - 1));
+    if (index < 0) index = sceneCount - 1;
+    const active = timeline[index] || {start:0, end:defaultSceneMs, duration:defaultSceneMs};
+    const local = Math.max(0, Math.min(1, (currentMs - active.start) / active.duration));
     drawScene(index, local);
     const total = getDuration();
-    $('progressFill').style.width = Math.min(100, ms / total * 100) + '%';
-    $('timeLabel').textContent = 'المشهد ' + (index + 1) + ' / ' + sceneCount;
+    $('progressFill').style.width = Math.min(100, currentMs / total * 100) + '%';
+    $('timeLabel').textContent = 'المشهد ' + (index + 1) + ' / ' + sceneCount + ' · ' + (active.duration / 1000).toFixed(1) + ' ث';
   }
   function getDuration() {
-    const sceneDuration = sceneCount * sceneMs;
+    const sceneDuration = sceneTimeline().reduce((sum, item) => sum + item.duration, 0);
     const audioDuration = audioFile && Number.isFinite($('audioPreview').duration) ? $('audioPreview').duration * 1000 : 0;
     return Math.max(sceneDuration, audioDuration);
   }
@@ -142,19 +173,19 @@
     ).join('');
   }
   function renderScenes() {
-    $('sceneList').innerHTML = texts.map((value, i) =>
-      '<article class="scene-item"><div class="scene-head"><strong>المشهد ' + (i + 1) + '</strong><small>النص الذي سيظهر داخل القالب</small></div>' +
-      '<textarea rows="3" maxlength="700" data-scene="' + i + '" placeholder="اكتب نص المشهد ' + (i + 1) + ' هنا..."></textarea></article>'
-    ).join('');
-    $('sceneList').querySelectorAll('textarea').forEach(input => {
+    $('sceneList').innerHTML = texts.map((value, i) => {
+      const seconds = (sceneDurations[i] || defaultSceneMs) / 1000;
+      return '<article class="scene-item"><div class="scene-head"><strong>المشهد ' + (i + 1) + '</strong><small>النص والمدة مستقلان</small></div>' +
+        '<textarea rows="3" maxlength="700" data-scene="' + i + '" placeholder="اكتب نص المشهد ' + (i + 1) + ' هنا..."></textarea>' +
+        '<div class="scene-duration-control"><label for="sceneDuration' + i + '">مدة المشهد</label>' +
+        '<input id="sceneDuration' + i + '" type="range" min="' + (sceneMinMs / 1000) + '" max="' + (sceneMaxMs / 1000) + '" step="0.5" value="' + seconds + '" data-duration="' + i + '">' +
+        '<output class="scene-duration-value" data-duration-label="' + i + '">' + seconds.toFixed(1) + ' ث</output></div></article>';
+    }).join('');
+    $('sceneList').querySelectorAll('textarea[data-scene]').forEach(input => {
       input.value = texts[Number(input.dataset.scene)] || '';
-      input.addEventListener('input', () => {
-        texts[Number(input.dataset.scene)] = input.value;
-        drawAtTime(0);
-      });
     });
-    $('sceneCountLabel').textContent = sceneCount + ' مشهد';
-    drawAtTime(0);
+    $('sceneCountLabel').textContent = sceneCount + ' مشاهد · ' + (getDuration() / 1000).toFixed(1) + ' ثانية إجماليًا';
+    drawAtTime(currentMs);
   }
   function stopPreview() {
     playing = false;
@@ -306,14 +337,28 @@
   $('sceneCount').addEventListener('change', () => {
     const next = Math.max(1, Math.min(20, Number($('sceneCount').value) || 1));
     texts = Array.from({length:next}, (_, i) => texts[i] || '');
+    sceneDurations = Array.from({length:next}, (_, i) => sceneDurations[i] || defaultSceneMs);
     sceneCount = next;
+    currentMs = 0;
     renderScenes();
   });
   $('sceneList').addEventListener('input', event => {
-    const input = event.target.closest('[data-scene]');
-    if (!input) return;
-    texts[Number(input.dataset.scene)] = input.value;
-    drawAtTime(0);
+    const textInput = event.target.closest('textarea[data-scene]');
+    if (textInput) texts[Number(textInput.dataset.scene)] = textInput.value;
+    const durationInput = event.target.closest('input[data-duration]');
+    if (durationInput) {
+      const index = Number(durationInput.dataset.duration);
+      sceneDurations[index] = Math.max(sceneMinMs, Math.min(sceneMaxMs, Number(durationInput.value) * 1000));
+      const label = $('sceneList').querySelector('[data-duration-label="' + index + '"]');
+      if (label) label.textContent = (sceneDurations[index] / 1000).toFixed(1) + ' ث';
+      $('sceneCountLabel').textContent = sceneCount + ' مشاهد · ' + (getDuration() / 1000).toFixed(1) + ' ثانية إجماليًا';
+    }
+    drawAtTime(currentMs);
+  });
+  $('textSize').addEventListener('input', event => {
+    textSize = Math.max(28, Math.min(76, Number(event.target.value) || 48));
+    $('textSizeValue').textContent = String(textSize);
+    drawAtTime(currentMs);
   });
   $('audioFile').addEventListener('change', () => {
     const file = $('audioFile').files && $('audioFile').files[0];

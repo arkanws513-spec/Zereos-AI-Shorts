@@ -1,25 +1,25 @@
 'use strict';
-const CACHE_NAME = 'zereos-shell-v33';
+const CACHE_NAME = 'zereos-shell-v35';
 const BASE = new URL('./', self.location.href);
 const SHELL = [
   BASE.href,
   new URL('index.html', BASE).href,
-  new URL('studio.css?v=20261205-rebuild1', BASE).href,
-  new URL('studio.js?v=20261205-rebuild1', BASE).href,
+  new URL('studio.css?v=20261205-polish2', BASE).href,
+  new URL('studio.js?v=20261205-polish2', BASE).href,
   new URL('manifest.webmanifest', BASE).href,
   new URL('assets/zereos-icon.svg', BASE).href,
-  new URL('assets/template-zereos-royal.svg', BASE).href,
-  new URL('assets/template-zereos-noir.svg', BASE).href,
-  new URL('assets/template-zereos-ivory.svg', BASE).href,
-  new URL('assets/template-zereos-nebula.svg', BASE).href,
-  new URL('assets/template-zereos-cyber.svg', BASE).href,
-  new URL('assets/template-zereos-ember.svg', BASE).href,
-  new URL('assets/template-zereos-ocean.svg', BASE).href,
-  new URL('assets/template-zereos-emerald.svg', BASE).href,
-  new URL('assets/template-zereos-manuscript.svg', BASE).href,
-  new URL('assets/template-zereos-minimal.svg', BASE).href,
-  new URL('assets/template-zereos-aurora.svg', BASE).href,
-  new URL('assets/template-zereos-crystal.svg', BASE).href
+  new URL('assets/generated-backgrounds/royal.png', BASE).href,
+  new URL('assets/generated-backgrounds/noir.png', BASE).href,
+  new URL('assets/generated-backgrounds/ivory.png', BASE).href,
+  new URL('assets/generated-backgrounds/nebula.png', BASE).href,
+  new URL('assets/generated-backgrounds/cyber.png', BASE).href,
+  new URL('assets/generated-backgrounds/ember.png', BASE).href,
+  new URL('assets/generated-backgrounds/ocean.png', BASE).href,
+  new URL('assets/generated-backgrounds/emerald.png', BASE).href,
+  new URL('assets/generated-backgrounds/manuscript.png', BASE).href,
+  new URL('assets/generated-backgrounds/minimal.png', BASE).href,
+  new URL('assets/generated-backgrounds/aurora.png', BASE).href,
+  new URL('assets/generated-backgrounds/crystal.png', BASE).href
 ];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
