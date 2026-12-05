@@ -1,391 +1,81 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080c16"><meta name="description" content="استوديو ZEREOS AI لإنتاج فيديوهات YouTube وShorts مع المشاهد والتعليق الصوتي وأدوات تجهيز النشر."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/zereos-icon.svg" type="image/svg+xml"><title>ZEREOS AI Studio | استوديو إنتاج الفيديو</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app.css?v=20261202-window2"><link rel="stylesheet" href="./studio-pro.css"><link rel="stylesheet" href="./scene-editor.css"><script src="./storage.js"></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="ZEREOS AI Shorts - قوالب سينمائية جاهزة لصناعة فيديوهات قصيرة بالنص والصوت.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/zereos-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./studio.css?v=20261205-rebuild1">
+<title>ZEREOS AI Shorts | استوديو الفيديو</title>
+<script defer src="./studio.js?v=20261205-rebuild1"></script>
 </head>
 <body>
-<a class="skip-link" href="#mainContent">تخطي إلى مساحة العمل</a>
-<div class="app-cover" id="appCover" role="region" aria-label="مرحبًا بك في زيريوس"><div class="cover-card"><div class="cover-mark">✦</div><h2>ZEREOS AI</h2><p>اكتب النص، أضف الصوت والمشاهد، ثم أنشئ فيديوك القصير من مكان واحد.</p><button class="btn primary cover-start" id="startAppBtn" type="button">ابدأ صناعة الفيديو ←</button><p style="font-size:11px;margin:16px 0 0">مشاريعك وملفاتك محفوظة محليًا على هذا الجهاز.</p></div></div>
-<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>ZEREOS AI</h1><p>استوديو إنتاج YouTube وShorts</p></div></div><button class="btn" id="randomBtn">✧ حكمة عشوائية</button></header>
-<main id="mainContent" class="layout app-layout" tabindex="-1">
-<aside class="tool-nav" id="toolNav" aria-label="شريط أدوات التطبيق">
-<div class="nav-caption">مساحة العمل</div>
-<button class="nav-item active" data-page="script" type="button"><span class="nav-icon">✎</span><span>المحتوى</span></button>
-<details class="nav-group"><summary>تحرير الفيديو</summary><div class="nav-group-items">
-<button class="nav-item" data-page="style" type="button"><span class="nav-icon">✧</span><span>التصميم</span></button>
-<button class="nav-item" data-page="sceneStudioPage" type="button"><span class="nav-icon">🎬</span><span>صناعة المشاهد</span></button>
-<button class="nav-item" data-page="templatesPage" type="button"><span class="nav-icon">✦</span><span>قوالب الفيديو</span></button>
-<a class="nav-item" href="./video-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">✂</span><span>تحرير فيديو جاهز</span></a>
-<a class="nav-item" href="./photo-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">▧</span><span>فيديو من الصور والموسيقى</span></a>
-<button class="nav-item" data-page="export" type="button"><span class="nav-icon">⇩</span><span>التصدير</span></button>
-</div></details>
-<details class="nav-group"><summary>الصوت والتعليق</summary><div class="nav-group-items">
-<button class="nav-item" data-page="audio" type="button"><span class="nav-icon">♫</span><span>الصوت والتعليق</span></button>
-<button class="nav-item" data-page="voiceDesignPage" type="button"><span class="nav-icon">✧</span><span>تصميم الأصوات</span></button>
-<button class="nav-item" data-page="neuralVoicePage" type="button"><span class="nav-icon">◉</span><span>المحرك العصبي</span></button>
-<button class="nav-item" data-page="voiceLibraryPage" type="button"><span class="nav-icon">▤</span><span>مكتبة الأصوات</span></button>
-<a class="nav-item" href="https://wevolabs.com/ar" target="_blank" rel="noopener noreferrer" aria-label="فتح أداة تحويل النص العربي إلى صوت في تبويب جديد"><span class="nav-icon">♫</span><span>صوت عربي مجاني ↗</span></a>
-<a class="nav-item" href="./music-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">♫</span><span>استوديو الموسيقى</span></a>
-<a class="nav-item" href="./quran-studio.html" target="_blank" rel="noopener noreferrer"><span class="nav-icon">۞</span><span>استوديو القرآن</span></a>
-</div></details>
-<details class="nav-group"><summary>المكتبة والمشاريع</summary><div class="nav-group-items">
-<button class="nav-item" data-page="media" type="button"><span class="nav-icon">▧</span><span>مكتبة الوسائط</span></button>
-<button class="nav-item" data-page="projects" type="button"><span class="nav-icon">▣</span><span>المشاريع المحفوظة</span></button>
-</div></details>
-<details class="nav-group"><summary>أدوات إضافية</summary><div class="nav-group-items">
-<button class="nav-item" data-page="avatarPage" type="button"><span class="nav-icon">◉</span><span>الأفاتار المتحدث</span></button>
-</div></details>
+<header><div class="wrap brand"><div class="brand-mark">✦</div><div><h1>ZEREOS AI SHORTS</h1><p>استوديو صناعة الفيديوهات السينمائية</p></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">YOUR STORY · YOUR STYLE</div><h2>حوّل كلماتك إلى مشاهد سينمائية</h2><p>اختر قالبًا جاهزًا، اكتب نص المشاهد، أضف صوتك إن أردت، ثم أنشئ فيديوك القصير.</p></section>
+<div class="layout">
+<div class="stack">
+<section class="panel">
+<h3>1 · اختر القالب السينمائي</h3>
+<p class="sub">اختر التصميم الذي سيظهر خلف النص في جميع المشاهد.</p>
+<div class="templates" id="templateGrid"></div>
+</section>
+<section class="panel">
+<h3>2 · إعداد المشاهد والنصوص</h3>
+<p class="sub">اختر عدد المشاهد، ثم اكتب نصًا مستقلًا لكل مشهد.</p>
+<div class="field">
+<label for="sceneCount">عدد المشاهد</label>
+<select id="sceneCount">
+<option value="1">مشهد واحد</option><option value="2">مشهدان</option><option value="3" selected>3 مشاهد</option><option value="4">4 مشاهد</option><option value="5">5 مشاهد</option><option value="6">6 مشاهد</option><option value="7">7 مشاهد</option><option value="8">8 مشاهد</option><option value="9">9 مشاهد</option><option value="10">10 مشاهد</option><option value="11">11 مشهدًا</option><option value="12">12 مشهدًا</option><option value="13">13 مشهدًا</option><option value="14">14 مشهدًا</option><option value="15">15 مشهدًا</option><option value="16">16 مشهدًا</option><option value="17">17 مشهدًا</option><option value="18">18 مشهدًا</option><option value="19">19 مشهدًا</option><option value="20">20 مشهدًا</option>
+</select>
+</div>
+<p class="note" id="sceneCountLabel">3 مشاهد</p>
+<div class="scene-list" id="sceneList"></div>
+</section>
+<section class="panel">
+<h3>3 · إضافة ملف صوتي (اختياري)</h3>
+<p class="sub">أضف تعليقًا صوتيًا أو موسيقى من جهازك، وسيتم دمجهما في الفيديو.</p>
+<div class="audio-row">
+<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus">
+<div class="audio-info" id="audioInfo">لم تتم إضافة ملف صوتي.</div>
+<audio id="audioPreview" controls hidden></audio>
+<div class="actions"><button class="btn secondary" id="clearAudioBtn" type="button">إزالة الصوت</button><a class="btn secondary" href="https://wevolabs.com/ar" target="_blank" rel="noopener noreferrer">تحويل النص إلى صوت عربي ↗</a></div>
+</div>
+<p class="note">يمكنك تحويل النص إلى تعليق صوتي عبر الموقع، ثم تنزيل الملف وإضافته هنا. خدمة التحويل خارجية.</p>
+</section>
+</div>
+<aside class="stack">
+<section class="panel preview-panel">
+<div class="preview-head"><h3>معاينة الفيديو · 9:16</h3><span class="pill" id="timeLabel">المشهد 1 / 3</span></div>
+<div class="canvas-frame"><canvas id="previewCanvas" width="720" height="1280" aria-label="معاينة المشهد"></canvas></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="actions"><button class="btn secondary" id="playBtn" type="button">▶ تشغيل المعاينة</button><button class="btn secondary" id="resetBtn" type="button">↺ إعادة</button></div>
+<div class="status" id="status" role="status" aria-live="polite">اختر قالبًا واكتب النص لتبدأ.</div>
+<div class="actions" style="margin-top:12px"><button class="btn primary" id="exportBtn" type="button">⬇ إنشاء الفيديو</button></div>
+<div class="result" id="resultPanel" hidden>
+<h3>الفيديو جاهز</h3>
+<p class="sub" id="resultSize">يمكنك تشغيل الفيديو أو حفظه على هاتفك.</p>
+<video id="resultVideo" controls playsinline preload="metadata"></video>
+<div class="result-actions">
+<a class="btn primary" id="downloadLink" href="#" download="ZEREOS-Shorts.webm">حفظ الفيديو</a>
+<a class="btn secondary" id="openVideoLink" href="#" target="_blank" rel="noopener">فتح الفيديو</a>
+</div>
+<p class="note">صيغة الفيديو WebM. إذا لم يبدأ التنزيل من زر الحفظ، افتح الفيديو ثم استخدم قائمة المتصفح لحفظه.</p>
+</div>
+</section>
+<section class="panel"><h3>طريقة الاستخدام</h3><p class="sub">1. اختر التصميم. 2. حدد عدد المشاهد. 3. اكتب النصوص. 4. أضف الصوت إذا رغبت. 5. أنشئ الفيديو ثم احفظه.</p><p class="note">يعمل الاستوديو محليًا داخل المتصفح ولا يحتاج إلى اشتراك أو مفتاح API. اترك الصفحة مفتوحة حتى ينتهي التصدير.</p></section>
 </aside>
-<section class="panel preview"><div class="panelhead"><span>◉ معاينة الفيديو · 9:16</span><span class="badge" id="clock">00:00 / 00:16</span></div><div class="canvas-wrap"><canvas id="videoCanvas" width="720" height="1280"></canvas></div><div class="progress"><span id="progress"></span></div><div class="scene-timeline" id="sceneTimelineStrip" aria-label="الخط الزمني للمشاهد"></div><div class="controls"><button class="btn primary" id="playBtn">▶ تشغيل المعاينة</button><button class="btn" id="resetBtn">↺ إعادة</button></div><div class="status" id="status" aria-live="polite">عدّل النص ثم شغّل المعاينة أو صدّر الفيديو.</div><div class="field export-profile"><label for="exportProfile">جودة التصدير</label><select id="exportProfile"><option value="mobile">خفيف للمشاركة · 720×1280 / 24fps</option><option value="standard" selected>قياسي · 720×1280 / 30fps</option><option value="high">جودة مرتفعة · 720×1280 / 30fps</option></select><p class="note">يوازن الملف الخفيف بين الحجم والجودة، بينما يستخدم الوضع المرتفع معدل بيانات أكبر. دعم MP4 يعتمد على المتصفح.</p></div><button class="btn export" id="exportBtn">● إنشاء وتنزيل الفيديو بالصوت</button><button class="btn" id="exportThumbBtn" type="button">▧ حفظ غلاف الفيديو PNG</button><p class="note">يختار التطبيق أولًا صيغة MP4 إذا كان المتصفح يدعمها، وإلا يستخدم WebM؛ لذلك قد تختلف الصيغة وقابلية المشاركة حسب الجهاز والمتصفح. يُضمَّن ملف التعليق الصوتي المرفق والموسيقى في الفيديو النهائي؛ لا يعتمد التصدير على صوت الجهاز.</p></section>
-<section class="z-page hidden" id="voiceDesignPage" hidden><div class="z-hero"><span class="eyebrow">VOICE DESIGN STUDIO</span><h2>استوديو تصميم الأصوات</h2><p>حوّل النص إلى تعليق سينمائي، واضبط شخصية الراوي ثم استمع واحفظ النتيجة في مكتبتك.</p><span class="z-hero-icon">♫</span></div></section><section class="z-page hidden" id="neuralVoicePage" hidden><div class="z-hero"><span class="eyebrow">NEURAL VOICE ENGINE</span><h2>المحرك الصوتي العصبي</h2><p>توليد صوت عربي داخل المتصفح مع معاينة مباشرة وحفظ محلي لملفاتك.</p><span class="z-hero-icon">◉</span></div></section><section class="z-page hidden" id="voiceLibraryPage" hidden><div class="z-hero"><span class="eyebrow">YOUR VOICE LIBRARY</span><h2>مكتبة الأصوات</h2><p>كل التسجيلات التي أنشأتها أو أضفتها، منظمة في مكان واحد. اختر ملفًا للاستماع أو استخدامه في الفيديو.</p><span class="z-hero-icon">▤</span></div></section>
-<section class="z-page hidden" id="templatesPage" hidden>
-<div class="z-hero"><span class="eyebrow">CINEMATIC TEMPLATE GALLERY</span><h2>معرض قوالب الفيديو</h2><p>اختَر لغة بصرية مختلفة، لا مجرد لون: مدارات كونية، واجهات مستقبلية، موجات بحرية، مخطوطات، شظايا كريستالية وغيرها. تتغير الرسومات والتكوينات مع زمن الفيديو وتظهر في التصدير أيضًا.</p><span class="z-hero-icon">✦</span></div>
-<div class="panel"><div class="panelhead"><span>١٠ قوالب سينمائية متحركة</span><span class="badge" id="activeTemplateLabel">الذهب الملكي</span></div><p class="note">القوالب تعمل داخل محرك الرسم الحالي وتُضمّن في التصدير. الحركة والزخارف تتغيّر مع زمن الفيديو؛ لا تحتاج إلى خدمة مدفوعة.</p><div class="template-grid" id="templateGrid">
-<button class="template-card" data-template="royal" aria-pressed="true" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-royal.svg') center 20%/cover no-repeat"><span>الذهب الملكي</span></div><div class="template-info"><strong>1. الذهب الملكي</strong><small>إطار ملكي أسود وذهبي</small></div></button>
-<button class="template-card" data-template="nebula" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-nebula.svg') center 20%/cover no-repeat"><span>سديم كوني</span></div><div class="template-info"><strong>2. سديم كوني</strong><small>فضاء عميق ونجوم فضية بنفسجية</small></div></button>
-<button class="template-card" data-template="cyber" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-cyber.svg') center 20%/cover no-repeat"><span>مستقبل مضيء</span></div><div class="template-info"><strong>3. مستقبل مضيء</strong><small>هندسة نيون سماوية دقيقة</small></div></button>
-<button class="template-card" data-template="ember" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-ember.svg') center 20%/cover no-repeat"><span>جمر سينمائي</span></div><div class="template-info"><strong>4. جمر سينمائي</strong><small>وهج نحاسي ودراما هادئة</small></div></button>
-<button class="template-card" data-template="ocean" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-ocean.svg') center 20%/cover no-repeat"><span>أعماق المحيط</span></div><div class="template-info"><strong>5. أعماق المحيط</strong><small>أمواج زرقاء وإطار مضيء</small></div></button>
-<button class="template-card" data-template="emerald" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-emerald.svg') center 20%/cover no-repeat"><span>زمرد فاخر</span></div><div class="template-info"><strong>6. زمرد فاخر</strong><small>نقوش نباتية أخضر زمردي</small></div></button>
-<button class="template-card" data-template="ivory" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-manuscript.svg') center 20%/cover no-repeat"><span>مخطوطة عربية</span></div><div class="template-info"><strong>7. مخطوطة عربية</strong><small>ورق معتق وزخارف تراثية</small></div></button>
-<button class="template-card" data-template="minimal" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-minimal.svg') center 20%/cover no-repeat"><span>بساطة أنيقة</span></div><div class="template-info"><strong>8. بساطة أنيقة</strong><small>إطار هندسي ومساحات هادئة</small></div></button>
-<button class="template-card" data-template="aurora" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-aurora.svg') center 20%/cover no-repeat"><span>الشفق القطبي</span></div><div class="template-info"><strong>9. الشفق القطبي</strong><small>أضواء سماوية وانسيابية</small></div></button>
-<button class="template-card" data-template="crystal" aria-pressed="false" type="button"><div class="template-swatch" style="background:url('./assets/template-zereos-crystal.svg') center 20%/cover no-repeat"><span>كريستال ملكي</span></div><div class="template-info"><strong>10. كريستال ملكي</strong><small>بلورات فضية وإطار فاخر</small></div></button>
-<button class="template-card" data-template="zereosIvory" aria-pressed="false" type="button"><div class="template-swatch" style="background:#e9dcc4 url('./assets/template-zereos-ivory.svg') center 18%/cover no-repeat"><span style="color:#fff3d5">حكمة زيريوس</span></div><div class="template-info"><strong>١١. زيريوس الكلاسيكي</strong><small>رخام عاجي وأعمدة كلاسيكية ولمسات ذهبية</small></div></button>
-<button class="template-card" data-template="zereosNoir" aria-pressed="false" type="button"><div class="template-swatch" style="background:#080807 url('./assets/template-zereos-noir.svg') center 18%/cover no-repeat"><span style="color:#ffdf8a">حكمة زيريوس</span></div><div class="template-info"><strong>١٢. زيريوس الملكي</strong><small>أسود فخم وذهب لامع بطابع أسطوري</small></div></button>
-</div><div class="tool-actions"><button class="btn primary" id="applyTemplateBtn" type="button">✓ تطبيق القالب المختار</button><button class="btn" id="resetTemplateBtn" type="button">↺ العودة للقالب الافتراضي</button></div><p class="note" id="templateStatus" aria-live="polite">القالب الحالي: الذهب الملكي.</p></div>
-</section>
-<section class="z-page hidden" id="avatarPage" hidden>
-<div class="z-hero"><span class="eyebrow">TALKING AVATAR STUDIO</span><h2>استوديو الشخصيات المتحدثة</h2><p>اختر شخصية، أضف صورتها أو استخدم الصورة الافتراضية المتاحة، واضبط موضعها وحركة الفم. تظهر الشخصية داخل معاينة الفيديو والتصدير.</p><span class="z-hero-icon">◉</span></div>
-<div class="panel"><div class="panelhead"><span>اختر واحدة من 6 شخصيات</span><span class="badge">Avatar Studio</span></div>
-<div class="avatar-grid" id="avatarPresetGrid">
-<button class="avatar-preset active" type="button" data-avatar-preset="modernMan"><span class="avatar-emoji">👨🏻‍💼</span><strong>رجل عصري</strong><small>مقدّم محتوى</small></button>
-<button class="avatar-preset" type="button" data-avatar-preset="modernWoman"><span class="avatar-emoji">👩🏻‍💼</span><strong>امرأة عصرية</strong><small>مقدّمة محتوى</small></button>
-<button class="avatar-preset" type="button" data-avatar-preset="elderMan"><span class="avatar-emoji">🧔🏻</span><strong>رجل ملتحٍ كبير السن</strong><small>راوي وحكيم</small></button>
-<button class="avatar-preset" type="button" data-avatar-preset="hologram"><span class="avatar-emoji">🤖</span><strong>هولوغرام خيالي</strong><small>طابع مستقبلي</small></button>
-<button class="avatar-preset" type="button" data-avatar-preset="animeMan"><span class="avatar-emoji">🧑🏻‍🎤</span><strong>أنمي رجل</strong><small>شخصية مرسومة</small></button>
-<button class="avatar-preset" type="button" data-avatar-preset="animeWoman"><span class="avatar-emoji">👩🏻‍🎤</span><strong>أنمي امرأة</strong><small>شخصية مرسومة</small></button>
-</div></div>
-<div class="panel"><div class="panelhead"><span id="avatarSelectedTitle">إعدادات الرجل العصري</span><label class="checkrow"><input id="avatarEnabled" type="checkbox"> تفعيل الأفاتار</label></div>
-<p class="note">وضع المقدم ثلاثي الأبعاد مستقل عن القوالب. يتم تحريك الوجه والفك داخل المشهد أثناء تشغيل التعليق الصوتي. يمكنك استخدام النموذج المجاني المدمج أو رفع نموذج GLB تملكه لكل شخصية.</p>
-<div class="fields">
-<div class="field"><label for="avatarModelFile">نموذج شخصية ثلاثي الأبعاد (اختياري)</label><input id="avatarModelFile" type="file" accept=".glb,model/gltf-binary"><input id="avatarImageFile" type="file" accept="image/*" hidden aria-hidden="true"><div class="filehint" id="avatarImageStatus">يُحمَّل النموذج المجاني عند تفعيل الأفاتار لأول مرة؛ حجمه كبير وقد يحتاج اتصالًا سريعًا.</div></div>
-<div class="two">
-<div class="field"><label for="avatarScale">حجم الشخصية <span id="avatarScaleValue">100%</span></label><input class="range" id="avatarScale" type="range" min="55" max="125" value="100" step="5"></div>
-<div class="field"><label for="avatarPositionY">الموضع الرأسي <span id="avatarPositionYValue">22%</span></label><input class="range" id="avatarPositionY" type="range" min="5" max="35" value="10" step="1"></div>
 </div>
-<div class="two">
-<div class="field"><label for="avatarMouthX">موضع الفم أفقيًا <span id="avatarMouthXValue">50%</span></label><input class="range" id="avatarMouthX" type="range" min="35" max="65" value="50" step="1"></div>
-<div class="field"><label for="avatarMouthY">موضع الفم رأسيًا <span id="avatarMouthYValue">56%</span></label><input class="range" id="avatarMouthY" type="range" min="35" max="75" value="56" step="1"></div>
-</div>
-<div class="field"><label for="avatarMouthIntensity">شدة حركة الفم <span id="avatarMouthIntensityValue">100%</span></label><input class="range" id="avatarMouthIntensity" type="range" min="0" max="160" value="100" step="5"></div>
-<div class="tool-actions"><button class="btn primary" id="avatarApplyBtn" type="button">تطبيق الشخصية على الفيديو</button><button class="btn" id="avatarResetBtn" type="button">إعادة ضبط الإعدادات</button></div>
-<p class="note" id="avatarStatus" aria-live="polite">شخصية ثلاثية الأبعاد متحركة تُرسم داخل الفيديو، مع حركة فك متزامنة مع مستوى الصوت. دقة نطق الحروف العربية تعتمد على النموذج المتاح ولا تُضمن مطابقة فونيمية كاملة.</p>
-</div></div>
-</section>
-<section class="z-page hidden" id="sceneStudioPage" hidden>
-<div class="z-hero"><span class="eyebrow">SCENE-BY-SCENE VIDEO STUDIO</span><h2>استوديو صناعة الفيديو بالمشاهد</h2><p>أنشئ فيديو من مشاهد متعددة: رتّب النصوص، واربط كل مشهد بصورته الخاصة، ثم أضف الصوت وصدّر النتيجة.</p><span class="z-hero-icon">🎬</span></div>
-<div class="method-banner"><strong>طريقة العمل:</strong> أضف صورة لكل لقطة من هاتفك. ستظهر الصورة خلال توقيت المشهد المحدد، مع حركة الكاميرا والنص والتعليق الصوتي عند التصدير. إذا تركت لقطة فارغة، سيستخدم التطبيق الخلفية السينمائية المختارة.</div>
-<div class="panel"><div class="panelhead"><span>صور المشاهد</span><span class="badge" id="sceneImageCount">مشهد واحد</span></div><p class="note">تتغير بطاقات الصور تلقائيًا مع عدد المشاهد الذي تختاره في محرر المحتوى.</p><div class="scene-input-grid" id="sceneInputGrid" aria-live="polite">
-<!-- بطاقات الصور تُنشأ تلقائيًا بحسب عدد المشاهد --></div><div class="tool-actions"><button class="btn primary" id="previewSceneStudioBtn" type="button">▶ معاينة الفيديو من البداية</button><button class="btn" id="openScriptFromStudioBtn" type="button">✎ تعديل نص المشاهد</button><button class="btn" id="openExportFromStudioBtn" type="button">⇩ الانتقال للتصدير</button></div><p class="note">الصور المختارة تُستخدم داخل المتصفح الحالي ولا تُرفع إلى خادم. احتفظ بنسخك الأصلية؛ وقد تحتاج إلى إعادة اختيار الصور إذا فتحت التطبيق في متصفح أو جهاز آخر.</p></div>
-</section>
-<section class="tool-page" id="editorWorkspace">
-<div class="editor-heading"><div><h2 id="workspaceTitle">المحتوى والمشاهد</h2><p id="workspaceDescription">اكتب قصتك واختر عدد المشاهد الذي يناسب الفيديو.</p></div><span class="badge">مساحة العمل</span></div>
-<div class="tabs"><button class="tab active" data-tab="script">✎ المحتوى</button><button class="tab" data-tab="style">✧ التصميم</button><button class="tab" data-tab="audio">♫ الصوت</button></div>
-<div class="panel" id="tab-script"><h3 class="smalltitle">نص الفيديو والمشاهد</h3><div class="tool-actions" id="sceneQuickPreviewList" aria-label="معاينة مشهد منفرد"></div><p class="note">أضف مشاهد ورتّبها من أدوات كل مشهد. التوقيت يتوزع تلقائيًا على مدة التعليق الصوتي.</p><div class="fields"><div class="scene-editor-list" id="sceneEditorList">
-<div class="field scene-editor-card" data-scene-card><label for="scriptTitle">المشهد 1 · الافتتاحية</label><textarea id="scriptTitle" data-scene-text>سأل شابٌ حكيماً: متى أعرف أنني أسير في الطريق الصحيح؟</textarea></div>
-<div class="field scene-editor-card" data-scene-card><label for="scriptBody1">المشهد 2 · الجواب</label><textarea id="scriptBody1" data-scene-text>ابتسم الحكيم وقال: عندما تتعب... ولا تفكر في التراجع.</textarea></div>
-<div class="field scene-editor-card" data-scene-card><label for="scriptBody2">المشهد 3 · المغزى</label><textarea id="scriptBody2" data-scene-text>لأن الذي يصعد الجبل... هو الوحيد الذي يشعر بثقل الطريق.</textarea></div>
-<div class="field scene-editor-card" data-scene-card><label for="scriptCta">المشهد 4 · الخاتمة</label><input id="scriptCta" data-scene-text type="text" value="اشترك في ZEREOS لتصلك حكمة اليوم"></div>
-</div>
-<div class="tool-card"><h4>أدوات النص</h4><label for="bulkText">قسّم نصًا طويلًا تلقائيًا على المشاهد</label><textarea id="bulkText" placeholder="الصق النص هنا، وسنوزعه على أربعة مشاهد…"></textarea><div class="tool-actions"><button class="btn" id="splitScriptBtn" type="button">✂ توزيع على المشاهد</button><button class="btn" id="copyScriptBtn" type="button">▣ نسخ النص كاملًا</button><button class="btn" id="exportSrtBtn" type="button">⇩ تنزيل SRT للمشاهد</button><button class="btn" id="exportWordSrtBtn" type="button">SRT كلمة بكلمة</button><button class="btn" id="exportWordVttBtn" type="button">VTT كلمة بكلمة</button><span class="badge" id="wordCount">0 كلمة · 0 حرف</span></div><div class="filehint" id="saveState" aria-live="polite">يُحفظ النص والإعدادات تلقائيًا على هذا الجهاز.</div></div>
-<div class="field"><label>نماذج جاهزة — اضغط لتطبيق النص</label><div class="presets" id="presets"></div></div>
-</div></div>
-<div class="panel hidden" id="tab-style"><h3 class="smalltitle">المظهر والحركة</h3><div class="fields">
-<div class="two"><div class="field"><label for="bgStyle">الخلفية السينمائية</label><select id="bgStyle"><option value="parchment">ورق بردي وضوء شمعة</option><option value="darkgold">ذهب ملكي مظلم</option><option value="mystic">معبد غامض</option></select></div><div class="field"><label for="fontFamily">الخط العربي</label><select id="fontFamily"><option value="Aref Ruqaa">عارف رقعة</option><option value="Amiri">أميري</option><option value="Tajawal">تجوال</option></select></div></div>
-<div class="field"><label for="fontSize">حجم الخط: <span id="fontSizeVal">43</span></label><input class="range" type="range" id="fontSize" min="30" max="58" value="43"></div>
-<div class="field"><label for="sceneSeconds">مدة كل مشهد: <span id="sceneSecondsVal">4</span> ثوانٍ</label><input class="range" type="range" id="sceneSeconds" min="2.5" max="6" step=".5" value="4"></div><div class="field"><label for="imageMotion">حركة الخلفية والصورة</label><select id="imageMotion"><option value="cinematic">تقريب سينمائي بطيء</option><option value="drift">حركة جانبية هادئة</option><option value="static">ثابتة</option></select><p class="note">تُطبّق الحركة على الصورة التي تختارها من مكتبة الوسائط، وتظهر أيضًا في الفيديو المُصدّر.</p></div><div class="field"><label for="cameraMotionSpeed">سرعة حركة الكاميرا: <span id="cameraMotionSpeedVal">1.0×</span></label><input class="range" type="range" id="cameraMotionSpeed" min="0.5" max="2" step="0.1" value="1"><p class="note">تحكّم في مقدار التقريب أو الانزلاق للصورة؛ لا يغيّر سرعة الصوت أو مدة الفيديو.</p></div>
-<div class="two"><div class="field"><label for="textAnimation">تحريك النص السينمائي</label><select id="textAnimation"><option value="fadeUp">ظهور وصعود ناعم</option><option value="wordByWord">كشف كلمة بكلمة</option><option value="typewriter">كتابة تدريجية على الصفحة</option><option value="kineticSlide">انزلاق سينمائي</option><option value="glowPulse">تكبير وتوهج نابض</option></select></div><div class="field"><label for="graphicFrame">إطار النص</label><select id="graphicFrame"><option value="elegantFrame">برواز أنيق</option><option value="none">بدون إطار</option><option value="ornate">زخارف ملكية</option><option value="goldGlass">زجاج ذهبي</option><option value="cyberBox">إطار سايبربنك</option><option value="minimal">بدون إطار مزخرف</option></select></div></div>
-<div class="field"><label for="sceneTransition">انتقال المشاهد</label><select id="sceneTransition"><option value="fade">تلاشي سينمائي داكن</option><option value="flash">ومضة ضوئية</option><option value="cut">قطع مباشر</option></select><p class="note">يتطبق الانتقال على المعاينة والتصدير. عند إرفاق تعليق صوتي، يوزّع ZEREOS المشاهد بحسب طول النص ثم يحاول محاذاة حدودها مع فترات الهدوء في الصوت محليًا؛ هذا يحسّن إيقاع المشاهد لكنه لا يضمن توقيت كل كلمة بدقة.</p></div><div class="field"><label for="glowIntensity">شدة التوهج: <span id="glowIntensityVal">18</span></label><input class="range" type="range" id="glowIntensity" min="0" max="36" value="18"></div>
-<div class="checkrow"><label><input type="checkbox" id="dust" checked> جزيئات ذهبية</label><label><input type="checkbox" id="seal" checked> ختم ZEREOS</label><label><input type="checkbox" id="captions" checked> عرض النص</label></div><div class="field"><label for="captionStyle">أسلوب الترجمة داخل الفيديو</label><select id="captionStyle"><option value="classic">سينمائي كلاسيكي</option><option value="karaoke">كلمات متحركة كلمة بكلمة (توقيت تقديري)</option></select><p class="note">وضع الكلمات المتحركة يوزّع توقيت الكلمات تقديريًا داخل المشهد؛ لا يُعدّ مزامنة صوتية دقيقة كلمةً بكلمة.</p></div>
-</div></div>
-<div class="panel hidden" id="tab-audio"><h3 class="smalltitle">الصوت والتعليق الصوتي</h3><div class="fields">
-<div class="field"><label for="narrationFile">إضافة تسجيل صوتي ليُضمّن في الفيديو</label><input id="narrationFile" type="file" accept="audio/*"><div class="filehint" id="fileStatus">اختر تسجيلًا صوتيًا؛ سيجهزه التطبيق قبل التصدير.</div></div>
-<div class="audio-editor" id="audioTimelineEditor"><h4>🎚️ محرر الصوت والخط الزمني</h4><p class="note">اعرض موجة التعليق، حدّد نقطة الاستماع، واقصّ البداية والنهاية. سيُطبّق القص على المعاينة والتصدير وتقسيم المشاهد.</p><div class="waveform-wrap"><canvas id="narrationWaveform" width="900" height="100" role="img" aria-label="الموجة الصوتية للتعليق؛ اضغط لتحديد موضع الاستماع"></canvas></div><div class="audio-time"><span id="narrationTrimSummary">لم يُحمّل تعليق صوتي بعد.</span><span id="narrationSeekTime">00:00</span></div><div class="field"><label for="narrationSeek">موضع الاستماع</label><input class="range" id="narrationSeek" type="range" min="0" max="1000" value="0" disabled></div><div class="audio-range-grid"><div class="field"><label for="narrationTrimStart">قص البداية: <span id="narrationTrimStartVal">00:00</span></label><input class="range" id="narrationTrimStart" type="range" min="0" max="1" step="0.05" value="0" disabled></div><div class="field"><label for="narrationTrimEnd">قص النهاية: <span id="narrationTrimEndVal">00:00</span></label><input class="range" id="narrationTrimEnd" type="range" min="0" max="1" step="0.05" value="1" disabled></div></div><div class="tool-actions"><button class="btn" id="playNarrationSelectionBtn" type="button" disabled>▶ معاينة الجزء المحدد</button><button class="btn" id="resetNarrationTrimBtn" type="button" disabled>↺ إلغاء القص</button></div><div class="field"><label for="musicFile">موسيقى خلفية من جهازك (اختياري)</label><input id="musicFile" type="file" accept="audio/*"><div class="filehint" id="musicFileStatus">يمكنك استخدام الموسيقى المولّدة أو اختيار ملف صوتي خاص بك.</div></div><div class="audio-range-grid"><div class="field"><label for="musicFadeIn">تلاشي دخول الموسيقى: <span id="musicFadeInVal">1.0 ث</span></label><input class="range" id="musicFadeIn" type="range" min="0" max="5" step="0.5" value="1"></div><div class="field"><label for="musicFadeOut">تلاشي خروج الموسيقى: <span id="musicFadeOutVal">2.0 ث</span></label><input class="range" id="musicFadeOut" type="range" min="0" max="8" step="0.5" value="2"></div></div><div class="field"><label for="subtitleTimingFile">استيراد ترجمة بتوقيت فعلي (SRT / VTT)</label><input id="subtitleTimingFile" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip"><div class="filehint" id="subtitleTimingStatus">استورد ملف ترجمة مُوقّتًا من محرك تفريغ صوتي لتظهر الجمل في الفيديو حسب الطوابع الزمنية بدل التوزيع التقديري.</div><p class="note">لإنشاء التوقيت من الصوت، يمكنك فتح <a href="https://whisperwebfree.com" target="_blank" rel="noopener noreferrer" style="color:#c9baf0;text-decoration:underline">Whisper Web</a> (مشروع مفتوح المصدر؛ اختر النموذج العربي المناسب، ثم نزّل SRT أو VTT واستورده هنا). تنزيل النموذج الأول قد يكون كبيرًا، وقد يكون التفريغ بطيئًا على الهواتف القديمة.</p><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="useTimedSubtitles" type="checkbox" disabled> استخدام توقيت الترجمة المستوردة داخل الفيديو والتصدير</label><button class="btn" id="clearTimedSubtitlesBtn" type="button" disabled>إزالة الترجمة المستوردة</button></div></div>
-<div class="tool-card" id="liveVoiceRecorder"><h4>🎙️ تسجيل صوتي مباشر بصوتك</h4><p class="note">اقرأ النص بنفسك؛ سيُسجَّل من الميكروفون ثم يمكنك الاستماع إليه واعتماده كتعليق صوتي للفيديو. يتطلب السماح بالميكروفون، ويُحفظ التسجيل على هذا الجهاز فقط.</p><div class="field"><label>النص الذي ستقرأه</label><div id="liveRecordingPrompt" class="filehint" style="white-space:pre-wrap;line-height:1.9;max-height:220px;overflow:auto;border:1px solid #39435d;border-radius:12px;padding:12px">اكتب نص الفيديو في المشاهد أولًا.</div></div><div class="tool-actions"><button class="btn primary" id="recordVoiceBtn" type="button">● بدء التسجيل</button><button class="btn" id="stopVoiceRecordingBtn" type="button" disabled>■ إيقاف التسجيل</button><button class="btn" id="useVoiceRecordingBtn" type="button" disabled>✓ اعتماد الصوت للفيديو</button></div><audio id="liveVoicePreview" controls class="hidden" style="width:100%;margin-top:10px"></audio><div id="liveVoiceStatus" class="filehint" aria-live="polite">جاهز للتسجيل. اقرأ النص بهدوء، ويمكنك إعادة التسجيل قبل اعتماده.</div></div>
-<div class="tool-card" id="voiceLibraryPanel"><h4>مكتبة الأصوات الموحدة</h4><p class="note">تظهر هنا التسجيلات البشرية وملفات الصوت التي ولّدتها أو أضفتها إلى ZEREOS فقط. أصوات الجهاز والنظام مستبعدة من المكتبة.</p><div class="tool-card" id="neuralTtsPanel"><h4>توليد تعليق عربي بالذكاء الاصطناعي — محليًا</h4><p class="note">يعمل نموذج عربي عصبي داخل المتصفح بلا مفتاح API أو رسوم لكل استخدام. أول تشغيل ينزّل النموذج ويخزّنه على جهازك (نحو 16–30 ميجابايت للنموذج، إضافةً إلى ملفات التشغيل). يحتاج إنترنت في المرة الأولى. المحرك العصبي الحالي يعتمد صوتًا أساسيًا واحدًا؛ أنماط الأداء التالية تغيّر السرعة والطبقة لتمنح التسجيلات اختلافًا مسموعًا، لكنها ليست هويات متحدثين مستقلة. إنشاء أشخاص مختلفين فعلًا يحتاج نموذجًا متعدد المتحدثين أو نماذج أصوات إضافية.</p><div class="field"><label for="neuralTtsText">النص المراد تحويله إلى صوت</label><textarea id="neuralTtsText" maxlength="1800" placeholder="اكتب النص العربي هنا أو املأه من مشاهد الفيديو…"></textarea><div class="filehint">لأفضل نتيجة، ابدأ بنص قصير. يمكن توليد عدة ملفات منفصلة للنصوص الطويلة.</div></div><div class="tool-actions"><button class="btn" id="fillTtsFromScenesBtn" type="button">استخدام نص المشاهد</button><button class="btn primary" id="generateNeuralTtsBtn" type="button">✧ توليد الصوت وحفظه بالمكتبة</button></div><div id="neuralTtsStatus" class="filehint" aria-live="polite">جاهز. سيُحفظ الصوت الناتج في مكتبة الأصوات المحلية.</div><audio id="neuralTtsPreview" controls class="hidden" style="width:100%;margin-top:10px"></audio></div><div class="tool-card" id="voiceDesignExternalPanel">
-<h4>🎙️ استوديو الشخصيات الصوتية العربية</h4>
-<p class="note">اختَر شخصية جاهزة، انسخ وصفها مع نصك، ثم افتح أحد المحركات. بعد تنزيل ملف WAV/MP3 استورده مرة واحدة إلى مكتبة ZEREOS وسيبقى محفوظًا محليًا على هذا الجهاز.</p>
-<div class="field"><label for="voiceCharacterPreset">الشخصية الصوتية</label><select id="voiceCharacterPreset">
-<option value="mystery">راوي غموض سينمائي — مصري عميق وهادئ</option>
-<option value="documentary">وثائقي احترافي — عربي فصيح وواثق</option>
-<option value="egyptian">راوي مصري طبيعي — دافئ وقريب</option>
-<option value="news">مذيع أخبار — واضح وحازم</option>
-<option value="female">راوية وثائقية — أنثوية دافئة وواضحة</option>
-<option value="energetic">راوي حماسي — سريع ومليء بالطاقة</option>
-<option value="whisper">راوي أسرار — هادئ وخافت دون همس مبالغ</option>
-</select></div>
-<div class="field"><label for="voiceCharacterDescription">وصف الشخصية (قابل للتعديل)</label><textarea id="voiceCharacterDescription" rows="3" style="width:100%;box-sizing:border-box" placeholder="سيظهر وصف الشخصية هنا"></textarea></div>
-<div class="tool-actions"><button class="btn primary" id="copyVoicePackageBtn" type="button">نسخ وصف الشخصية والنص معًا</button><button class="btn" id="copyVoiceDescriptionBtn" type="button">نسخ الوصف فقط</button></div>
-<div class="tool-card" id="embeddedVoiceStudio">
-<h4>⚡ توليد الصوت من داخل ZEREOS</h4>
-<p class="note">يستخدم محرك 3arab العام. التوليد يعتمد على توفر مساحة Hugging Face المجانية وقد ينتظر في الطابور.</p>
-<div class="field"><label for="embeddedVoiceText">نص التعليق الصوتي</label><textarea id="embeddedVoiceText" rows="4" style="width:100%;box-sizing:border-box" placeholder="اكتب نص التعليق الذي تريد تحويله إلى صوت…"></textarea><div class="tool-actions"><button class="btn" id="useVideoWisdomForEmbeddedVoiceBtn" type="button">✧ استخدام نص حكمة الفيديو</button></div><div class="filehint">ينقل نص المشاهد الحالي تلقائيًا إلى هنا بدل النسخ واللصق.</div></div>
-<div class="field"><label for="embeddedVoiceGender">نوع الصوت</label><select id="embeddedVoiceGender"><option value="ذكر">صوت رجالي</option><option value="أنثى">صوت نسائي</option><option value="بدون">بدون وصف محدد</option></select></div>
-<div class="field"><label for="embeddedVoiceCaption">أسلوب الشخصية</label><textarea id="embeddedVoiceCaption" rows="2" style="width:100%;box-sizing:border-box">راوي وثائقي مصري عميق وهادئ، نطق واضح وإيقاع سينمائي طبيعي</textarea></div>
-<div class="tool-actions"><button class="btn primary" id="embeddedVoiceGenerateBtn" type="button">✧ توليد الصوت وحفظه بالمكتبة</button></div>
-<div id="embeddedVoiceStatus" class="filehint" aria-live="polite">سيتم حفظ الصوت الناتج تلقائيًا في مكتبة الأصوات المحلية.</div>
-<audio id="embeddedVoicePreview" controls class="hidden" style="width:100%;margin-top:10px"></audio>
-</div>
-<div class="tool-actions"><a class="btn primary" href="https://huggingface.co/spaces/sherif1313/3arab-TTS-VoiceDesign-v2" target="_blank" rel="noopener noreferrer" style="text-decoration:none">فتح 3arab VoiceDesign ↗</a><a class="btn" href="https://huggingface.co/spaces/mohammedaly22/VoiceTut-TTS" target="_blank" rel="noopener noreferrer" style="text-decoration:none">فتح VoiceTut TTS ↗</a></div>
-<div id="voiceCharacterStatus" class="filehint" aria-live="polite">اختَر شخصية ثم انسخ الحزمة والصقها في محرك الصوت. عند الانتهاء ارفع الملف من «إضافة ملف صوت AI».</div>
-<p class="note">مهم: المحركات ما زالت تعمل على مواقع خارجية؛ هذه الخطوة لا تتطلب مفتاح API. لا نفعّل استدعاءً مباشرًا من داخل ZEREOS قبل التأكد من وجود واجهة تشغيل عامة مستقرة وشروط استخدامها.</p>
-</div><div class="field"><label for="voiceProfileSelect">صنّف الصوت الذي ستضيفه</label><select id="voiceProfileSelect"><option value="doc">01 · راوي وثائقي</option><option value="mystery">02 · غموض سينمائي</option><option value="news">03 · مذيع أخبار</option><option value="excited">04 · حماسي</option><option value="calm">05 · هادئ</option><option value="deep">06 · طبقة منخفضة</option><option value="bright">07 · طبقة مشرقة</option><option value="fast">08 · سريع ونشيط</option><option value="slow">09 · بطيء ومتأمل</option><option value="warm">10 · دافئ</option><option value="dramatic">11 · درامي</option><option value="story">12 · حكّاء</option><option value="soft">13 · ناعم</option><option value="bold">14 · قوي وواضح</option><option value="neutral">15 · محايد</option></select><p class="filehint">يؤثر اختيار النمط في سرعة وطبقة الصوت عند التوليد. تنبيه: الأنماط ليست أصوات أشخاص مستقلة.</p></div><div class="tool-actions"><label class="btn primary" for="humanVoiceUpload">＋ إضافة تسجيل بشري</label><input id="humanVoiceUpload" type="file" accept="audio/*" multiple hidden><label class="btn" for="aiVoiceUpload">✧ إضافة ملف صوت AI</label><input id="aiVoiceUpload" type="file" accept="audio/*" multiple hidden><button class="btn" id="refreshVoiceLibraryBtn" type="button">↻ تحديث المكتبة</button></div><p class="note">لإنشاء تعليق عصبي عربي مجانًا دون مفتاح API، يمكنك توليد WAV في أداة تعمل داخل المتصفح ثم رفعه هنا: <a href="https://quick-tts.com/voice/ar-jo-kareem-medium/" target="_blank" rel="noopener" style="color:#f7d487">تجربة صوت عربي مجاني</a>. الصوت المتاح هناك عربي بلكنة أردنية، وليس مصريًا مضمونًا.</p><div id="voiceLibraryStatus" class="filehint" aria-live="polite">تُحفظ الملفات على هذا الجهاز فقط.</div><div id="voiceLibraryList" class="fields"><p class="note">جارٍ تجهيز مكتبة الأصوات…</p></div></div>
-<div class="field"><label for="narrationVolume">مستوى التعليق الصوتي: <span id="narrationVolumeVal">100%</span></label><input class="range" id="narrationVolume" type="range" min="0" max="1" step=".05" value="1"></div><div class="two"><div class="field"><label for="music">الموسيقى الخلفية</label><select id="music"><option value="ambient">نغمات هادئة</option><option value="dramatic">نغمات غامضة</option><option value="none">بدون موسيقى</option></select></div><div class="field"><label for="volume">مستوى الموسيقى: <span id="volumeVal">20%</span></label><input class="range" id="volume" type="range" min="0" max=".5" step=".025" value=".2"></div></div>
-</div></div>
-<div class="panel hidden" id="tab-export"><h3 class="smalltitle">تصدير الفيديو والمشروع</h3><p class="note">راجع المشاهد في المعاينة، ثم أنشئ الفيديو. سيختار التطبيق صيغة مدعومة في متصفحك. الصوت الذي يُصدّر حاليًا هو الموسيقى والتسجيل الصوتي الذي أضفته؛ قراءة النص عبر أصوات النظام للمعاينة فقط.</p><div class="tool-card"><h4>الفيديو النهائي</h4><p class="note">المقاس الرأسي 9:16 · أربعة مشاهد · ترجمة قابلة للتنزيل بصيغة SRT.</p><button class="btn export" id="exportFromPageBtn" type="button">● إنشاء وتنزيل الفيديو</button><div class="tool-actions"><button class="btn" id="srtFromPageBtn" type="button">⇩ تنزيل الترجمة SRT</button></div></div><div class="tool-card"><h4>ملف المشروع</h4><p class="note">يُحفظ المشروع تلقائيًا على هذا الجهاز. يمكنك تصدير ملف JSON مع الوسائط المرتبطة به لنقله إلى جهاز آخر.</p><div class="tool-actions"><button class="btn primary" id="exportProjectFromPageBtn" type="button">تصدير المشروع ووسائطه</button><label class="btn" for="importProjectFile">استيراد مشروع</label></div></div></div>
-</section></main><footer class="footer">ZEREOS AI Shorts · استوديو فيديوهات عربية · 2026</footer>
-<script src="./scene-renderer.js?v=20261202-sceneimage1"></script>
-<script src="./app.js?v=20261205-original-video-pipeline"></script>
-<script src="./scene-editor.js?v=20261204-four-scenes-fix"></script>
-<script src="./audio-workflows.js"></script>
-<script src="./project-library.js"></script>
-<script type="module">
-const ttsStatus=document.getElementById('neuralTtsStatus');
-const ttsButton=document.getElementById('generateNeuralTtsBtn');
-if(ttsButton)ttsButton.textContent='✧ توليد الصوت واستخدامه في الفيديو';
-const ttsText=document.getElementById('neuralTtsText');
-const ttsPreview=document.getElementById('neuralTtsPreview');
-let neuralEngine=null,neuralEnginePromise=null,previewUrl=null;
-function setTtsStatus(message){if(ttsStatus)ttsStatus.textContent=message}
-function scenesText(){return (window.ZereosGetSceneTexts?.()||[]).map(text=>text.trim()).filter(Boolean).join('\n\n')}
-document.getElementById('fillTtsFromScenesBtn')?.addEventListener('click',()=>{ttsText.value=scenesText();setTtsStatus('تم نقل نص المشاهد إلى حقل التوليد. راجع النص قبل التوليد.')});
-async function getNeuralEngine(){
- if(neuralEngine)return neuralEngine;
- if(!neuralEnginePromise){
-  neuralEnginePromise=(async()=>{
-   setTtsStatus('جارٍ تحميل محرك الصوت العربي… قد يستغرق أول تشغيل بعض الوقت.');
-   const {loadNabraTTS}=await import('./tts-engine.js?v=1');
-   const engine=await loadNabraTTS({onProgress:(progress={})=>{
-    const file=progress.file||'مكونات الصوت',loaded=Number(progress.loaded)||0,total=Number(progress.total)||0;
-    if(total>0)setTtsStatus('جارٍ تنزيل مكونات الصوت: '+file+' · '+Math.min(100,Math.round(loaded/total*100))+'%');
-    else setTtsStatus('جارٍ تجهيز مكونات الصوت: '+file);
-   }});
-   neuralEngine=engine;return engine;
-  })().catch(error=>{neuralEnginePromise=null;throw error});
- }
- return neuralEnginePromise;
-}
-ttsButton?.addEventListener('click',async()=>{
- if(ttsButton.disabled)return;
- const text=ttsText.value.trim();
- if(!text){setTtsStatus('اكتب نصًا عربيًا أو اضغط «استخدام نص المشاهد» أولًا.');return}
- if(text.length>1800){setTtsStatus('قسّم النص إلى مقاطع أقصر من 1800 حرفًا لتجنّب ضغط ذاكرة الهاتف.');return}
- if(!window.ZereosStorage?.local){setTtsStatus('لم تجهز مكتبة التخزين بعد. أعد المحاولة بعد لحظات.');return}
- ttsButton.disabled=true;const original=ttsButton.textContent;ttsButton.textContent='جارٍ التوليد…';
- try{
-  const engine=await getNeuralEngine();
-  const profile=document.getElementById('voiceProfileSelect')?.value||'narrator';
-  const profiles={
-   doc:{speed:.96,pitch:1.00},mystery:{speed:.82,pitch:.78},news:{speed:1.10,pitch:1.08},
-   excited:{speed:1.18,pitch:1.22},calm:{speed:.82,pitch:.92},deep:{speed:.90,pitch:.70},
-   bright:{speed:1.06,pitch:1.28},fast:{speed:1.22,pitch:1.16},slow:{speed:.72,pitch:.86},
-   warm:{speed:.92,pitch:.94},dramatic:{speed:.84,pitch:.80},story:{speed:.94,pitch:1.10},
-   soft:{speed:.88,pitch:1.18},bold:{speed:1.04,pitch:.76},neutral:{speed:1.00,pitch:1.00}
-  };
-  const selected=profiles[profile]||profiles.neutral;
-  setTtsStatus('المحرك جاهز. يجري توليد الصوت ثم تطبيق تشكيل الأداء المختار…');
-  const result=await engine.generate(text,{speed:selected.speed});
-  let audio=result.audio;
-  if(selected.pitch!==1){
-   const ratio=selected.pitch, outLength=Math.max(1,Math.floor(audio.length/ratio)), shifted=new Float32Array(outLength);
-   for(let i=0;i<outLength;i++){const src=i*ratio,lo=Math.floor(src),hi=Math.min(audio.length-1,lo+1),frac=src-lo;shifted[i]=audio[lo]*(1-frac)+audio[hi]*frac}
-   audio=shifted;
-  }
-  const blob=engine.toWav(audio);
-  if(!blob||!blob.size)throw new Error('لم ينتج النموذج ملفًا صوتيًا صالحًا.');
-  const stamp=new Date().toISOString().replace(/[:.]/g,'-');
-  const saved=await window.ZereosStorage.local.saveMedia({name:'ZEREOS-AI-'+profile+'-'+stamp+'.wav',type:'audio/wav',kind:'audio',size:blob.size,blob,projectId:null,voiceCategory:'ai',voiceProfile:profile,ttsEngine:'nabra-tts',sampleRate:result.sampleRate});
-  if(previewUrl)URL.revokeObjectURL(previewUrl);
-  previewUrl=URL.createObjectURL(blob);ttsPreview.src=previewUrl;ttsPreview.classList.remove('hidden');
- try{if(window.ZereosRefreshVoiceLibrary)await window.ZereosRefreshVoiceLibrary()}
- catch(refreshError){console.warn('Voice was saved but library refresh failed',refreshError)}
- try{
-  await window.ZereosApplyNarrationBlob(blob,saved.id,saved.name);
-  setTtsStatus('نجح التوليد وحُفظ ملف WAV في مكتبة الأصوات واختير تلقائيًا كتعليق للفيديو ('+(blob.size/1024/1024).toFixed(2)+' MB). استمع إليه، ثم عاين الفيديو قبل التصدير.');
- }catch(applyError){
-  console.warn('Generated voice was saved but could not be attached to the video',applyError);
-  setTtsStatus('تم توليد الصوت وحفظه بالمكتبة، لكن تعذر تجهيزه للتصدير: '+(applyError?.message||String(applyError))+' — اختر «استخدام في الفيديو» من بطاقة الملف ثم أعد المحاولة.');
- }
- }catch(error){
-  console.error('Neural TTS generation failed',error);
-  const msg=error?.message||String(error);
-  setTtsStatus('تعذر توليد الصوت: '+msg+'. إذا كانت هذه أول مرة، تحقق من الإنترنت لأن محرك الصوت يحتاج تنزيل النموذج مرة واحدة، ثم أعد المحاولة.');
- }finally{ttsButton.disabled=false;ttsButton.textContent=original}
-});
-(function(){const byId=id=>document.getElementById(id);const library=byId('voiceLibraryPanel'),neural=byId('neuralTtsPanel'),embedded=byId('embeddedVoiceStudio'),design=byId('voiceDesignExternalPanel'),libPage=byId('voiceLibraryPage'),designPage=byId('voiceDesignPage'),neuralPage=byId('neuralVoicePage');if(library&&libPage)libPage.appendChild(library);if(embedded&&designPage)designPage.appendChild(embedded);if(design&&designPage)designPage.appendChild(design);if(neural&&neuralPage)neuralPage.appendChild(neural);if(design){const p=design.querySelector(':scope > p.note');if(p)p.textContent='اختر شخصية صوتية، ثم انسخ وصفها لاستخدامه في محرك التوليد المناسب.'}document.querySelectorAll('.z-page').forEach(p=>{p.hidden=true;p.classList.add('hidden')});setVideoTemplate(activeTemplate);const cap=byId('toolNav')?.querySelector('.nav-caption');if(cap)cap.textContent='الأدوات الإبداعية';})();
-</script><script src="https://cdn.jsdelivr.net/npm/fix-webm-duration@1.0.6/fix-webm-duration.js"></script><script>
-/* Installable app shell: keep the editor available offline after the first visit.
-   Model/WASM files are deliberately not precached to protect phone storage. */
+</main>
+<footer><div class="wrap">ZEREOS AI SHORTS · صناعة إبداعية بسيطة، مباشرة، ومن هاتفك</div></footer>
+<script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
-      .catch(error => console.warn('تعذر تفعيل وضع التطبيق المثبّت:', error));
-  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js', {scope:'./'}).catch(() => {}));
 }
-</script><script type="module" src="./avatar-studio.js"></script>
-<style id="zereos-workspace-refresh">
-/* Unified workspace polish: navigation, hierarchy, touch targets and focus */
-:root{--z-focus:#c9b6ff;--z-panel-glass:rgba(17,24,39,.94)}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{min-height:100vh}
-button,input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--z-focus);outline-offset:3px}
-.top{gap:14px}
-.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.workspace-quick-save{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.workspace-local-status{display:inline-flex;align-items:center;gap:7px;color:#b8c6dd;font-size:11px;padding:8px 10px;border:1px solid #2b3850;border-radius:11px;background:#0d1421;white-space:nowrap}
-.workspace-local-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#66d6ad;box-shadow:0 0 12px #66d6ad77}
-.nav-search-wrap{display:grid;gap:6px;padding:0 0 10px;border-bottom:1px solid #28344b;margin-bottom:4px}
-.nav-search-label{font-size:11px;color:#9daac0;padding:0 3px}
-.nav-page-search{width:100%;min-width:0;background:#080d17;border:1px solid #303c54;border-radius:11px;color:#f1f4fb;padding:10px 11px;font-size:13px;direction:rtl}
-.nav-page-search::placeholder{color:#8190a7}
-.nav-search-empty{font-size:12px;color:#c4b4df;line-height:1.7;padding:9px;border:1px dashed #4b5273;border-radius:10px}
-.nav-item[hidden]{display:none!important}
-.nav-item{min-width:0}
-.nav-item>span:last-child{overflow-wrap:anywhere}
-.nav-item.active{box-shadow:inset 3px 0 0 #d8c8ff,0 5px 18px #0002}
-.z-page,.tool-page,.preview,.panel{scroll-margin-top:94px}
-.panelhead{line-height:1.5}
-.btn:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.65)}
-#workspaceToast{position:fixed;z-index:1100;bottom:18px;left:18px;max-width:min(420px,calc(100vw - 36px));padding:12px 15px;border:1px solid #4c5b7c;border-radius:13px;background:#111a2a;color:#edf1fa;box-shadow:0 12px 36px #0008;font-size:13px;line-height:1.7;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
-#workspaceToast.visible{opacity:1;transform:translateY(0)}
-@media(max-width:850px){.top{align-items:flex-start}.top-actions{justify-content:flex-end}.workspace-local-status{display:none}.nav-search-wrap{grid-column:1/-1}.nav-page-search{padding:9px}.nav-item{min-width:0}.nav-item .nav-icon{width:25px;height:25px}.top-actions .btn{font-size:12px}}
-@media(max-width:440px){.top{gap:8px}.top-actions{gap:6px}.top-actions .btn{padding:8px 9px}.brand{gap:8px}.brand .logo{width:36px;height:36px}.brand h1{font-size:19px}.brand p{max-width:155px;line-height:1.5}.nav-item{padding:8px 7px}.nav-item>span:last-child{font-size:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* Clear navigation hierarchy and keyboard access. */
-.skip-link{position:fixed;top:8px;right:8px;z-index:2001;transform:translateY(-160%);padding:10px 14px;border-radius:10px;background:#f8d98a;color:#211506;font-weight:900;text-decoration:none;box-shadow:0 8px 30px #0008}.skip-link:focus{transform:translateY(0)}
-.nav-section-label{margin:9px 6px 1px;padding:7px 8px 4px;border-top:1px solid #3a3022;color:#c5a56e;font-size:10px;font-weight:900;letter-spacing:.04em}.nav-section-label[hidden]{display:none}.nav-item[hidden]{display:none!important}.nav-page-search:focus-visible,.nav-item:focus-visible,.workspace-quick-save:focus-visible{outline:2px solid #f4d28b;outline-offset:2px}
-@media(max-width:850px){.nav-section-label{grid-column:1/-1;margin:6px 2px 0;padding:5px 4px 2px}.nav-item{min-width:0}.nav-item>span:last-child{overflow-wrap:anywhere}}
-</style>
-
-<script id="zereos-workspace-coordinator">
-(function(){
- 'use strict';
- const $=id=>document.getElementById(id);
- const nav=$('toolNav');
- if(!nav)return;
- const buttons=Array.from(nav.querySelectorAll('.nav-item[data-page]'));
- const navItems=Array.from(nav.querySelectorAll('.nav-item'));
- const pageNames={
-  script:'المحتوى والمشاهد',templatesPage:'قوالب الفيديو',sceneStudioPage:'صناعة المشاهد',
-  style:'التصميم',audio:'الصوت والتعليق',voiceDesignPage:'استوديو الأصوات',
-  neuralVoicePage:'المحرك العصبي',voiceLibraryPage:'مكتبة الأصوات',
-  media:'مكتبة الوسائط',projects:'المشاريع',avatarPage:'الأفاتار المتحدث',export:'التصدير'
- };
- const searchWrap=document.createElement('details');
- searchWrap.className='nav-search';
- searchWrap.innerHTML='<summary>بحث عن أداة</summary><label class="nav-search-label" for="navPageSearch">ابحث داخل أدوات الاستوديو</label><input id="navPageSearch" class="nav-page-search" type="search" placeholder="صوت، مشاهد، تصدير…" autocomplete="off" aria-label="ابحث داخل أدوات الاستوديو"><div id="navSearchEmpty" class="nav-search-empty" hidden>لا توجد أداة بهذا الاسم. جرّب كلمة أخرى.</div>';
- nav.insertBefore(searchWrap,buttons[0]||null);
- const search=$('navPageSearch'),empty=$('navSearchEmpty');
- function filterNav(){
-  const q=(search.value||'').trim().toLocaleLowerCase('ar');
-  let shown=0;
-  navItems.forEach(item=>{
-   const label=(item.innerText+' '+(pageNames[item.dataset.page]||'')).toLocaleLowerCase('ar');
-   const match=!q||label.includes(q);
-   item.hidden=!match;
-   if(match){
-    shown++;
-    if(q)item.closest('.nav-group')?.setAttribute('open','');
-   }
-  });
-  nav.querySelectorAll('.nav-group').forEach(group=>{
-   const hasVisibleItem=Array.from(group.querySelectorAll('.nav-item')).some(item=>!item.hidden);
-   group.hidden=!!q&&!hasVisibleItem;
-  });
-  empty.hidden=shown!==0;
- }
- search.addEventListener('input',filterNav);
- search.addEventListener('keydown',event=>{
-  if(event.key==='Enter'){
-   const first=buttons.find(button=>!button.hidden)||navItems.find(item=>item.tagName==='A'&&!item.hidden);
-   if(first){first.click();search.value='';filterNav();search.blur()}
-  }
-  if(event.key==='Escape'){search.value='';filterNav();search.blur()}
- });
- document.addEventListener('keydown',event=>{
-  if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
-   const tag=event.target&&event.target.tagName;
-   if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'&&!event.target.isContentEditable){
-    event.preventDefault();searchWrap.open=true;search.focus();
-   }
-  }
- });
- // Make the current workspace explicit and keep navigation coherent across refreshes.
- const heading=document.createElement('div');
- heading.id='workspaceRouteStatus';
- heading.className='workspace-local-status';
- heading.setAttribute('aria-live','polite');
- heading.textContent='المساحة الحالية: المحتوى والمشاهد';
- const top=document.querySelector('.top');
- const random=$('randomBtn');
- const actions=document.createElement('div');actions.className='top-actions';
- if(random&&top){
-  random.parentNode.insertBefore(actions,random);
-  actions.appendChild(random);
-  const save=document.createElement('button');
-  save.type='button';save.className='btn workspace-quick-save';save.id='workspaceQuickSave';
-  save.textContent='▣ حفظ المشروع';
-  save.title='حفظ المشروع الحالي على هذا الجهاز';
-  save.addEventListener('click',async()=>{
-   if(typeof window.ZereosSaveCurrentProject!=='function'){showToast('مساحة الحفظ ما زالت تجهز. أعد المحاولة بعد لحظات.');return}
-   const oldLabel=save.textContent;save.disabled=true;save.textContent='جارٍ الحفظ…';
-   try{await window.ZereosSaveCurrentProject();showToast('تم حفظ المشروع محليًا على هذا الجهاز.')}
-   catch(error){showToast('تعذر حفظ المشروع: '+(error?.message||String(error)))}
-   finally{save.disabled=false;save.textContent=oldLabel}
-  });
-  actions.appendChild(save);
-  actions.appendChild(heading);
- }
- function showToast(message){
-  let toast=$('workspaceToast');
-  if(!toast){toast=document.createElement('div');toast.id='workspaceToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
-  toast.textContent=message;toast.classList.add('visible');
-  if(toast._hide)clearTimeout(toast._hide);
-  toast._hide=setTimeout(()=>toast.classList.remove('visible'),3200);
- }
- function updateRoute(){
-  const active=nav.querySelector('.nav-item.active');
-  const name=active?(pageNames[active.dataset.page]||active.innerText.trim()):'المحتوى والمشاهد';
-  heading.textContent='المساحة الحالية: '+name;
-  try{sessionStorage.setItem('zereos-active-page',active?.dataset.page||'script')}catch(_){}
- }
- buttons.forEach(button=>button.addEventListener('click',()=>{updateRoute();if(search.value){search.value='';filterNav();searchWrap.open=false}}));
- // Wait for the existing app shell and storage modules to initialize before restoring a route.
- window.addEventListener('load',()=>{
-  let saved='script';
-  try{saved=sessionStorage.getItem('zereos-active-page')||'script'}catch(_){}
-  if(buttons.some(button=>button.dataset.page===saved)){
-   const target=buttons.find(button=>button.dataset.page===saved);
-   if(target&&typeof window.showToolPage==='function')window.showToolPage(saved);
-   else target?.click();
-  }
-  updateRoute();
- });
- const status=$('saveState');
- if(status&&typeof MutationObserver!=='undefined'){
-  new MutationObserver(()=>{const message=status.textContent.trim();if(message)heading.title=message}).observe(status,{childList:true,subtree:true,characterData:true});
- }
- // Keep navigation controls usable on mobile and after dynamic page changes.
- filterNav();
-})();
 </script>
-<script src="./studio-pro.js"></script><script src="./workspace-ui.js?v=20261202-window2"></script>
-<script src="./youtube-studio.js?v=20261123-youtube"></script>
-</body></html>
+</body>
+</html>
