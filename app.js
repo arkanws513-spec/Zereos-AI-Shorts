@@ -263,11 +263,11 @@ function prepareVideoDownload(chunks,mime){
 async function exportVideo(){
 if(recording)return;
 if(!('MediaRecorder'in window)||!canvas.captureStream){$('status').textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح. افتح الصفحة في Chrome محدّث.';return}
-let ac=null,recorder=null,canvasStream=null,localRaf=0,narrationSource=null,fallbackChunks=[],fallbackBytes=0,fallbackLimit=300*1024*1024;
+let ac=null,recorder=null,canvasStream=null,localRaf=0,narrationSource=null;
+const chunks=[];
 try{
 if(playing){playing=false;previewOnlyScene=null;cancelAnimationFrame(raf);$('playBtn').textContent='▶ تشغيل المعاينة'}stopPreviewNarration();
 recording=true;$('exportBtn').disabled=true;$('exportBtn').textContent='جارٍ تجهيز الفيديو والصوت…';$('status').textContent='يتم تسجيل الفيديو والصوت. اترك الصفحة مفتوحة حتى يبدأ التنزيل.';
-window.ZereosRecording=true;
 ac=ensureAudio();await ac.resume();
 if(ac.state!=='running')throw Error('تعذر تشغيل الصوت. اضغط مرة أخرى للسماح بالصوت في المتصفح.');
 if($('narrationFile').files?.[0]&&!narrationBuffer)throw Error('ملف التعليق الصوتي لم يجهز بعد. انتظر اكتمال تحميله ثم أعد التصدير.');
@@ -289,6 +289,7 @@ for(const candidate of mimeCandidates){
 try{
 if(MediaRecorder.isTypeSupported&&!MediaRecorder.isTypeSupported(candidate))continue;
 const trial=new MediaRecorder(stream,{mimeType:candidate,videoBitsPerSecond:profileSettings.videoBitsPerSecond,audioBitsPerSecond:profileSettings.audioBitsPerSecond});
+trial.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
 trial.onerror=e=>console.error('MediaRecorder error',e.error||e);
 recorder=trial;selectedMime=trial.mimeType||candidate;break;
 }catch(error){startError=error;console.warn('تعذر إعداد التصدير بصيغة '+candidate,error)}
@@ -296,6 +297,7 @@ recorder=trial;selectedMime=trial.mimeType||candidate;break;
 if(!recorder){
 try{
 recorder=new MediaRecorder(stream,{videoBitsPerSecond:profileSettings.videoBitsPerSecond,audioBitsPerSecond:profileSettings.audioBitsPerSecond});
+recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
 recorder.onerror=e=>console.error('MediaRecorder error',e.error||e);
 selectedMime=recorder.mimeType||'';
 }catch(error){throw Error('المتصفح رفض إعدادات ترميز الفيديو. جرّب فتح التطبيق في Chrome محدّث. '+(error?.message||startError?.message||''))}
@@ -306,12 +308,6 @@ rejectRecording=reject;
 recorder.onstop=resolve;
 recorder.onerror=e=>reject(e.error||Error('تعذر تسجيل الفيديو'));
 });
-$('status').textContent='جارٍ تسجيل الفيديو والصوت. بعد اكتماله سيظهر زر تنزيل تضغط عليه.';
-recorder.ondataavailable=e=>{
- if(!e.data||!e.data.size)return;
- if(fallbackBytes+e.data.size<=fallbackLimit){fallbackChunks.push(e.data);fallbackBytes+=e.data.size}
- else{fallbackChunks.length=0;fallbackBytes=fallbackLimit+1}
-};
 const duration=Math.max(10000,totalMs()),start=performance.now(),fadeIn=Math.max(0,Number($('musicFadeIn')?.value||0)),fadeOut=Math.max(0,Number($('musicFadeOut')?.value||0)),fadeOutAt=Math.max(ac.currentTime+fadeIn,ac.currentTime+duration/1000-fadeOut);
 if(fadeOut>0){musicGain.gain.setValueAtTime(Number($('volume').value),Math.min(fadeOutAt,ac.currentTime+duration/1000-.01));musicGain.gain.linearRampToValueAtTime(0,ac.currentTime+duration/1000)}
 try{recorder.start(1000)}catch(error){throw Error('تعذر بدء تسجيل الفيديو: '+(error?.message||''))}
@@ -327,15 +323,17 @@ try{if(recorder&&recorder.state!=='inactive')recorder.stop()}catch(error){reject
 }
 };
 localRaf=requestAnimationFrame(paint);
+
 await doneRecording;
-const mime=recorder.mimeType||selectedMime||'video/webm';
-if(fallbackBytes>fallbackLimit)throw Error('حجم ملف الفيديو تجاوز 300 ميجابايت. اختر جودة أخف ثم أعد التصدير.');
-const downloadInfo=prepareVideoDownload(fallbackChunks,mime);
-fallbackChunks.length=0;fallbackBytes=0;
-drawFrame(0);
+const mime=recorder.mimeType||chunks.find(chunk=>chunk.type)?.type||selectedMime||'video/webm';
+let blob=new Blob(chunks,{type:mime});
+if(mime.toLowerCase().includes('webm')&&typeof window.ysFixWebmDuration==='function'){try{blob=await window.ysFixWebmDuration(blob,duration,{logger:false})}catch(metaError){console.warn('تعذر إصلاح بيانات مدة WebM:',metaError)}}
+if(!blob.size)throw Error('الملف الناتج فارغ.');
+if(duration>=10000&&chunks.length<2)throw Error('التسجيل لم يكتمل: لم يستقبل التطبيق بيانات فيديو كافية. أعد المحاولة واترك الصفحة مفتوحة.');
+prepareVideoDownload([blob],mime);
 $('status').setAttribute('data-export-quality',({'mobile':'خفيف','standard':'قياسي','high':'مرتفعة'}[$('exportProfile')?.value||'standard']));
+drawFrame(0);
 }catch(err){
-fallbackChunks.length=0;fallbackBytes=0;
 console.error(err);
 $('status').textContent='لم يكتمل التصدير: '+(err.message||'خطأ غير معروف');
 }finally{
