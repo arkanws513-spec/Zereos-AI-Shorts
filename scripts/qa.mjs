@@ -22,7 +22,7 @@ for (const id of ['templateGrid','sceneCount','sceneList','textSize','textSizeVa
   if (!html.includes('id="' + id + '"')) fail('Required studio control is missing: #' + id);
 }
 if (!html.includes('https://wevolabs.com/ar')) fail('Arabic text-to-speech website link is missing.');
-if (!html.includes('studio.css?v=20261206-fontfix1') || !html.includes('studio.js?v=20261206-fontfix1')) fail('The new app shell is not loading the rebuilt studio assets.');
+if (!html.includes('studio.css?v=20261206-fontfix2') || !html.includes('studio.js?v=20261206-fontfix2')) fail('The new app shell is not loading the rebuilt studio assets.');
 if (/<script\b[^>]*src=["']\.\/(app|scene-renderer|video-studio)\.js/i.test(html)) fail('Legacy editor scripts must not load in the rebuilt app.');
 if (!html.includes('maximum-scale=1')) pass('Mobile zoom remains available for accessibility.');
 else pass('Mobile viewport settings are valid.');
@@ -32,6 +32,8 @@ if (!js.includes('data-duration') || !js.includes('sceneDurations') || !js.inclu
 else pass('Independent scene durations are calculated for preview and export.');
 if (!html.includes('id="textSize"') || !js.includes("$('textSize').addEventListener('input'") || !js.includes('textSize')) fail('Live text size control is missing.');
 else pass('Live text size slider is present.');
+if (!js.includes('const size = textSize;') || !js.includes('const pageLines = lines.slice') || !js.includes('const pageCount = Math.max(1')) fail('Long text must preserve the selected font size and paginate within the scene.');
+else pass('Long text preserves the selected font size and paginates instead of shrinking.');
 if (!js.includes('getThemeImage') || !js.includes('ctx.drawImage(image, 0, 0, w, h)')) fail('Selected template artwork is not rendered into the video.');
 else pass('Selected template artwork is rendered into the video.');
 const backgrounds = ['royal','noir','ivory','nebula','cyber','ember','ocean','emerald','manuscript','minimal','aurora','crystal'];
@@ -47,7 +49,7 @@ if (!js.includes('resultVideo') || !js.includes('downloadLink') || !js.includes(
 else pass('Generated video player and explicit save/open links are present.');
 if (!css.includes('@media(max-width:820px)') || !css.includes('grid-template-columns:1fr')) fail('Mobile responsive layout is missing.');
 else pass('Mobile responsive layout is present.');
-if (!sw.includes('zereos-shell-v36') || !sw.includes('studio.js?v=20261206-fontfix1')) fail('Service worker cache does not point to the new app.');
+if (!sw.includes('zereos-shell-v37') || !sw.includes('studio.js?v=20261206-fontfix2')) fail('Service worker cache does not point to the new app.');
 else pass('Fresh service-worker cache is configured.');
 const check = spawnSync(process.execPath, ['--check', 'studio.js'], {encoding:'utf8'});
 if (check.status !== 0) fail('studio.js syntax error: ' + (check.stderr || check.stdout));

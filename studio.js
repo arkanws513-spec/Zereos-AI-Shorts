@@ -105,30 +105,26 @@
     const value = (texts[index] || '').trim();
     const display = value || 'اكتب نص هذا المشهد من لوحة التحرير';
     const lightMaterial = selected === 'ivory' || selected === 'manuscript';
-    const maxWidth = w - 150;
-    // Keep the slider meaningful even for long text: fit proportionally instead
-    // of shrinking every long scene to the same fixed minimum size.
-    let size = textSize;
-    let lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
-    const maxLines = 9;
-    if (lines.length > maxLines) {
-      size = Math.max(14, Math.round(textSize * maxLines / lines.length));
-      lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
-      while (lines.length > maxLines && size > 14) {
-        size -= 1;
-        lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
-      }
-    }
-    const lineHeight = Math.min(104, size * 1.58);
-    const blockHeight = lines.length * lineHeight;
-    let y = h * .59 - blockHeight / 2 + lineHeight / 2;
+    const maxWidth = w - 100;
+    // The slider is the actual font size. Long text is paginated inside its
+    // scene instead of being silently shrunk to a tiny, unreadable size.
+    const size = textSize;
+    const lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
+    const lineHeight = Math.round(size * 1.32);
+    const textAreaHeight = h * .66;
+    const maxLines = Math.max(1, Math.floor(textAreaHeight / lineHeight));
+    const pageCount = Math.max(1, Math.ceil(lines.length / maxLines));
+    const pageIndex = Math.min(pageCount - 1, Math.floor(Math.max(0, Math.min(.999999, localProgress)) * pageCount));
+    const pageLines = lines.slice(pageIndex * maxLines, (pageIndex + 1) * maxLines);
+    const blockHeight = pageLines.length * lineHeight;
+    let y = h * .55 - blockHeight / 2 + lineHeight / 2;
     ctx.save();
     ctx.direction = 'rtl';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = 'bold ' + size + 'px Tahoma, Arial';
     ctx.globalAlpha = value ? .96 : .52;
-    lines.forEach(line => {
+    pageLines.forEach(line => {
       // Dark lower edge + fine upper highlight create a carved/embossed material effect.
       ctx.fillStyle = lightMaterial ? 'rgba(62,42,22,.76)' : 'rgba(0,0,0,.82)';
       ctx.fillText(line, w / 2 + 1.4, y + 2.2, maxWidth);
