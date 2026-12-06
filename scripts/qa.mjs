@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const fail = message => { console.error('✗ ' + message); process.exitCode = 1; };
-const pass = message => console.log('✓ ' + message);
+const fail = message => { console.error('âœ— ' + message); process.exitCode = 1; };
+const pass = message => console.log('âœ“ ' + message);
 const read = file => {
   if (!fs.existsSync(file)) { fail('Missing required file: ' + file); return ''; }
   return fs.readFileSync(file, 'utf8');
@@ -22,12 +22,12 @@ for (const id of ['templateGrid','sceneCount','sceneList','textSize','textSizeVa
   if (!html.includes('id="' + id + '"')) fail('Required studio control is missing: #' + id);
 }
 if (!html.includes('https://wevolabs.com/ar')) fail('Arabic text-to-speech website link is missing.');
-if (!html.includes('studio.css?v=20261206-fontfix2') || !html.includes('studio.js?v=20261206-fontfix2')) fail('The new app shell is not loading the rebuilt studio assets.');
+if (!html.includes('studio.css?v=20261206-stamp1') || !html.includes('studio.js?v=20261206-stamp1')) fail('The new app shell is not loading the rebuilt studio assets.');
 if (/<script\b[^>]*src=["']\.\/(app|scene-renderer|video-studio)\.js/i.test(html)) fail('Legacy editor scripts must not load in the rebuilt app.');
 if (!html.includes('maximum-scale=1')) pass('Mobile zoom remains available for accessibility.');
 else pass('Mobile viewport settings are valid.');
 if (!js.includes('length:next') || !js.includes('Math.min(20') || !js.includes('Math.max(1')) fail('Scene count must support a user-selected range from 1 to 20.');
-else pass('Scene count supports 1–20 scenes.');
+else pass('Scene count supports 1â€“20 scenes.');
 if (!js.includes('data-duration') || !js.includes('sceneDurations') || !js.includes('sceneTimeline')) fail('Independent scene duration controls are missing.');
 else pass('Independent scene durations are calculated for preview and export.');
 if (!html.includes('id="textSize"') || !js.includes("$('textSize').addEventListener('input'") || !js.includes('textSize')) fail('Live text size control is missing.');
@@ -41,6 +41,8 @@ for (const name of backgrounds) if (!fs.existsSync(path.join('assets','generated
 if (!process.exitCode) pass('All 12 generated template backgrounds are present.');
 if (!js.includes('Dark lower edge') || js.includes('const panelX = 62')) fail('Frameless engraved text rendering is missing.');
 else pass('Frameless engraved text rendering is present.');
+if (!js.includes("Permanent ZEREOS maker's seal") || !js.includes('زيريوس') || !js.includes('Z E R E O S')) fail('ZEREOS maker seal is missing from rendered video frames.');
+else pass('ZEREOS maker seal is rendered into preview and exported frames.');
 if (!js.includes('MediaRecorder') || !js.includes('canvas.captureStream(24)') || !js.includes('new Blob(chunks')) fail('Video recording and file assembly pipeline is incomplete.');
 else pass('Video recording and Blob assembly are present.');
 if (!js.includes('createMediaStreamDestination') || !js.includes('audioPreview') || !js.includes('audioFile')) fail('Optional audio integration is incomplete.');
@@ -49,7 +51,7 @@ if (!js.includes('resultVideo') || !js.includes('downloadLink') || !js.includes(
 else pass('Generated video player and explicit save/open links are present.');
 if (!css.includes('@media(max-width:820px)') || !css.includes('grid-template-columns:1fr')) fail('Mobile responsive layout is missing.');
 else pass('Mobile responsive layout is present.');
-if (!sw.includes('zereos-shell-v37') || !sw.includes('studio.js?v=20261206-fontfix2')) fail('Service worker cache does not point to the new app.');
+if (!sw.includes('zereos-shell-v38') || !sw.includes('studio.js?v=20261206-stamp1')) fail('Service worker cache does not point to the new app.');
 else pass('Fresh service-worker cache is configured.');
 const check = spawnSync(process.execPath, ['--check', 'studio.js'], {encoding:'utf8'});
 if (check.status !== 0) fail('studio.js syntax error: ' + (check.stderr || check.stdout));
