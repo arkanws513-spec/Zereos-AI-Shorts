@@ -106,11 +106,18 @@
     const display = value || 'اكتب نص هذا المشهد من لوحة التحرير';
     const lightMaterial = selected === 'ivory' || selected === 'manuscript';
     const maxWidth = w - 150;
+    // Keep the slider meaningful even for long text: fit proportionally instead
+    // of shrinking every long scene to the same fixed minimum size.
     let size = textSize;
     let lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
-    while (lines.length > 9 && size > 22) {
-      size -= 1;
+    const maxLines = 9;
+    if (lines.length > maxLines) {
+      size = Math.max(14, Math.round(textSize * maxLines / lines.length));
       lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
+      while (lines.length > maxLines && size > 14) {
+        size -= 1;
+        lines = wrapLines(display, maxWidth, 'bold ' + size + 'px Tahoma, Arial');
+      }
     }
     const lineHeight = Math.min(104, size * 1.58);
     const blockHeight = lines.length * lineHeight;
@@ -355,11 +362,13 @@
     }
     drawAtTime(currentMs);
   });
-  $('textSize').addEventListener('input', event => {
-    textSize = Math.max(28, Math.min(76, Number(event.target.value) || 48));
+  const updateTextSize = value => {
+    textSize = Math.max(28, Math.min(76, Number(value) || 48));
     $('textSizeValue').textContent = String(textSize);
     drawAtTime(currentMs);
-  });
+  };
+  $('textSize').addEventListener('input', event => updateTextSize(event.target.value));
+  $('textSize').addEventListener('change', event => updateTextSize(event.target.value));
   $('audioFile').addEventListener('change', () => {
     const file = $('audioFile').files && $('audioFile').files[0];
     audioFile = file || null;
