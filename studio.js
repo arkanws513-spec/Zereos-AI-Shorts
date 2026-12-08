@@ -7,18 +7,18 @@
   const sceneMinMs = 2000;
   const sceneMaxMs = 12000;
   const themes = [
-    {id:'royal',name:'الذهب الملكي',image:'generated-backgrounds/royal.png',a:'#100f10',b:'#4b351b',accent:'#e4bd70',text:'#fff3d5',panel:'#100e0ddd'},
-    {id:'noir',name:'الأسود الفاخر',image:'generated-backgrounds/noir.png',a:'#07090e',b:'#252b37',accent:'#c5d0df',text:'#f4f5f8',panel:'#090c13e8'},
-    {id:'ivory',name:'الرخام العاجي',image:'generated-backgrounds/ivory.png',a:'#eee2ca',b:'#bda47b',accent:'#8d6b36',text:'#30251a',panel:'#fff9ebdf'},
-    {id:'nebula',name:'السديم الكوني',image:'generated-backgrounds/nebula.png',a:'#100d25',b:'#49336b',accent:'#d2b8ff',text:'#fbf4ff',panel:'#100d22dd'},
-    {id:'cyber',name:'المستقبل المضيء',image:'generated-backgrounds/cyber.png',a:'#061a27',b:'#07506a',accent:'#63e6ff',text:'#effcff',panel:'#061722e8'},
-    {id:'ember',name:'الجمر السينمائي',image:'generated-backgrounds/ember.png',a:'#1b0b08',b:'#71351e',accent:'#ffb16e',text:'#fff2e8',panel:'#1c0c08e8'},
-    {id:'ocean',name:'أعماق المحيط',image:'generated-backgrounds/ocean.png',a:'#061421',b:'#12506b',accent:'#80d9f2',text:'#effbff',panel:'#071a27e8'},
-    {id:'emerald',name:'الزمرد الفاخر',image:'generated-backgrounds/emerald.png',a:'#071a15',b:'#14533e',accent:'#a8e2b8',text:'#f1fff4',panel:'#071b15e8'},
-    {id:'manuscript',name:'المخطوطة العربية',image:'generated-backgrounds/manuscript.png',a:'#e4d2ae',b:'#aa8757',accent:'#78542d',text:'#342313',panel:'#f7e9cddd'},
-    {id:'minimal',name:'البساطة الأنيقة',image:'generated-backgrounds/minimal.png',a:'#111722',b:'#333f50',accent:'#d9e0e9',text:'#f5f7fa',panel:'#111722e8'},
-    {id:'aurora',name:'الشفق القطبي',image:'generated-backgrounds/aurora.png',a:'#071927',b:'#1c5960',accent:'#a6f2d9',text:'#effffb',panel:'#071c25e8'},
-    {id:'crystal',name:'الكريستال الملكي',image:'generated-backgrounds/crystal.png',a:'#111522',b:'#48516a',accent:'#d9e3ff',text:'#f8faff',panel:'#111522e8'}
+    {id:'royal',name:'الذهب الملكي',image:'generated-backgrounds/royal.png',a:'#100f10',b:'#4b351b',accent:'#e4bd70'},
+    {id:'noir',name:'الأسود الفاخر',image:'generated-backgrounds/noir.png',a:'#07090e',b:'#252b37',accent:'#c5d0df'},
+    {id:'ivory',name:'الرخام العاجي',image:'generated-backgrounds/ivory.png',a:'#eee2ca',b:'#bda47b',accent:'#8d6b36'},
+    {id:'nebula',name:'السديم الكوني',image:'generated-backgrounds/nebula.png',a:'#100d25',b:'#49336b',accent:'#d2b8ff'},
+    {id:'cyber',name:'المستقبل المضيء',image:'generated-backgrounds/cyber.png',a:'#061a27',b:'#07506a',accent:'#63e6ff'},
+    {id:'ember',name:'الجمر السينمائي',image:'generated-backgrounds/ember.png',a:'#1b0b08',b:'#71351e',accent:'#ffb16e'},
+    {id:'ocean',name:'أعماق المحيط',image:'generated-backgrounds/ocean.png',a:'#061421',b:'#12506b',accent:'#80d9f2'},
+    {id:'emerald',name:'الزمرد الفاخر',image:'generated-backgrounds/emerald.png',a:'#071a15',b:'#14533e',accent:'#a8e2b8'},
+    {id:'manuscript',name:'المخطوطة العربية',image:'generated-backgrounds/manuscript.png',a:'#e4d2ae',b:'#aa8757',accent:'#78542d'},
+    {id:'minimal',name:'البساطة الأنيقة',image:'generated-backgrounds/minimal.png',a:'#111722',b:'#333f50',accent:'#d9e0e9'},
+    {id:'aurora',name:'الشفق القطبي',image:'generated-backgrounds/aurora.png',a:'#071927',b:'#1c5960',accent:'#a6f2d9'},
+    {id:'crystal',name:'الكريستال الملكي',image:'generated-backgrounds/crystal.png',a:'#111522',b:'#48516a',accent:'#d9e3ff'}
   ];
   let selected = 'royal';
   let texts = ['','', ''];
@@ -56,16 +56,6 @@
       const start = cursor; cursor += duration;
       return {start, end:cursor, duration};
     });
-  }
-  function roundRect(c, x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
-    c.beginPath();
-    c.moveTo(x + rr, y);
-    c.arcTo(x + w, y, x + w, y + h, rr);
-    c.arcTo(x + w, y + h, x, y + h, rr);
-    c.arcTo(x, y + h, x, y, rr);
-    c.arcTo(x, y, x + w, y, rr);
-    c.closePath();
   }
   function wrapLines(text, maxWidth, font) {
     ctx.font = font;
@@ -259,6 +249,13 @@
   }
   async function exportVideo() {
     if (exporting) return;
+    const emptyScene = texts.findIndex(value => !String(value || '').trim());
+    if (emptyScene !== -1) {
+      status('\u0627\u0643\u062a\u0628 \u0646\u0635 \u0627\u0644\u0645\u0634\u0647\u062f ' + (emptyScene + 1) + ' \u0642\u0628\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0641\u064a\u062f\u064a\u0648.', true);
+      const field = $('sceneList').querySelector('textarea[data-scene="' + emptyScene + '"]');
+      if (field) field.focus();
+      return;
+    }
     if (!window.MediaRecorder || !canvas.captureStream) {
       status('متصفح الهاتف لا يدعم تسجيل الفيديو من القالب. افتح الرابط في Chrome محدّث.', true);
       return;
@@ -269,7 +266,7 @@
     $('exportBtn').textContent = 'جارٍ إنشاء الفيديو...';
     $('resultPanel').hidden = true;
     status('يتم تجهيز المشاهد وتسجيل الفيديو. اترك الصفحة مفتوحة حتى يكتمل التصدير.');
-    let stream = null, canvasStream = null, recorder = null, audioGraph = null, frameId = 0;
+    let stream = null, canvasStream = null, recorder = null, audioGraph = null, exportTimer = 0, exportTimeout = 0;
     const chunks = [];
     try {
       drawAtTime(0);
@@ -308,18 +305,23 @@
         await $('audioPreview').play();
       }
       const duration = getDuration();
-      const paint = now => {
-        const elapsed = now - start;
+      const paint = () => {
+        const elapsed = performance.now() - start;
         drawAtTime(elapsed);
-        if (elapsed < duration) frameId = requestAnimationFrame(paint);
-        else {
-          frameId = 0;
+        if (elapsed >= duration) {
+          if (exportTimer) clearInterval(exportTimer);
+          exportTimer = 0;
           try { if (recorder && recorder.state !== 'inactive') recorder.stop(); }
           catch (error) { rejectRecording(error); }
         }
       };
-      frameId = requestAnimationFrame(paint);
-      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('استغرق التصدير وقتًا أطول من المتوقع. قلل عدد المشاهد أو حجم ملف الصوت.')), Math.max(90000, duration + 45000)));
+      // Do not tie export completion to requestAnimationFrame: browsers throttle
+      // animation frames in background tabs, which can leave MediaRecorder hanging.
+      paint();
+      exportTimer = setInterval(paint, 1000 / 24);
+      const timeout = new Promise((_, reject) => {
+        exportTimeout = setTimeout(() => reject(new Error('\u0627\u0633\u062a\u063a\u0631\u0642 \u0627\u0644\u062a\u0635\u062f\u064a\u0631 \u0648\u0642\u062a\u064b\u0627 \u0623\u0637\u0648\u0644 \u0645\u0646 \u0627\u0644\u0645\u062a\u0648\u0642\u0639. \u0642\u0644\u0644 \u0639\u062f\u062f \u0627\u0644\u0645\u0634\u0627\u0647\u062f \u0623\u0648 \u062d\u062c\u0645 \u0645\u0644\u0641 \u0627\u0644\u0635\u0648\u062a.')), Math.max(90000, duration + 45000));
+      });
       await Promise.race([completed, timeout]);
       const mime = recorder.mimeType || (chunks[0] && chunks[0].type) || 'video/webm';
       const blob = new Blob(chunks, {type:mime});
@@ -338,7 +340,8 @@
       console.error('ZEREOS export failed:', error);
       status('تعذر إنشاء الفيديو: ' + (error.message || String(error)), true);
     } finally {
-      if (frameId) cancelAnimationFrame(frameId);
+      if (exportTimeout) clearTimeout(exportTimeout);
+      if (exportTimer) clearInterval(exportTimer);
       if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (_) {} }
       if (canvasStream) canvasStream.getTracks().forEach(track => track.stop());
       if (audioFile) $('audioPreview').pause();
@@ -356,6 +359,7 @@
     drawAtTime(0);
   });
   $('sceneCount').addEventListener('change', () => {
+    stopPreview();
     const next = Math.max(1, Math.min(20, Number($('sceneCount').value) || 1));
     texts = Array.from({length:next}, (_, i) => texts[i] || '');
     sceneDurations = Array.from({length:next}, (_, i) => sceneDurations[i] || defaultSceneMs);
@@ -382,14 +386,15 @@
     drawAtTime(currentMs);
   };
   $('textSize').addEventListener('input', event => updateTextSize(event.target.value));
-  $('textSize').addEventListener('change', event => updateTextSize(event.target.value));
   $('audioFile').addEventListener('change', () => {
+    stopPreview();
     const file = $('audioFile').files && $('audioFile').files[0];
     audioFile = file || null;
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     audioUrl = '';
     $('audioPreview').removeAttribute('src');
     $('audioPreview').hidden = true;
+    $('audioInfo').textContent = 'لم تتم إضافة ملف صوتي.';
     if (!file) { $('audioInfo').textContent = 'لم تتم إضافة ملف صوتي.'; drawAtTime(0); return; }
     if (!file.type.startsWith('audio/') && !/\.(mp3|wav|m4a|aac|ogg|opus|webm)$/i.test(file.name)) {
       audioFile = null; $('audioFile').value = '';

@@ -4,11 +4,15 @@
 
 Live app: https://arkanws513-spec.github.io/Zereos-AI-Shorts/
 
+## Current live short-video studio
+
+The root page (`index.html`) is the lightweight ZEREOS Shorts editor currently published on GitHub Pages. It offers 12 generated cinematic backgrounds, 1 to 20 independently timed scenes, adjustable text size, optional local audio, a 9:16 canvas preview, and browser-based WebM export with the ZEREOS maker seal. This root editor is intentionally separate from the larger standalone workspaces listed below; those tools are not loaded into the root page.
+
 ## What is included
 
 - Arabic RTL interface designed for desktop and mobile, with an installable web-app manifest and lightweight offline shell.
 - Vertical 9:16 scene preview and video export tools.
-- An expandable scene editor for up to 40 scenes, with reordering, audio-timed scenes and custom images attached to individual scene slots.
+- The separate advanced editor includes an expandable scene editor for up to 40 scenes, with reordering, audio-timed scenes and custom images attached to individual scene slots.
 - Project save/restore and media library using browser IndexedDB.
 - Project JSON export/import, with associated media included up to the app's built-in size limits.
 - Per-scene images, selected cinematic templates, text animation, frame style, glow, and caption style are saved with the project and restored when reopened.

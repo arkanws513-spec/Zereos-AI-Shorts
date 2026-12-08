@@ -1,11 +1,11 @@
 'use strict';
-const CACHE_NAME = 'zereos-shell-v41';
+const CACHE_NAME = 'zereos-shell-v42';
 const BASE = new URL('./', self.location.href);
 const SHELL = [
   BASE.href,
   new URL('index.html', BASE).href,
-  new URL('studio.css?v=20261208-utf8fix3', BASE).href,
-  new URL('studio.js?v=20261208-utf8fix3', BASE).href,
+  new URL('studio.css?v=20261208-utf8fix4', BASE).href,
+  new URL('studio.js?v=20261208-utf8fix4', BASE).href,
   new URL('manifest.webmanifest', BASE).href,
   new URL('assets/zereos-icon.svg', BASE).href,
   new URL('assets/generated-backgrounds/royal.png', BASE).href,
@@ -55,4 +55,3 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
-
