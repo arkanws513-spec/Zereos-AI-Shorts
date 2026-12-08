@@ -22,7 +22,7 @@ for (const id of ['templateGrid','sceneCount','sceneList','textSize','textSizeVa
   if (!html.includes('id="' + id + '"')) fail('Required studio control is missing: #' + id);
 }
 if (!html.includes('https://wevolabs.com/ar')) fail('Arabic text-to-speech website link is missing.');
-if (!html.includes('studio.css?v=20261208-utf8fix2') || !html.includes('studio.js?v=20261208-utf8fix2')) fail('The new app shell is not loading the rebuilt studio assets.');
+if (!html.includes('studio.css?v=20261208-utf8fix3') || !html.includes('studio.js?v=20261208-utf8fix3')) fail('The new app shell is not loading the rebuilt studio assets.');
 if ((html.match(/[\u0600-\u06FF]/g) || []).length < 500 || html.includes('???')) fail('Arabic UTF-8 content is missing or mojibaked in index.html.');
 if (/<script\b[^>]*src=["']\.\/(app|scene-renderer|video-studio)\.js/i.test(html)) fail('Legacy editor scripts must not load in the rebuilt app.');
 if (!html.includes('maximum-scale=1')) pass('Mobile zoom remains available for accessibility.');
@@ -42,7 +42,9 @@ for (const name of backgrounds) if (!fs.existsSync(path.join('assets','generated
 if (!process.exitCode) pass('All 12 generated template backgrounds are present.');
 if (!js.includes('Dark lower edge') || js.includes('const panelX = 62')) fail('Frameless engraved text rendering is missing.');
 else pass('Frameless engraved text rendering is present.');
-if (!js.includes("Permanent ZEREOS maker's seal") || !js.includes('زيريوس') || !js.includes('Z E R E O S')) fail('ZEREOS maker seal is missing from rendered video frames.');
+if ((js.match(/[\u0600-\u06FF]/g) || []).length < 500 || /\u00D8\u00A7\u00D8|\u00D9\u201E\u00D8/.test(js)) fail('Arabic UTF-8 content is missing or mojibaked in studio.js.');
+else pass('Studio Arabic text is valid UTF-8.');
+if (!js.includes("Permanent ZEREOS maker's seal") || !js.includes('sealX') || !js.includes('Z E R E O S')) fail('ZEREOS maker seal is missing from rendered video frames.');
 else pass('ZEREOS maker seal is rendered into preview and exported frames.');
 if (!js.includes('MediaRecorder') || !js.includes('canvas.captureStream(24)') || !js.includes('new Blob(chunks')) fail('Video recording and file assembly pipeline is incomplete.');
 else pass('Video recording and Blob assembly are present.');
@@ -52,7 +54,7 @@ if (!js.includes('resultVideo') || !js.includes('downloadLink') || !js.includes(
 else pass('Generated video player and explicit save/open links are present.');
 if (!css.includes('@media(max-width:820px)') || !css.includes('grid-template-columns:1fr')) fail('Mobile responsive layout is missing.');
 else pass('Mobile responsive layout is present.');
-if (!sw.includes('zereos-shell-v40') || !sw.includes('studio.js?v=20261208-utf8fix2')) fail('Service worker cache does not point to the new app.');
+if (!sw.includes('zereos-shell-v41') || !sw.includes('studio.js?v=20261208-utf8fix3')) fail('Service worker cache does not point to the new app.');
 else pass('Fresh service-worker cache is configured.');
 const check = spawnSync(process.execPath, ['--check', 'studio.js'], {encoding:'utf8'});
 if (check.status !== 0) fail('studio.js syntax error: ' + (check.stderr || check.stdout));
