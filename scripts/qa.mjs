@@ -22,7 +22,7 @@ for (const id of ['templateGrid','sceneCount','sceneList','textSize','textSizeVa
   if (!html.includes('id="' + id + '"')) fail('Required studio control is missing: #' + id);
 }
 if (!html.includes('https://wevolabs.com/ar')) fail('Arabic text-to-speech website link is missing.');
-if (!html.includes('studio.css?v=20261206-stamp1') || !html.includes('studio.js?v=20261206-stamp1')) fail('The new app shell is not loading the rebuilt studio assets.');
+if (!html.includes('studio.css?v=20261208-utf8fix1') || !html.includes('studio.js?v=20261208-utf8fix1')) fail('The new app shell is not loading the rebuilt studio assets.');
 if (/<script\b[^>]*src=["']\.\/(app|scene-renderer|video-studio)\.js/i.test(html)) fail('Legacy editor scripts must not load in the rebuilt app.');
 if (!html.includes('maximum-scale=1')) pass('Mobile zoom remains available for accessibility.');
 else pass('Mobile viewport settings are valid.');
@@ -51,7 +51,7 @@ if (!js.includes('resultVideo') || !js.includes('downloadLink') || !js.includes(
 else pass('Generated video player and explicit save/open links are present.');
 if (!css.includes('@media(max-width:820px)') || !css.includes('grid-template-columns:1fr')) fail('Mobile responsive layout is missing.');
 else pass('Mobile responsive layout is present.');
-if (!sw.includes('zereos-shell-v38') || !sw.includes('studio.js?v=20261206-stamp1')) fail('Service worker cache does not point to the new app.');
+if (!sw.includes('zereos-shell-v39') || !sw.includes('studio.js?v=20261208-utf8fix1')) fail('Service worker cache does not point to the new app.');
 else pass('Fresh service-worker cache is configured.');
 const check = spawnSync(process.execPath, ['--check', 'studio.js'], {encoding:'utf8'});
 if (check.status !== 0) fail('studio.js syntax error: ' + (check.stderr || check.stdout));
